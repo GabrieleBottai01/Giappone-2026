@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Budget · Giappone 2026</title>
+<meta name="description" content="Stima realistica del budget per 14 giorni in Giappone, categoria per categoria, e tips per risparmiare.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%23bc002d'/><text x='16' y='22' font-family='Noto Serif JP,serif' font-size='18' font-weight='900' text-anchor='middle' fill='white'>日</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Noto+Serif+JP:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tailwind.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="bg-jp-washi dark:bg-jp-ink text-jp-ink dark:text-jp-washi antialiased transition-colors duration-300">
+<div id="scroll-progress"></div>
+<div id="sakura-container" aria-hidden="true"><div class="sakura s1"></div><div class="sakura s3"></div><div class="sakura s5"></div><div class="sakura s7"></div></div>
+
+<nav class="fixed w-full z-50 glass border-b border-black/5 dark:border-white/10">
+  <div class="max-w-7xl mx-auto px-6 h-16 md:h-20 flex items-center justify-between">
+    <a href="index.html" class="flex items-center gap-3 group">
+      <div class="w-10 h-10 bg-jp-red flex items-center justify-center rounded-full shadow-lg shadow-jp-red/40 group-hover:scale-110 transition-transform"><span class="text-white font-jp font-black text-lg">日</span></div>
+      <div class="leading-tight">
+        <div class="font-display font-bold text-sm md:text-base" data-i18n="site.name">Giappone 2026</div>
+        <div class="text-[10px] md:text-xs text-jp-red dark:text-jp-gold tracking-widest uppercase">Osaka · Kyoto · Tokyo</div>
+      </div>
+    </a>
+    <div class="flex items-center gap-2 md:gap-5">
+      <div class="hidden xl:flex items-center gap-4 text-sm font-medium">
+        <a href="itinerario.html" class="link-jp" data-i18n="nav.itinerario">Itinerario</a>
+        <a href="preparazione.html" class="link-jp" data-i18n="nav.preparazione">Preparazione</a>
+        <a href="esperienze.html" class="link-jp" data-i18n="nav.esperienze">Esperienze</a>
+        <a href="pratica.html" class="link-jp" data-i18n="nav.pratica">Pratica</a>
+        <a href="setup-video.html" class="link-jp" data-i18n="nav.video">Video</a>
+        <a href="budget.html" class="link-jp active" data-i18n="nav.budget">Budget</a>
+        <a href="frasario.html" class="link-jp" data-i18n="nav.frasario">Frasario</a>
+        <a href="faq.html" class="link-jp" data-i18n="nav.faq">FAQ</a>
+        <a href="forum.html" class="link-jp" data-i18n="nav.forum">Forum</a>
+      </div>
+      <div data-lang-switcher class="inline-block"></div>
+      <button id="theme-toggle" class="w-10 h-10 rounded-full hover:bg-black/5 dark:hover:bg-white/5 flex items-center justify-center transition-colors focus-ring" aria-label="Cambia tema" data-i18n-aria="nav.theme">
+        <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        <svg class="w-5 h-5 hidden dark:block text-jp-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 9h-1m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+      </button>
+      <a href="guida-giappone.pdf" download class="hidden md:inline-flex items-center gap-2 bg-jp-red hover:bg-jp-redDark text-white px-4 py-2 rounded-full text-sm font-bold shadow-lg shadow-jp-red/30 transition-colors cta-pulse">PDF</a>
+      <button id="hamburger" class="xl:hidden w-10 h-10 flex flex-col justify-center items-center gap-1.5 focus-ring" aria-label="Menu" data-i18n-aria="nav.menu">
+        <span class="block w-6 h-0.5 bg-jp-ink dark:bg-jp-washi"></span><span class="block w-6 h-0.5 bg-jp-ink dark:bg-jp-washi"></span><span class="block w-6 h-0.5 bg-jp-ink dark:bg-jp-washi"></span>
+      </button>
+    </div>
+  </div>
+  <div id="mobile-menu" class="xl:hidden glass border-t border-black/5 dark:border-white/10">
+    <div class="px-6 py-4 flex flex-col gap-3 text-sm font-medium">
+      <a href="itinerario.html" class="py-1" data-i18n="nav.itinerario">Itinerario</a>
+      <a href="preparazione.html" class="py-1" data-i18n="nav.preparazione">Preparazione</a>
+      <a href="esperienze.html" class="py-1" data-i18n="nav.esperienze">Esperienze</a>
+      <a href="pratica.html" class="py-1" data-i18n="nav.pratica">Guida Pratica</a>
+      <a href="setup-video.html" class="py-1" data-i18n="nav.video">Setup Video</a>
+      <a href="budget.html" class="py-1 current-page" data-i18n="nav.budget">Budget</a>
+      <a href="frasario.html" class="py-1" data-i18n="nav.frasario">Frasario</a>
+      <a href="faq.html" class="py-1" data-i18n="nav.faq">FAQ</a>
+      <a href="forum.html" class="py-1" data-i18n="nav.forum">Forum</a>
+      <a href="guida-giappone.pdf" download class="bg-jp-red text-white px-4 py-2.5 rounded-full text-center font-bold mt-2">Scarica PDF</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+<section class="page-header text-center">
+  <div class="kanji-watermark right-[-40px] top-[10px]" style="color: rgba(255,255,255,0.05)" aria-hidden="true">円</div>
+  <div class="max-w-4xl mx-auto relative z-10">
+    <div class="text-jp-gold text-sm tracking-[0.3em] uppercase mb-3 font-jp">予算 · <span data-i18n="budget.eyebrow">Budget</span></div>
+    <h1 class="font-display font-black text-4xl md:text-6xl mb-4 gradient-text" data-i18n="budget.title">Quanto serve davvero</h1>
+    <p class="text-lg text-white/80" data-i18n-html="budget.subtitle">Stima realistica <strong>per persona</strong>, 14 giorni, stile confortevole. Voli e hotel NON inclusi.</p>
+  </div>
+</section>
+
+<section class="py-16 md:py-20 px-6">
+  <div class="max-w-5xl mx-auto">
+    <div class="reveal glass rounded-2xl p-6 md:p-10 border border-black/5 dark:border-white/10">
+      <div class="space-y-5">
+        <div>
+          <div class="flex justify-between items-baseline mb-1"><div class="font-bold" data-i18n="budget.c1">Cibo (3 pasti × 14 giorni)</div><div class="font-mono text-jp-red dark:text-jp-gold">600 - 900 €</div></div>
+          <div class="budget-bar"><div class="budget-fill" data-fill="80"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between items-baseline mb-1"><div class="font-bold" data-i18n="budget.c2">Trasporti urbani (IC card)</div><div class="font-mono text-jp-red dark:text-jp-gold">90 - 130 €</div></div>
+          <div class="budget-bar"><div class="budget-fill" data-fill="15"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between items-baseline mb-1"><div class="font-bold" data-i18n="budget.c3">Shinkansen Kyoto → Tokyo</div><div class="font-mono text-jp-red dark:text-jp-gold">90 €</div></div>
+          <div class="budget-bar"><div class="budget-fill" data-fill="10"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between items-baseline mb-1"><div class="font-bold" data-i18n="budget.c4">Gita Nikko</div><div class="font-mono text-jp-red dark:text-jp-gold">45 €</div></div>
+          <div class="budget-bar"><div class="budget-fill" data-fill="5"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between items-baseline mb-1"><div class="font-bold" data-i18n="budget.c5">Ingressi templi/musei</div><div class="font-mono text-jp-red dark:text-jp-gold">80 - 120 €</div></div>
+          <div class="budget-bar"><div class="budget-fill" data-fill="14"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between items-baseline mb-1"><div class="font-bold" data-i18n="budget.c6">Souvenir tradizionali</div><div class="font-mono text-jp-red dark:text-jp-gold">150 - 300 €</div></div>
+          <div class="budget-bar"><div class="budget-fill" data-fill="30"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between items-baseline mb-1"><div class="font-bold text-jp-red dark:text-jp-gold" data-i18n="budget.c7">Otaku / anime / manga / figure</div><div class="font-mono text-jp-red dark:text-jp-gold font-bold">300 - 1.000 €</div></div>
+          <div class="budget-bar"><div class="budget-fill" data-fill="100"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between items-baseline mb-1"><div class="font-bold" data-i18n="budget.c8">Shopping vario + cancelleria</div><div class="font-mono text-jp-red dark:text-jp-gold">100 - 250 €</div></div>
+          <div class="budget-bar"><div class="budget-fill" data-fill="25"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between items-baseline mb-1"><div class="font-bold" data-i18n="budget.c9">Kappabashi (coltelli/ceramica)</div><div class="font-mono text-jp-red dark:text-jp-gold">80 - 200 €</div></div>
+          <div class="budget-bar"><div class="budget-fill" data-fill="20"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between items-baseline mb-1"><div class="font-bold" data-i18n="budget.c10">eSIM 15 giorni</div><div class="font-mono text-jp-red dark:text-jp-gold">15 - 25 €</div></div>
+          <div class="budget-bar"><div class="budget-fill" data-fill="3"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between items-baseline mb-1"><div class="font-bold" data-i18n="budget.c11">Yamato Takkyubin valigie</div><div class="font-mono text-jp-red dark:text-jp-gold">12 - 15 €</div></div>
+          <div class="budget-bar"><div class="budget-fill" data-fill="2"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between items-baseline mb-1"><div class="font-bold" data-i18n="budget.c12">Imprevisti / margine</div><div class="font-mono text-jp-red dark:text-jp-gold">100 - 200 €</div></div>
+          <div class="budget-bar"><div class="budget-fill" data-fill="20"></div></div>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t-2 border-jp-red flex justify-between items-baseline">
+        <div class="font-display font-black text-2xl" data-i18n="budget.total">Totale stimato</div>
+        <div class="font-display font-black text-3xl gradient-text-red">1.700 — 3.500 €</div>
+      </div>
+      <div class="text-xs text-right text-jp-ink/60 dark:text-jp-washi/60 mt-1" data-i18n="budget.note">a persona · voli e hotel esclusi</div>
+    </div>
+
+    <div class="reveal reveal-delay-1 mt-8 bg-jp-red/5 dark:bg-jp-gold/5 border border-jp-red/20 dark:border-jp-gold/20 rounded-2xl p-8">
+      <h3 class="font-display font-bold text-xl mb-4 flex items-center gap-2">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 text-jp-red dark:text-jp-gold"><path d="M9 21h6M10 18h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.6.8 1 1.5 1 2.5v1h6v-1c0-1 .4-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg> <span data-i18n="budget.tips_title">Come risparmiare senza rinunciare</span>
+      </h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+        <div>✓ <strong>Colazione konbini</strong> — onigiri 150¥, caffè 120¥, sandwich 300¥.</div>
+        <div>✓ <strong>Ramen / gyudon / curry</strong> — pranzi 800-1.200¥ già ottimi.</div>
+        <div>✓ <strong>Tax-free sopra 5.500¥</strong> — 8-10% di sconto (mostra passaporto).</div>
+        <div>✓ <strong>Acqua di rubinetto</strong> ottima — borraccia riutilizzabile.</div>
+        <div>✓ <strong>Niente JR Pass</strong> per questo itinerario.</div>
+        <div>✓ <strong>Lavanderia in hotel</strong> — porta zaino da cabina, lavi ogni 4-5 giorni.</div>
+      </div>
+    </div>
+
+    <div class="mt-16 flex flex-col sm:flex-row justify-between items-center gap-4">
+      <a href="setup-video.html" class="inline-flex items-center gap-2 text-sm font-bold text-jp-red dark:text-jp-gold hover:gap-3 transition-all">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+        Setup Video
+      </a>
+      <a href="frasario.html" class="inline-flex items-center gap-2 text-sm font-bold text-jp-red dark:text-jp-gold hover:gap-3 transition-all">
+        Prossima: Frasario
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="bg-black text-white/70 py-10 px-6 mt-10">
+  <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-sm">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 bg-jp-red rounded-full flex items-center justify-center"><span class="text-white font-jp font-black">日</span></div>
+      <div><div class="font-display font-bold text-white" data-i18n="site.name">Giappone 2026</div><div class="text-xs" data-i18n="footer.line">© 2026 Gabriele Bottai</div></div>
+    </div>
+    <div class="flex items-center gap-6 text-xs uppercase tracking-widest">
+      <a href="index.html" class="link-jp hover:text-jp-gold" data-i18n="footer.home" data-i18n="footer.home">Home</a>
+      <a href="guida-giappone.pdf" download class="link-jp hover:text-jp-gold" data-i18n="footer.pdf">PDF</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/i18n.js" defer></script>
+<script src="assets/script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+@variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: Inter, system-ui, sans-serif;
+  --font-jp: "Noto Serif JP", "Shippori Mincho", serif;
+  --font-display: "Shippori Mincho", "Noto Serif JP", serif;
+
+  --color-jp-red: #bc002d;
+  --color-jp-redDark: #8b0000;
+  --color-jp-gold: #d4af37;
+  --color-jp-goldLight: #e6c659;
+  --color-jp-ink: #0f0f10;
+  --color-jp-washi: #f5f0e8;
+  --color-jp-washiDark: #ebe3d5;
+  --color-jp-stone: #2a2a2d;
+  --color-jp-sumi: #1a1a1a;
+}

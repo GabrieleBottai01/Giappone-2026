@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Itinerario 14 giorni · Giappone 2026</title>
+<meta name="description" content="Itinerario giorno per giorno: Osaka (3 notti), Kyoto (4 notti), Tokyo (6 notti) + Nara e Nikko.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%23bc002d'/><text x='16' y='22' font-family='Noto Serif JP,serif' font-size='18' font-weight='900' text-anchor='middle' fill='white'>日</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Noto+Serif+JP:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tailwind.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="bg-jp-washi dark:bg-jp-ink text-jp-ink dark:text-jp-washi antialiased transition-colors duration-300">
+
+<div id="scroll-progress"></div>
+<div id="sakura-container" aria-hidden="true">
+  <div class="sakura s1"></div><div class="sakura s3"></div><div class="sakura s5"></div><div class="sakura s7"></div>
+</div>
+
+<!-- NAV -->
+<nav class="fixed w-full z-50 glass border-b border-black/5 dark:border-white/10">
+  <div class="max-w-7xl mx-auto px-6 h-16 md:h-20 flex items-center justify-between">
+    <a href="index.html" class="flex items-center gap-3 group">
+      <div class="w-10 h-10 bg-jp-red flex items-center justify-center rounded-full shadow-lg shadow-jp-red/40 group-hover:scale-110 transition-transform">
+        <span class="text-white font-jp font-black text-lg">日</span>
+      </div>
+      <div class="leading-tight">
+        <div class="font-display font-bold text-sm md:text-base" data-i18n="site.name">Giappone 2026</div>
+        <div class="text-[10px] md:text-xs text-jp-red dark:text-jp-gold tracking-widest uppercase">Osaka · Kyoto · Tokyo</div>
+      </div>
+    </a>
+    <div class="flex items-center gap-2 md:gap-5">
+      <div class="hidden xl:flex items-center gap-4 text-sm font-medium">
+        <a href="itinerario.html" class="link-jp active" data-i18n="nav.itinerario">Itinerario</a>
+        <a href="preparazione.html" class="link-jp" data-i18n="nav.preparazione">Preparazione</a>
+        <a href="esperienze.html" class="link-jp" data-i18n="nav.esperienze">Esperienze</a>
+        <a href="pratica.html" class="link-jp" data-i18n="nav.pratica">Pratica</a>
+        <a href="setup-video.html" class="link-jp" data-i18n="nav.video">Video</a>
+        <a href="budget.html" class="link-jp" data-i18n="nav.budget">Budget</a>
+        <a href="frasario.html" class="link-jp" data-i18n="nav.frasario">Frasario</a>
+        <a href="faq.html" class="link-jp" data-i18n="nav.faq">FAQ</a>
+        <a href="forum.html" class="link-jp" data-i18n="nav.forum">Forum</a>
+      </div>
+      <div data-lang-switcher class="inline-block"></div>
+      <button id="theme-toggle" class="w-10 h-10 rounded-full hover:bg-black/5 dark:hover:bg-white/5 flex items-center justify-center transition-colors focus-ring" aria-label="Cambia tema" data-i18n-aria="nav.theme">
+        <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        <svg class="w-5 h-5 hidden dark:block text-jp-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 9h-1m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+      </button>
+      <a href="guida-giappone.pdf" download class="hidden md:inline-flex items-center gap-2 bg-jp-red hover:bg-jp-redDark text-white px-4 py-2 rounded-full text-sm font-bold shadow-lg shadow-jp-red/30 transition-colors cta-pulse">PDF</a>
+      <button id="hamburger" class="xl:hidden w-10 h-10 flex flex-col justify-center items-center gap-1.5 focus-ring" aria-label="Menu" data-i18n-aria="nav.menu">
+        <span class="block w-6 h-0.5 bg-jp-ink dark:bg-jp-washi"></span>
+        <span class="block w-6 h-0.5 bg-jp-ink dark:bg-jp-washi"></span>
+        <span class="block w-6 h-0.5 bg-jp-ink dark:bg-jp-washi"></span>
+      </button>
+    </div>
+  </div>
+  <div id="mobile-menu" class="xl:hidden glass border-t border-black/5 dark:border-white/10">
+    <div class="px-6 py-4 flex flex-col gap-3 text-sm font-medium">
+      <a href="itinerario.html" class="py-1 current-page" data-i18n="nav.itinerario">Itinerario</a>
+      <a href="preparazione.html" class="py-1" data-i18n="nav.preparazione">Preparazione</a>
+      <a href="esperienze.html" class="py-1" data-i18n="nav.esperienze">Esperienze</a>
+      <a href="pratica.html" class="py-1" data-i18n="nav.pratica">Guida Pratica</a>
+      <a href="setup-video.html" class="py-1" data-i18n="nav.video">Setup Video</a>
+      <a href="budget.html" class="py-1" data-i18n="nav.budget">Budget</a>
+      <a href="frasario.html" class="py-1" data-i18n="nav.frasario">Frasario</a>
+      <a href="faq.html" class="py-1" data-i18n="nav.faq">FAQ</a>
+      <a href="forum.html" class="py-1" data-i18n="nav.forum">Forum</a>
+      <a href="guida-giappone.pdf" download class="bg-jp-red text-white px-4 py-2.5 rounded-full text-center font-bold mt-2">Scarica PDF</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+<!-- PAGE HEADER -->
+<section class="page-header text-center">
+  <div class="kanji-watermark right-[-40px] top-[10px]" style="color: rgba(255,255,255,0.05)" aria-hidden="true">日</div>
+  <div class="max-w-4xl mx-auto relative z-10">
+    <div class="text-jp-gold text-sm tracking-[0.3em] uppercase mb-3 font-jp">日程 · <span data-i18n="itin.eyebrow">Itinerario</span></div>
+    <h1 class="font-display font-black text-4xl md:text-6xl mb-4 gradient-text" data-i18n="itin.title">14 giorni, giorno per giorno</h1>
+    <p class="text-lg text-white/80" data-i18n="itin.subtitle">Clicca un giorno per espanderne i dettagli.</p>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="py-16 md:py-20 px-6">
+  <div class="max-w-5xl mx-auto">
+    <div class="relative">
+      <div class="timeline-line"></div>
+
+      <!-- G1 -->
+      <div class="reveal day-item mb-5">
+        <div class="day-dot"></div>
+        <div class="day-card glass border border-black/10 dark:border-white/10 rounded-xl p-5 md:p-6" onclick="this.classList.toggle('open')">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex-1">
+              <div class="flex items-center gap-3 mb-1">
+                <span class="font-jp text-jp-red font-black text-xl">一</span>
+                <span class="text-xs tracking-widest uppercase text-jp-red dark:text-jp-gold font-bold" data-i18n="itin.d1.city">Giorno 1 · Osaka</span>
+              </div>
+              <h3 class="font-display font-bold text-xl md:text-2xl" data-i18n="itin.d1.title">Arrivo e primo impatto — Dotonbori</h3>
+              <p class="text-sm mt-1 text-jp-ink/70 dark:text-jp-washi/70" data-i18n="itin.d1.sub">Atterraggio a KIX, check-in, prima immersione nei neon del Kansai.</p>
+            </div>
+            <svg class="chevron w-5 h-5 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </div>
+          <div class="day-details mt-4 pt-4 border-t border-black/10 dark:border-white/10">
+            <ul class="space-y-2 text-sm">
+              <li><strong>Pomeriggio:</strong> Arrivo KIX → treno Nankai/Haruka fino a Namba/Shin-Osaka. Check-in a Shinsaibashi/Namba.</li>
+              <li><strong>Sera:</strong> Dotonbori — Glico Sign, canali, takoyaki a Wanaka, kushikatsu.</li>
+              <li class="text-jp-red dark:text-jp-gold"><strong>Tip:</strong> Ritira una carta IC (ICOCA/Suica) in aeroporto o in stazione.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- G2 -->
+      <div class="reveal day-item mb-5">
+        <div class="day-dot"></div>
+        <div class="day-card glass border border-black/10 dark:border-white/10 rounded-xl p-5 md:p-6" onclick="this.classList.toggle('open')">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex-1">
+              <div class="flex items-center gap-3 mb-1"><span class="font-jp text-jp-red font-black text-xl">二</span><span class="text-xs tracking-widest uppercase text-jp-red dark:text-jp-gold font-bold" data-i18n="itin.d2.city">Giorno 2 · Osaka</span></div>
+              <h3 class="font-display font-bold text-xl md:text-2xl" data-i18n="itin.d2.title">Castello + Umeda Sky + tramonto</h3>
+              <p class="text-sm mt-1 text-jp-ink/70 dark:text-jp-washi/70" data-i18n="itin.d2.sub">Mattina al castello, pranzo al Kuromon, tramonto dall'Umeda Sky.</p>
+            </div>
+            <svg class="chevron w-5 h-5 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </div>
+          <div class="day-details mt-4 pt-4 border-t border-black/10 dark:border-white/10">
+            <ul class="space-y-2 text-sm">
+              <li><strong>Mattina:</strong> Castello di Osaka e parco circostante.</li>
+              <li><strong>Pranzo:</strong> Kuromon Market — sushi al bancone, fragole giganti, wagyu.</li>
+              <li><strong>Pomeriggio:</strong> Shinsekai + torre Tsutenkaku, pausa in un kissaten.</li>
+              <li><strong>Sera:</strong> Umeda Sky per il tramonto, cena a Nakazakicho.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- G3 -->
+      <div class="reveal day-item mb-5">
+        <div class="day-dot"></div>
+        <div class="day-card glass border border-black/10 dark:border-white/10 rounded-xl p-5 md:p-6" onclick="this.classList.toggle('open')">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex-1">
+              <div class="flex items-center gap-3 mb-1"><span class="font-jp text-jp-red font-black text-xl">三</span><span class="text-xs tracking-widest uppercase text-jp-red dark:text-jp-gold font-bold" data-i18n="itin.d3.city">Giorno 3 · Osaka</span></div>
+              <h3 class="font-display font-bold text-xl md:text-2xl" data-i18n="itin.d3.title">teamLab Botanical + Shinsekai</h3>
+              <p class="text-sm mt-1 text-jp-ink/70 dark:text-jp-washi/70" data-i18n="itin.d3.sub">Arte immersiva, mercati tradizionali, spedizione valigie a Kyoto.</p>
+            </div>
+            <svg class="chevron w-5 h-5 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </div>
+          <div class="day-details mt-4 pt-4 border-t border-black/10 dark:border-white/10">
+            <ul class="space-y-2 text-sm">
+              <li><strong>Mattina:</strong> Sumiyoshi Taisha, ponte arcuato iconico.</li>
+              <li><strong>Pomeriggio:</strong> teamLab Botanical Garden — biglietto OBBLIGATORIO.</li>
+              <li class="text-jp-red dark:text-jp-gold"><strong>Tip:</strong> Spedisci le valigie a Kyoto via Yamato Takkyubin (2.000¥/valigia).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- G4 -->
+      <div class="reveal day-item mb-5">
+        <div class="day-dot"></div>
+        <div class="day-card glass border border-black/10 dark:border-white/10 rounded-xl p-5 md:p-6" onclick="this.classList.toggle('open')">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex-1">
+              <div class="flex items-center gap-3 mb-1"><span class="font-jp text-jp-red font-black text-xl">四</span><span class="text-xs tracking-widest uppercase text-jp-red dark:text-jp-gold font-bold" data-i18n="itin.d4.city">Giorno 4 · Nara → Kyoto</span></div>
+              <h3 class="font-display font-bold text-xl md:text-2xl" data-i18n="itin.d4.title">I cervi di Nara, poi Kyoto</h3>
+              <p class="text-sm mt-1 text-jp-ink/70 dark:text-jp-washi/70" data-i18n="itin.d4.sub">Cervi sacri, Todai-ji gigante, mochi pestati dal vivo, transito in serata.</p>
+            </div>
+            <svg class="chevron w-5 h-5 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </div>
+          <div class="day-details mt-4 pt-4 border-t border-black/10 dark:border-white/10">
+            <ul class="space-y-2 text-sm">
+              <li><strong>Mattina:</strong> Treno Osaka → Nara (45 min). Parco di Nara, cervi che si inchinano, Todai-ji.</li>
+              <li><strong>Pranzo:</strong> Nakatanidou — mochi pestati live, coda lunga ma spettacolo.</li>
+              <li><strong>Pomeriggio:</strong> Kasuga Taisha, poi treno per Kyoto.</li>
+              <li><strong>Sera:</strong> Check-in Kyoto, cena in Pontocho.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- G5 -->
+      <div class="reveal day-item mb-5">
+        <div class="day-dot"></div>
+        <div class="day-card glass border border-black/10 dark:border-white/10 rounded-xl p-5 md:p-6" onclick="this.classList.toggle('open')">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex-1">
+              <div class="flex items-center gap-3 mb-1"><span class="font-jp text-jp-red font-black text-xl">五</span><span class="text-xs tracking-widest uppercase text-jp-red dark:text-jp-gold font-bold" data-i18n="itin.d5.city">Giorno 5 · Kyoto</span></div>
+              <h3 class="font-display font-bold text-xl md:text-2xl" data-i18n="itin.d5.title">Fushimi Inari all'alba, poi Higashiyama</h3>
+              <p class="text-sm mt-1 text-jp-ink/70 dark:text-jp-washi/70" data-i18n="itin.d5.sub">Sveglia alle 5:00. I 10.000 torii rossi deserti valgono la notte in bianco.</p>
+            </div>
+            <svg class="chevron w-5 h-5 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </div>
+          <div class="day-details mt-4 pt-4 border-t border-black/10 dark:border-white/10">
+            <ul class="space-y-2 text-sm">
+              <li><strong>6:00:</strong> Fushimi Inari Taisha. 1-2h per la Yotsutsuji. Zero turisti, luce morbida.</li>
+              <li><strong>Mattina tarda:</strong> Colazione in un caffè di Gion.</li>
+              <li><strong>Pomeriggio:</strong> Kiyomizu-dera, Sannen-zaka / Ninen-zaka, Yasaka-jinja, pagoda Hokan-ji.</li>
+              <li><strong>Sera:</strong> Gion / Shirakawa, cena kaiseki o izakaya.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- G6 -->
+      <div class="reveal day-item mb-5">
+        <div class="day-dot"></div>
+        <div class="day-card glass border border-black/10 dark:border-white/10 rounded-xl p-5 md:p-6" onclick="this.classList.toggle('open')">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex-1">
+              <div class="flex items-center gap-3 mb-1"><span class="font-jp text-jp-red font-black text-xl">六</span><span class="text-xs tracking-widest uppercase text-jp-red dark:text-jp-gold font-bold" data-i18n="itin.d6.city">Giorno 6 · Kyoto</span></div>
+              <h3 class="font-display font-bold text-xl md:text-2xl" data-i18n="itin.d6.title">Il padiglione d'oro + zen</h3>
+              <p class="text-sm mt-1 text-jp-ink/70 dark:text-jp-washi/70" data-i18n="itin.d6.sub">Kinkaku-ji, Ryoan-ji, Nijo.</p>
+            </div>
+            <svg class="chevron w-5 h-5 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </div>
+          <div class="day-details mt-4 pt-4 border-t border-black/10 dark:border-white/10">
+            <ul class="space-y-2 text-sm">
+              <li><strong>Mattina:</strong> Kinkaku-ji (Padiglione d'oro) + Ryoan-ji (giardino karesansui con 15 pietre).</li>
+              <li><strong>Pomeriggio:</strong> Castello Nijo + Nishiki Market.</li>
+              <li><strong>Sera:</strong> Pontocho / Kawaramachi, cena in un ryotei di media fascia.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- G7 -->
+      <div class="reveal day-item mb-5">
+        <div class="day-dot"></div>
+        <div class="day-card glass border border-black/10 dark:border-white/10 rounded-xl p-5 md:p-6" onclick="this.classList.toggle('open')">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex-1">
+              <div class="flex items-center gap-3 mb-1"><span class="font-jp text-jp-red font-black text-xl">七</span><span class="text-xs tracking-widest uppercase text-jp-red dark:text-jp-gold font-bold" data-i18n="itin.d7.city">Giorno 7 · Kyoto</span></div>
+              <h3 class="font-display font-bold text-xl md:text-2xl" data-i18n="itin.d7.title">Arashiyama + bambù + Philosopher's Path</h3>
+              <p class="text-sm mt-1 text-jp-ink/70 dark:text-jp-washi/70" data-i18n="itin.d7.sub">La foresta di bambù all'alba è cinema puro.</p>
+            </div>
+            <svg class="chevron w-5 h-5 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </div>
+          <div class="day-details mt-4 pt-4 border-t border-black/10 dark:border-white/10">
+            <ul class="space-y-2 text-sm">
+              <li><strong>6:30:</strong> Foresta di bambù Arashiyama DESERTA. Resta fino alle 8:00 max.</li>
+              <li><strong>Mattina:</strong> Tenryu-ji, ponte Togetsukyo, Okochi Sanso villa.</li>
+              <li><strong>Pomeriggio:</strong> Philosopher's Path, Ginkaku-ji.</li>
+              <li><strong>Sera:</strong> Rientro Shijo-Kawaramachi, cena izakaya.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- G8 -->
+      <div class="reveal day-item mb-5">
+        <div class="day-dot"></div>
+        <div class="day-card glass border border-black/10 dark:border-white/10 rounded-xl p-5 md:p-6" onclick="this.classList.toggle('open')">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex-1">
+              <div class="flex items-center gap-3 mb-1"><span class="font-jp text-jp-red font-black text-xl">八</span><span class="text-xs tracking-widest uppercase text-jp-red dark:text-jp-gold font-bold" data-i18n="itin.d8.city">Giorno 8 · Kyoto → Tokyo</span></div>
+              <h3 class="font-display font-bold text-xl md:text-2xl" data-i18n="itin.d8.title">Shinkansen + Asakusa</h3>
+              <p class="text-sm mt-1 text-jp-ink/70 dark:text-jp-washi/70" data-i18n="itin.d8.sub">320 km/h verso Tokyo, poi Senso-ji e Nakamise.</p>
+            </div>
+            <svg class="chevron w-5 h-5 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </div>
+          <div class="day-details mt-4 pt-4 border-t border-black/10 dark:border-white/10">
+            <ul class="space-y-2 text-sm">
+              <li><strong>Mattina:</strong> Shinkansen Kyoto → Tokyo (2h15). Siediti a destra per il Fuji.</li>
+              <li><strong>Pomeriggio:</strong> Check-in ad Asakusa. Senso-ji + Nakamise-dori.</li>
+              <li><strong>Sera:</strong> Vista notturna dello Skytree dall'Hoppy-dori, izakaya storica.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- G9 -->
+      <div class="reveal day-item mb-5">
+        <div class="day-dot"></div>
+        <div class="day-card glass border border-black/10 dark:border-white/10 rounded-xl p-5 md:p-6" onclick="this.classList.toggle('open')">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex-1">
+              <div class="flex items-center gap-3 mb-1"><span class="font-jp text-jp-red font-black text-xl">九</span><span class="text-xs tracking-widest uppercase text-jp-red dark:text-jp-gold font-bold" data-i18n="itin.d9.city">Giorno 9 · Tokyo</span></div>
+              <h3 class="font-display font-bold text-xl md:text-2xl" data-i18n="itin.d9.title">Shibuya + Harajuku + Omotesando</h3>
+              <p class="text-sm mt-1 text-jp-ink/70 dark:text-jp-washi/70" data-i18n="itin.d9.sub">L'incrocio più famoso del mondo, moda kawaii, architetti.</p>
+            </div>
+            <svg class="chevron w-5 h-5 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </div>
+          <div class="day-details mt-4 pt-4 border-t border-black/10 dark:border-white/10">
+            <ul class="space-y-2 text-sm">
+              <li><strong>Mattina:</strong> Meiji Jingu (tempio shintoista nel bosco).</li>
+              <li><strong>Pomeriggio:</strong> Takeshita-dori → Omotesando (architettura firmata).</li>
+              <li><strong>Sera:</strong> Shibuya Crossing, Shibuya Yokocho, Shibuya Sky per il 360°.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- G10 -->
+      <div class="reveal day-item mb-5">
+        <div class="day-dot"></div>
+        <div class="day-card glass border border-black/10 dark:border-white/10 rounded-xl p-5 md:p-6" onclick="this.classList.toggle('open')">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex-1">
+              <div class="flex items-center gap-3 mb-1"><span class="font-jp text-jp-red font-black text-xl">十</span><span class="text-xs tracking-widest uppercase text-jp-red dark:text-jp-gold font-bold" data-i18n="itin.d10.city">Giorno 10 · Tokyo</span></div>
+              <h3 class="font-display font-bold text-xl md:text-2xl" data-i18n="itin.d10.title">teamLab Planets + Ginza + Tsukiji</h3>
+              <p class="text-sm mt-1 text-jp-ink/70 dark:text-jp-washi/70" data-i18n="itin.d10.sub">Arte immersiva digitale, mercato, shopping premium.</p>
+            </div>
+            <svg class="chevron w-5 h-5 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </div>
+          <div class="day-details mt-4 pt-4 border-t border-black/10 dark:border-white/10">
+            <ul class="space-y-2 text-sm">
+              <li><strong>Mattina:</strong> Tsukiji Outer Market — sushi breakfast, coltelli a Kappabashi.</li>
+              <li><strong>Metà giornata:</strong> teamLab Planets (40 min, prenota).</li>
+              <li><strong>Pomeriggio:</strong> Ginza — Itoya, Uniqlo, boutique.</li>
+              <li><strong>Sera:</strong> Omakase (prenotato con 2-4 settimane d'anticipo).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- G11 -->
+      <div class="reveal day-item mb-5">
+        <div class="day-dot"></div>
+        <div class="day-card glass border border-black/10 dark:border-white/10 rounded-xl p-5 md:p-6" onclick="this.classList.toggle('open')">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex-1">
+              <div class="flex items-center gap-3 mb-1"><span class="font-jp text-jp-red font-black text-xl">十一</span><span class="text-xs tracking-widest uppercase text-jp-red dark:text-jp-gold font-bold" data-i18n="itin.d11.city">Giorno 11 · Tokyo</span></div>
+              <h3 class="font-display font-bold text-xl md:text-2xl" data-i18n="itin.d11.title">Akihabara + Nakano — giornata otaku</h3>
+              <p class="text-sm mt-1 text-jp-ink/70 dark:text-jp-washi/70" data-i18n="itin.d11.sub">Manga, anime, figure, retrogaming.</p>
+            </div>
+            <svg class="chevron w-5 h-5 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </div>
+          <div class="day-details mt-4 pt-4 border-t border-black/10 dark:border-white/10">
+            <ul class="space-y-2 text-sm">
+              <li><strong>Mattina:</strong> Nakano Broadway — 4 piani di Mandarake (usato raro).</li>
+              <li><strong>Pomeriggio:</strong> Akihabara — Super Potato, Radio Kaikan, Animate, Don Quijote.</li>
+              <li><strong>Sera:</strong> Cartelloni neon Akihabara, cena ramen/gyoza in vicolo.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- G12 -->
+      <div class="reveal day-item mb-5">
+        <div class="day-dot"></div>
+        <div class="day-card glass border border-black/10 dark:border-white/10 rounded-xl p-5 md:p-6" onclick="this.classList.toggle('open')">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex-1">
+              <div class="flex items-center gap-3 mb-1"><span class="font-jp text-jp-red font-black text-xl">十二</span><span class="text-xs tracking-widest uppercase text-jp-red dark:text-jp-gold font-bold" data-i18n="itin.d12.city">Giorno 12 · Tokyo → Nikko</span></div>
+              <h3 class="font-display font-bold text-xl md:text-2xl" data-i18n="itin.d12.title">Gita a Nikko — templi nel bosco</h3>
+              <p class="text-sm mt-1 text-jp-ink/70 dark:text-jp-washi/70" data-i18n="itin.d12.sub">Il santuario più decorato del Giappone, cascata Kegon.</p>
+            </div>
+            <svg class="chevron w-5 h-5 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </div>
+          <div class="day-details mt-4 pt-4 border-t border-black/10 dark:border-white/10">
+            <ul class="space-y-2 text-sm">
+              <li><strong>7:00:</strong> Limited Express Asakusa → Nikko (2h). Compra "Nikko All Area" pass.</li>
+              <li><strong>Mattina:</strong> Toshogu (mausoleo di Tokugawa Ieyasu).</li>
+              <li><strong>Pomeriggio:</strong> Lago Chuzenji + cascata Kegon (97 m).</li>
+              <li><strong>Sera:</strong> Rientro a Tokyo.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- G13 -->
+      <div class="reveal day-item mb-5">
+        <div class="day-dot"></div>
+        <div class="day-card glass border border-black/10 dark:border-white/10 rounded-xl p-5 md:p-6" onclick="this.classList.toggle('open')">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex-1">
+              <div class="flex items-center gap-3 mb-1"><span class="font-jp text-jp-red font-black text-xl">十三</span><span class="text-xs tracking-widest uppercase text-jp-red dark:text-jp-gold font-bold" data-i18n="itin.d13.city">Giorno 13 · Tokyo</span></div>
+              <h3 class="font-display font-bold text-xl md:text-2xl" data-i18n="itin.d13.title">Ueno + Yanaka + mercato</h3>
+              <p class="text-sm mt-1 text-jp-ink/70 dark:text-jp-washi/70" data-i18n="itin.d13.sub">Il lato "vecchia Tokyo" — Shitamachi autentica.</p>
+            </div>
+            <svg class="chevron w-5 h-5 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </div>
+          <div class="day-details mt-4 pt-4 border-t border-black/10 dark:border-white/10">
+            <ul class="space-y-2 text-sm">
+              <li><strong>Mattina:</strong> Museo Nazionale di Tokyo (Ueno).</li>
+              <li><strong>Pomeriggio:</strong> Yanaka Ginza — sembra il Giappone anni '60.</li>
+              <li><strong>Sera:</strong> Mercatino di quartiere o cena di addio.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- G14 -->
+      <div class="reveal day-item mb-5">
+        <div class="day-dot"></div>
+        <div class="day-card glass border border-black/10 dark:border-white/10 rounded-xl p-5 md:p-6" onclick="this.classList.toggle('open')">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex-1">
+              <div class="flex items-center gap-3 mb-1"><span class="font-jp text-jp-red font-black text-xl">十四</span><span class="text-xs tracking-widest uppercase text-jp-red dark:text-jp-gold font-bold" data-i18n="itin.d14.city">Giorno 14 · Partenza</span></div>
+              <h3 class="font-display font-bold text-xl md:text-2xl">Souvenirs last minute + HND</h3>
+              <p class="text-sm mt-1 text-jp-ink/70 dark:text-jp-washi/70" data-i18n="itin.d14.sub">Ultimi acquisti, saluti al Senso-ji, volo serale.</p>
+            </div>
+            <svg class="chevron w-5 h-5 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </div>
+          <div class="day-details mt-4 pt-4 border-t border-black/10 dark:border-white/10">
+            <ul class="space-y-2 text-sm">
+              <li><strong>Mattina:</strong> Shopping rapido, checkout.</li>
+              <li><strong>Pomeriggio:</strong> Keikyu line Asakusa → Haneda senza cambi.</li>
+              <li class="text-jp-red dark:text-jp-gold"><strong>Tip:</strong> In aeroporto, tax-free refund se hai acquisti eligibili (5.500¥+).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Next / Back navigation -->
+    <div class="mt-16 flex flex-col sm:flex-row justify-between items-center gap-4">
+      <a href="index.html" class="inline-flex items-center gap-2 text-sm font-bold text-jp-red dark:text-jp-gold hover:gap-3 transition-all">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg data-i18n="footer.home">Home</a>
+      <a href="preparazione.html" class="inline-flex items-center gap-2 text-sm font-bold text-jp-red dark:text-jp-gold hover:gap-3 transition-all">
+        Prossima: Preparazione
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="bg-black text-white/70 py-10 px-6 mt-10">
+  <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-sm">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 bg-jp-red rounded-full flex items-center justify-center"><span class="text-white font-jp font-black">日</span></div>
+      <div>
+        <div class="font-display font-bold text-white" data-i18n="site.name">Giappone 2026</div>
+        <div class="text-xs" data-i18n="footer.line">© 2026 Gabriele Bottai</div>
+      </div>
+    </div>
+    <div class="flex items-center gap-6 text-xs uppercase tracking-widest">
+      <a href="index.html" class="link-jp hover:text-jp-gold" data-i18n="footer.home" data-i18n="footer.home">Home</a>
+      <a href="guida-giappone.pdf" download class="link-jp hover:text-jp-gold" data-i18n="footer.pdf">PDF</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/i18n.js" defer></script>
+<script src="assets/script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,1920 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Guida Giappone — Maggio 2026</title>
+<style>
+  @page {
+    size: A4;
+    margin: 15mm 12mm 18mm 12mm;
+    @bottom-center {
+      content: counter(page);
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    font-family: -apple-system, "Helvetica Neue", "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.5;
+    color: #1a1a1a;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body { padding: 0 4mm; }
+
+  /* COVER */
+  .cover {
+    page-break-after: always;
+    height: 260mm;
+    text-align: center;
+    background-color: #bc002d;
+    background-image: linear-gradient(135deg, #bc002d 0%, #8b0000 40%, #1a1a1a 100%);
+    color: #ffffff;
+    border-radius: 6px;
+    padding: 65mm 20mm 40mm 20mm;
+    margin: 0;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .cover .kanji { font-size: 84pt; line-height: 1; margin: 0 0 15mm 0; font-weight: bold; letter-spacing: 10pt; color: #ffffff; }
+  .cover .title-main { font-size: 32pt; margin: 0 0 6mm 0; letter-spacing: 2pt; color: #ffffff; font-weight: bold; }
+  .cover .sub { font-size: 15pt; margin: 0 0 30mm 0; font-style: italic; color: #f5f5f5; }
+  .cover .meta { font-size: 12pt; line-height: 1.9; border-top: 1px solid #ffffff; padding-top: 10mm; max-width: 100mm; margin: 0 auto; color: #ffffff; }
+  .cover .meta strong { color: #ffffff; }
+
+  /* Typography */
+  h1 {
+    font-size: 20pt;
+    color: #bc002d;
+    border-bottom: 3px solid #bc002d;
+    padding-bottom: 3mm;
+    margin-top: 10mm;
+    margin-bottom: 6mm;
+    page-break-before: always;
+    page-break-after: avoid;
+  }
+  h1.no-break { page-break-before: auto; }
+  h2 {
+    font-size: 15pt;
+    color: #1a1a1a;
+    margin-top: 8mm;
+    margin-bottom: 3mm;
+    border-left: 4px solid #bc002d;
+    padding-left: 4mm;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-size: 12pt;
+    color: #333;
+    margin-top: 5mm;
+    margin-bottom: 2mm;
+    page-break-after: avoid;
+  }
+  p { margin: 2mm 0; }
+  a { color: #0050a5; text-decoration: none; word-break: break-all; }
+
+  /* Info boxes */
+  .info-box {
+    background: #f7f3ed;
+    border: 1px solid #e0d5c0;
+    border-radius: 6px;
+    padding: 4mm 6mm;
+    margin: 4mm 0;
+  }
+  .info-box.red { background: #fef5f5; border-color: #f0c0c0; }
+  .info-box.blue { background: #eff6fd; border-color: #bcd5ee; }
+  .info-box.yellow { background: #fff9e6; border-color: #e8d478; }
+  .info-box.green { background: #f0f8e8; border-color: #bcd9a0; }
+  .info-box h3 { margin-top: 0; }
+
+  /* Day cards */
+  .day {
+    page-break-inside: avoid;
+    margin-bottom: 8mm;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 5mm 6mm;
+    background: white;
+  }
+  .day-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 2px solid #bc002d;
+    padding-bottom: 2mm;
+    margin-bottom: 4mm;
+  }
+  .day-header .num { font-size: 16pt; font-weight: bold; color: #bc002d; }
+  .day-header .date { font-size: 10pt; color: #666; }
+  .day-title { font-size: 13pt; font-weight: bold; margin: 2mm 0 4mm 0; color: #1a1a1a; }
+
+  .schedule { margin: 3mm 0; }
+  .schedule-item {
+    display: flex;
+    gap: 4mm;
+    padding: 1.5mm 0;
+    border-bottom: 1px dotted #e0e0e0;
+  }
+  .schedule-item:last-child { border-bottom: none; }
+  .schedule-item .time {
+    font-weight: bold;
+    color: #bc002d;
+    flex: 0 0 22mm;
+    font-variant-numeric: tabular-nums;
+  }
+  .schedule-item .what { flex: 1; }
+
+  .tag {
+    display: inline-block;
+    font-size: 8.5pt;
+    padding: 1mm 3mm;
+    border-radius: 10px;
+    margin: 1mm 1mm 1mm 0;
+    font-weight: 500;
+  }
+  .tag-photo { background: #ffe8c7; color: #7a4d00; }
+  .tag-food { background: #d6e8d6; color: #2b5020; }
+  .tag-shop { background: #dce6f5; color: #1a3a70; }
+  .tag-tip { background: #f5d6e5; color: #70153a; }
+  .tag-link { background: #eaeaea; color: #333; }
+
+  .subbox {
+    background: #fafafa;
+    border-left: 3px solid #bc002d;
+    padding: 2mm 4mm;
+    margin: 3mm 0;
+    font-size: 10pt;
+  }
+  .subbox.photo { border-left-color: #e09f3e; }
+  .subbox.food { border-left-color: #5a8a3a; }
+  .subbox.shop { border-left-color: #3a5a9a; }
+  .subbox.tip { border-left-color: #9a3a6a; }
+  .subbox-title {
+    font-weight: bold;
+    font-size: 9.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.5pt;
+    margin-bottom: 1mm;
+  }
+
+  ul, ol { margin: 2mm 0; padding-left: 6mm; }
+  li { margin: 1mm 0; }
+
+  /* Images */
+  .photo-figure {
+    margin: 4mm 0;
+    page-break-inside: avoid;
+  }
+  .photo-figure img {
+    width: 100%;
+    max-height: 85mm;
+    object-fit: cover;
+    border-radius: 6px;
+    display: block;
+  }
+  .photo-figure.small img { max-height: 55mm; }
+  .photo-caption {
+    font-size: 9pt;
+    color: #666;
+    text-align: center;
+    margin-top: 1.5mm;
+    font-style: italic;
+  }
+  .photo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3mm;
+    margin: 4mm 0;
+    page-break-inside: avoid;
+  }
+  .photo-grid img {
+    width: 100%;
+    height: 55mm;
+    object-fit: cover;
+    border-radius: 6px;
+  }
+
+  /* Checklist */
+  .checklist-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4mm;
+  }
+  .checklist-section {
+    background: #fafafa;
+    border-radius: 6px;
+    padding: 3mm 5mm;
+    page-break-inside: avoid;
+  }
+  .checklist-section h3 { margin-top: 1mm; color: #bc002d; }
+  .check {
+    display: flex;
+    align-items: flex-start;
+    gap: 3mm;
+    margin: 1mm 0;
+    font-size: 10pt;
+  }
+  .check-box {
+    flex: 0 0 3.5mm;
+    width: 3.5mm;
+    height: 3.5mm;
+    border: 1.5px solid #333;
+    border-radius: 2px;
+    margin-top: 0.5mm;
+  }
+
+  /* Summary table */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 3mm 0;
+    font-size: 9.5pt;
+    page-break-inside: auto;
+  }
+  /* Rows must never be cut across pages */
+  tr {
+    page-break-inside: avoid;
+    break-inside: avoid;
+    page-break-after: auto;
+  }
+  /* Header row repeats on every continuation page of a long table */
+  thead { display: table-header-group; }
+  tfoot { display: table-footer-group; }
+  /* Short tables marked with class="no-break-table" stay whole on one page */
+  table.no-break-table { page-break-inside: avoid; break-inside: avoid; }
+  th {
+    background: #bc002d;
+    color: white;
+    padding: 2mm 3mm;
+    text-align: left;
+    font-weight: 600;
+  }
+  td {
+    padding: 2mm 3mm;
+    border-bottom: 1px solid #e0e0e0;
+  }
+  tr:nth-child(even) td { background: #fafafa; }
+
+  .kanji-small { font-size: 12pt; color: #bc002d; margin-right: 2mm; }
+
+  /* TOC */
+  .toc ol { padding-left: 6mm; }
+  .toc li {
+    margin: 1.5mm 0;
+    font-size: 11pt;
+  }
+
+  /* Phrases */
+  .phrase {
+    display: grid;
+    grid-template-columns: 40% 28% 32%;
+    gap: 3mm;
+    padding: 1.5mm 3mm;
+    border-bottom: 1px solid #eee;
+    font-size: 10pt;
+  }
+  .phrase:nth-child(even) { background: #fafafa; }
+  .phrase .ja { font-weight: bold; color: #bc002d; }
+  .phrase .ro { font-style: italic; color: #555; }
+
+  /* Two-column */
+  .two-col { columns: 2; column-gap: 6mm; }
+  .two-col > * { break-inside: avoid; }
+
+  /* Utility */
+  .muted { color: #666; font-size: 9.5pt; }
+  .strong { font-weight: 600; }
+  .center { text-align: center; }
+  .mt-4 { margin-top: 4mm; }
+  .mb-4 { margin-bottom: 4mm; }
+  .page-break { page-break-before: always; }
+  .no-break { page-break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<!-- ========== COVER ========== -->
+<div class="cover">
+  <div class="kanji">日本</div>
+  <div class="title-main">GIAPPONE</div>
+  <div class="sub">Guida di viaggio<br>Osaka · Kyoto · Tokyo</div>
+  <div class="meta">
+    <strong>14 giorni · 13 notti</strong><br>
+    Kansai &amp; Kanto<br>
+    <em>di Gabriele Bottai</em>
+  </div>
+</div>
+
+<!-- ========== TOC ========== -->
+<h1 class="no-break">Indice</h1>
+<div class="toc">
+  <ol>
+    <li>Informazioni pratiche del viaggio</li>
+    <li>Checklist pre-partenza</li>
+    <li>Cosa portare ogni giorno (daypack)</li>
+    <li>Prenotazioni urgenti da fare ORA</li>
+    <li>Itinerario giorno per giorno (G1 → G14)</li>
+    <li>Osmo Pocket 3 — setup, settaggi e uso giorno per giorno</li>
+    <li>Timbri del Giappone — caccia al tesoro per il tuo quadernetto</li>
+    <li>Guida all'omakase</li>
+    <li>Shopping otaku: mappa mentale di Akihabara + Nakano</li>
+    <li>Frasi di sopravvivenza in giapponese</li>
+    <li>Galateo e regole non scritte</li>
+    <li>Emergenze e numeri utili</li>
+    <li>Budget realistico</li>
+    <li>App da installare prima di partire</li>
+  </ol>
+</div>
+
+<!-- ========== INFO PRATICHE ========== -->
+<h1>1 · Informazioni pratiche</h1>
+
+<h2>Voli — come arrivare</h2>
+<p>Da Europa (Italia in particolare) il Giappone si raggiunge con un volo di 12-18 ore, quasi sempre con 1 scalo. Le tratte più pratiche:</p>
+<ul>
+  <li><strong>Arrivo in <em>Osaka (KIX)</em></strong> — Kansai Int'l Airport. È lo scalo migliore per iniziare il viaggio dal Kansai (Osaka/Kyoto/Nara).</li>
+  <li><strong>Partenza da <em>Tokyo (HND o NRT)</em></strong> — Haneda è nettamente più comodo (1h dal centro vs 1.5h-2h di Narita). Consigliato pagare qualcosa di più se il volo lo prevede.</li>
+</ul>
+<div class="info-box yellow">
+  <strong>"Open-jaw"</strong>: compra un biglietto che arriva a KIX e riparte da HND/NRT. Eviti di tornare indietro a Osaka per il ritorno, risparmi una giornata. Compagnie a buon rapporto qualità/prezzo: ANA, JAL, China Eastern, Qatar Airways, Emirates.
+</div>
+
+<h2>Hotel — dove dormire</h2>
+<p>Il viaggio tocca tre città. Scegli gli alloggi per <strong>posizione</strong>, non per stelle: i quartieri raggiunti a piedi determinano il ritmo delle giornate. Quartieri ideali:</p>
+<table class="no-break-table">
+  <thead><tr><th>Città</th><th>Quartiere consigliato</th><th>Perché</th></tr></thead>
+  <tr><td><strong>Osaka</strong><br>(3 notti)</td><td>Shinsaibashi / Namba</td><td>A piedi da Dotonbori, Kuromon Market, Nipponbashi. Metro hub.</td></tr>
+  <tr><td><strong>Kyoto</strong><br>(4 notti)</td><td>Shijo / Kawaramachi (centro)</td><td>A piedi da Nishiki Market, fiume Kamo, Pontocho; 10 min bus/metro dai templi.</td></tr>
+  <tr><td><strong>Tokyo</strong><br>(6 notti)</td><td>Asakusa</td><td>A piedi da Senso-ji e Skytree; linea diretta Keikyu a Haneda senza cambi.</td></tr>
+</table>
+<p class="muted">Altri quartieri validi a Tokyo: Shinjuku (movida), Ueno (economico + storico), Ginza (premium).</p>
+
+<h2>Transfer aeroporto</h2>
+<div class="info-box">
+  <strong>Arrivo KIX:</strong> Nankai Rapi:t (Limited Express) → Namba, ~40 min, ~1.490 ¥. Da Namba a piedi o 1 fermata metro fino a Shinsaibashi (10 min totali).<br><br>
+  <strong>Partenza HND:</strong> Asakusa Line → Keikyu Airport Line diretta (un solo treno, senza cambi) → Haneda T3 Int'l, ~50 min, ~700 ¥. Partire dall'hotel 3h prima del volo = 13:30-14:00.
+</div>
+
+<div class="photo-grid">
+  <div><img src="img/dotonbori.jpg" alt="Dotonbori"><div class="photo-caption">Dotonbori · Osaka</div></div>
+  <div><img src="img/kinkakuji.jpg" alt="Kinkaku-ji"><div class="photo-caption">Kinkaku-ji · Kyoto</div></div>
+</div>
+
+<!-- ========== CHECKLIST PRE-PARTENZA ========== -->
+<h1>2 · Checklist pre-partenza</h1>
+<p class="muted">Spunta tutto prima di chiudere la valigia. Organizzata per categoria.</p>
+
+<div class="checklist-grid">
+  <div class="checklist-section">
+    <h3>Documenti</h3>
+    <div class="check"><div class="check-box"></div><span>Passaporto (valido &gt;6 mesi dall'ingresso)</span></div>
+    <div class="check"><div class="check-box"></div><span>Carta d'identità</span></div>
+    <div class="check"><div class="check-box"></div><span>Patente internazionale (se pensi di guidare)</span></div>
+    <div class="check"><div class="check-box"></div><span>Stampe prenotazioni voli</span></div>
+    <div class="check"><div class="check-box"></div><span>Stampe prenotazioni hotel (3 × Booking)</span></div>
+    <div class="check"><div class="check-box"></div><span>Assicurazione sanitaria + numero emergenza</span></div>
+    <div class="check"><div class="check-box"></div><span>Vaccini: nessuno obbligatorio per Giappone</span></div>
+    <div class="check"><div class="check-box"></div><span>Fotocopia documenti in cloud (Drive/iCloud)</span></div>
+    <div class="check"><div class="check-box"></div><span>Compilare <strong>Visit Japan Web</strong> entro 14 gg prima</span></div>
+  </div>
+
+  <div class="checklist-section">
+    <h3>Denaro &amp; pagamenti</h3>
+    <div class="check"><div class="check-box"></div><span>Carta di credito con pagamenti estero attivi (Revolut/N26/Wise consigliate)</span></div>
+    <div class="check"><div class="check-box"></div><span>Seconda carta di backup</span></div>
+    <div class="check"><div class="check-box"></div><span>Notifica banca che vai in Giappone (evita blocchi)</span></div>
+    <div class="check"><div class="check-box"></div><span>~300-500 € in contanti da cambiare in aeroporto a Osaka (7-Eleven ATM sono l'opzione migliore in loco)</span></div>
+    <div class="check"><div class="check-box"></div><span>App pagamento mobile attiva (Apple/Google Pay – utile per IC card)</span></div>
+  </div>
+
+  <div class="checklist-section">
+    <h3>Elettronica</h3>
+    <div class="check"><div class="check-box"></div><span>Adattatore tipo A (USA, 2 pin piatti) – <strong>2 pezzi</strong></span></div>
+    <div class="check"><div class="check-box"></div><span>Powerbank (max 27.000 mAh da regolamento aereo, in bagaglio a mano!)</span></div>
+    <div class="check"><div class="check-box"></div><span>Caricatore multi-USB</span></div>
+    <div class="check"><div class="check-box"></div><span>Cavi: Lightning/USB-C + cavo camera</span></div>
+    <div class="check"><div class="check-box"></div><span>Cuffie (i voli sono lunghissimi)</span></div>
+    <div class="check"><div class="check-box"></div><span>eSIM giapponese attiva (Ubigi, Airalo, Sakura Mobile) <br>oppure <strong>pocket WiFi</strong> prenotato al ritiro aeroporto</span></div>
+    <div class="check"><div class="check-box"></div><span>Fotocamera + obiettivi + 2× SD card extra</span></div>
+    <div class="check"><div class="check-box"></div><span>Batterie fotocamera cariche + carica-batterie</span></div>
+    <div class="check"><div class="check-box"></div><span>Drone: <strong>verifica regole</strong>, il Giappone è restrittivo (richiede licenza per la maggior parte dei parchi)</span></div>
+  </div>
+
+  <div class="checklist-section">
+    <h3>Abbigliamento (primavera / inizio estate: 18-25°C)</h3>
+    <div class="check"><div class="check-box"></div><span>Scarpe da cammino comode (farai 15-25 km/giorno)</span></div>
+    <div class="check"><div class="check-box"></div><span>2° paio di scarpe di ricambio</span></div>
+    <div class="check"><div class="check-box"></div><span>Calzini: 1 paio per giorno + 2 extra</span></div>
+    <div class="check"><div class="check-box"></div><span>T-shirt × 7-8</span></div>
+    <div class="check"><div class="check-box"></div><span>Pantaloni: 2 lunghi + 1 corto</span></div>
+    <div class="check"><div class="check-box"></div><span>Felpa o giacca leggera (sere fresche)</span></div>
+    <div class="check"><div class="check-box"></div><span>Giacca antipioggia sottile o K-way</span></div>
+    <div class="check"><div class="check-box"></div><span>Intimo × 8 + pigiama</span></div>
+    <div class="check"><div class="check-box"></div><span>Un outfit <strong>elegante-casual</strong> per l'omakase (niente infradito, shorts o canotta)</span></div>
+    <div class="check"><div class="check-box"></div><span>Occhiali da sole</span></div>
+    <div class="check"><div class="check-box"></div><span>Cappellino</span></div>
+  </div>
+
+  <div class="checklist-section">
+    <h3>Farmacia personale</h3>
+    <div class="check"><div class="check-box"></div><span>Eventuali farmaci con prescrizione (porta la ricetta!)</span></div>
+    <div class="check"><div class="check-box"></div><span>Paracetamolo / ibuprofene</span></div>
+    <div class="check"><div class="check-box"></div><span>Antidiarroico (Imodium) + probiotici</span></div>
+    <div class="check"><div class="check-box"></div><span>Cerotti anti-vesciche (fondamentali)</span></div>
+    <div class="check"><div class="check-box"></div><span>Crema solare SPF 30-50</span></div>
+    <div class="check"><div class="check-box"></div><span>Disinfettante mani piccolo</span></div>
+    <div class="check"><div class="check-box"></div><span>Spray antizanzare (per Nikko/Arashiyama)</span></div>
+    <div class="check"><div class="check-box"></div><span>Mascherine FFP2 (ancora molto usate in Giappone)</span></div>
+    <div class="check"><div class="check-box"></div><span>Stick labbra</span></div>
+  </div>
+
+  <div class="checklist-section">
+    <h3>Bagaglio smart</h3>
+    <div class="check"><div class="check-box"></div><span>Valigia: peso a mente i 23 kg × 2 per il ritorno souvenir</span></div>
+    <div class="check"><div class="check-box"></div><span><strong>Lascia spazio: tornerai con +8-12 kg di roba</strong></span></div>
+    <div class="check"><div class="check-box"></div><span>Zaino/daypack per uso quotidiano (~20L)</span></div>
+    <div class="check"><div class="check-box"></div><span>Shopping bag pieghevole × 2 (per souvenir giornalieri)</span></div>
+    <div class="check"><div class="check-box"></div><span>Sacchetti lavanderia / sporco</span></div>
+    <div class="check"><div class="check-box"></div><span>Air-tag o tracker nella valigia</span></div>
+    <div class="check"><div class="check-box"></div><span>Ombrello pieghevole piccolo (o comprato lì a 500¥ al konbini)</span></div>
+  </div>
+</div>
+
+<!-- ========== DAYPACK ========== -->
+<h1>3 · Cosa portare ogni giorno nello zaino</h1>
+
+<p>Questa è la lista del <strong>daypack</strong>. Check-and-go la mattina prima di uscire dall'hotel.</p>
+
+<div class="info-box">
+  <div class="checklist-grid" style="grid-template-columns: 1fr 1fr;">
+    <div>
+      <h3 style="margin-top: 0;">Essenziali</h3>
+      <div class="check"><div class="check-box"></div><span>Passaporto (obbligatorio portarlo sempre per legge)</span></div>
+      <div class="check"><div class="check-box"></div><span>Portafoglio: contanti + carte</span></div>
+      <div class="check"><div class="check-box"></div><span>IC card (Suica/ICOCA/Pasmo) per trasporti</span></div>
+      <div class="check"><div class="check-box"></div><span>Telefono carico + eSIM attiva</span></div>
+      <div class="check"><div class="check-box"></div><span>Powerbank + cavo</span></div>
+      <div class="check"><div class="check-box"></div><span>Key card hotel</span></div>
+    </div>
+    <div>
+      <h3 style="margin-top: 0;">Consigliati</h3>
+      <div class="check"><div class="check-box"></div><span>Fotocamera + batteria di scorta</span></div>
+      <div class="check"><div class="check-box"></div><span>Bottiglia d'acqua (si riempie ai konbini o distributori)</span></div>
+      <div class="check"><div class="check-box"></div><span>Ombrello pieghevole</span></div>
+      <div class="check"><div class="check-box"></div><span>Fazzoletti + salviette umide</span></div>
+      <div class="check"><div class="check-box"></div><span>Sacchetto richiudibile piccolo (i bidoni sono rari, porti a casa la spazzatura)</span></div>
+      <div class="check"><div class="check-box"></div><span>Snack energetico (onigiri konbini perfetto)</span></div>
+      <div class="check"><div class="check-box"></div><span>Cerotti anti-vesciche in tasca</span></div>
+      <div class="check"><div class="check-box"></div><span>Shopping bag vuoto per souvenir</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="info-box yellow">
+  <h3>Regola d'oro per i templi</h3>
+  <ul>
+    <li>Scarpe da togliere facilmente (no stringate complesse) — entri a Kinkaku-ji, Ryoan-ji, Nijo, Ginkaku-ji scalzo</li>
+    <li>Calzini puliti senza buchi (te li guarderanno)</li>
+    <li>Spalle coperte per rispetto (no canotta nei templi)</li>
+  </ul>
+</div>
+
+<!-- ========== PRENOTAZIONI URGENTI ========== -->
+<h1>4 · Prenotazioni urgenti — da fare SUBITO</h1>
+
+<div class="info-box red">
+  <p><strong>Alcune di queste vanno prenotate con largo anticipo</strong> (idealmente 2-3 mesi prima). Prenota in quest'ordine di urgenza:</p>
+</div>
+
+<ol>
+  <li><strong>Omakase per l'ultima sera a Tokyo</strong> (Ginza o Ginza-vicinanze) — via <a href="https://pocket-concierge.jp">Pocket Concierge</a> o app OMAKASE. Scegli fascia 10-18k ¥. Vedi sezione 6.</li>
+  <li><strong>teamLab Planets Tokyo</strong> — per il pomeriggio scelto. <a href="https://planets.teamlab.art">planets.teamlab.art</a></li>
+  <li><strong>Shibuya Sky</strong> — slot tramonto (~18:00). <a href="https://www.shibuya-scramble-square.com/sky/">shibuya-scramble-square.com/sky</a></li>
+  <li><strong>teamLab Botanical Garden Osaka</strong> — per la serata a Osaka. <a href="https://www.teamlab.art/e/botanicalgarden/">teamlab.art/e/botanicalgarden</a></li>
+  <li><strong>Ghibli Museum Mitaka</strong> — tenta, probabilmente esaurito. Lotteria mensile via <a href="https://l-tike.com">Lawson</a></li>
+  <li><strong>Tobu Limited Express Asakusa→Nikko</strong> per la mattina della gita. Prenotabile anche sul posto il giorno prima.</li>
+  <li><strong>Yamato Takkyubin</strong> per spedire le valigie Osaka→Kyoto la sera prima del transito (si fa al check-in dell'hotel a Osaka).</li>
+  <li><strong>teamLab Borderless Azabudai</strong> (se scegli questa opzione al pomeriggio). <a href="https://www.teamlab.art/e/borderless-azabudai/">teamlab.art/e/borderless-azabudai</a></li>
+</ol>
+
+<!-- ========== ITINERARIO ========== -->
+<h1>5 · Itinerario giorno per giorno</h1>
+
+<p class="muted">Ogni giornata ha una struttura fissa: <strong>orario → attività</strong>, poi 4 blocchi separati per <span style="color:#e09f3e;">foto</span>, <span style="color:#5a8a3a;">cibo</span>, <span style="color:#3a5a9a;">shopping</span> e <span style="color:#9a3a6a;">note pratiche</span>. Così la mattina apri al giorno giusto e ti basta scorrere.</p>
+
+<div class="photo-figure">
+  <img src="img/osaka_castle.jpg" alt="Castello di Osaka">
+  <div class="photo-caption">Castello di Osaka — G2</div>
+</div>
+
+<!-- GIORNO 1 -->
+<div class="day">
+  <div class="day-header">
+    <div class="num">GIORNO 1</div>
+    <div class="date">Arrivo · OSAKA</div>
+  </div>
+  <div class="day-title">Arrivo e primo impatto · Dotonbori</div>
+
+  <div class="schedule">
+    <div class="schedule-item"><div class="time">~12-13</div><div class="what">Atterraggio KIX (orario tipico di voli diretti dall'Europa). Immigrazione, bagagli, acquisto IC card ICOCA all'aeroporto (ti servirà per tutti i trasporti).</div></div>
+    <div class="schedule-item"><div class="time">13:30</div><div class="what"><strong>Nankai Rapi:t</strong> → Namba (~40 min, 1.490 ¥). Biglietto al banchetto giallo "Nankai".</div></div>
+    <div class="schedule-item"><div class="time">14:30</div><div class="what">A piedi al tuo hotel nella zona Shinsaibashi. Drop bagagli se la camera non è pronta, doccia se fortunato.</div></div>
+    <div class="schedule-item"><div class="time">16:00</div><div class="what">Passeggiata di "primo impatto": da Shinsaibashi-suji scendi sulla Dotonbori-dori.</div></div>
+    <div class="schedule-item"><div class="time">18:30</div><div class="what"><strong>Dotonbori di sera</strong> — Glico sign, Ebisu Bridge, Hozenji Yokocho (vicolo del muschio con tempietto nascosto), canale e riflessi neon.</div></div>
+    <div class="schedule-item"><div class="time">20:00</div><div class="what">Cena: un <strong>takoyaki vegano/tradizionale</strong> in posto specializzato (evita le catene turistiche) + street food lungo il canale (okonomiyaki, crab leg grigliate).</div></div>
+    <div class="schedule-item"><div class="time">22:00</div><div class="what">Rientro a piedi (10 min) — il quartiere si vive di notte meglio che di giorno.</div></div>
+  </div>
+
+  <div class="subbox photo">
+    <div class="subbox-title">Spot foto / video</div>
+    Glico Running Man, Ebisu Bridge frontale, canale con i neon, granchio gigante di Kani Doraku, Don Quijote ruota, drago dorato di Kinryu Ramen.<br>
+    <em>Miglior ora: 19:00-21:00, appena scende il sole e le luci sono tutte accese.</em>
+  </div>
+
+  <div class="subbox shop">
+    <div class="subbox-title">Shopping</div>
+    <strong>Don Quijote Dotonbori</strong> (aperto 24h) — prima incursione: snack, cosmetici, gadget, Kit Kat regionali. Tax-free sopra 5.500 ¥ con passaporto.
+  </div>
+
+  <div class="subbox tip">
+    <div class="subbox-title">Note pratiche</div>
+    Jet-lag forte, non pretendere troppo. La cena di strada è perfetta perché ti tiene all'aperto e in movimento. Obbligatorio idratarsi (alcol soft!). Dormire presto per allinearsi al fuso.
+  </div>
+</div>
+
+<div class="photo-figure">
+  <img src="img/dotonbori.jpg" alt="Dotonbori">
+  <div class="photo-caption">Dotonbori — il quartiere dove cenerai la sera dell'arrivo</div>
+</div>
+
+<!-- GIORNO 2 -->
+<div class="day">
+  <div class="day-header">
+    <div class="num">GIORNO 2</div>
+    <div class="date">OSAKA</div>
+  </div>
+  <div class="day-title">Osaka centro · mercato, castello, tramonto a Umeda</div>
+
+  <div class="schedule">
+    <div class="schedule-item"><div class="time">08:30</div><div class="what"><strong>Kuromon Ichiba Market</strong> — colazione street food: uni, otoro, wagyu skewer, fragole, tamagoyaki.</div></div>
+    <div class="schedule-item"><div class="time">10:00</div><div class="what"><strong>Castello di Osaka</strong> — arrivi poco dopo l'apertura (9:00), la torre ha vista + museo dentro.</div></div>
+    <div class="schedule-item"><div class="time">13:00</div><div class="what"><strong>Nakazakicho</strong> — quartiere di case di legno sopravvissuto ai bombardamenti, caffè nascosti, negozi vintage. Pranzo leggero qui.</div></div>
+    <div class="schedule-item"><div class="time">15:30</div><div class="what">Passaggio in un <strong>gyoza-ya specializzato</strong> come merenda/aperitivo, se è di strada.</div></div>
+    <div class="schedule-item"><div class="time">17:30</div><div class="what"><strong>Umeda Sky Building</strong> — arrivi PRIMA della folla, fai il biglietto, sali per le 18:00. Goditi il tramonto (~18:45 in primavera/estate) + città di notte.</div></div>
+    <div class="schedule-item"><div class="time">20:30</div><div class="what">Cena nei sotterranei di Umeda (Whity Umeda) o ad <strong>Americamura</strong> (quartiere giovane, vicino Namba).</div></div>
+  </div>
+
+  <div class="subbox photo">
+    <div class="subbox-title">Spot foto / video</div>
+    Castello di Osaka dalla piazza nord-ovest (profilo classico), vicoli di Nakazakicho al pomeriggio (luce radente), anello "Floating Garden" di Umeda Sky al tramonto con il sole che tramonta sulla baia.
+  </div>
+
+  <div class="subbox shop">
+    <div class="subbox-title">Shopping</div>
+    Nakazakicho è zona di <strong>negozi vintage piccoli</strong>, ceramiche artigianali, librerie usate. Perfetto per souvenir non-banali. Shinsaibashi-suji sulla via del ritorno ha le catene (Uniqlo, Daiso).
+  </div>
+
+  <div class="subbox food">
+    <div class="subbox-title">Cibo</div>
+    Kuromon: uni (~800¥), wagyu skewer (~1.500¥), fragole giganti. Pranzo Nakazakicho: cafè di quartiere. Aperitivo: gyoza in un locale specializzato. Cena: okonomiyaki / izakaya Umeda.
+  </div>
+
+  <div class="subbox tip">
+    <div class="subbox-title">Note pratiche</div>
+    Umeda Sky: compra il biglietto online il giorno prima per saltare la coda. La terrazza è scoperta — porta felpa perché fa vento.
+  </div>
+</div>
+
+<!-- GIORNO 3 -->
+<div class="day">
+  <div class="day-header">
+    <div class="num">GIORNO 3</div>
+    <div class="date">OSAKA</div>
+  </div>
+  <div class="day-title">Osaka profonda · santuari, tram retrò, teamLab serale</div>
+
+  <div class="schedule">
+    <div class="schedule-item"><div class="time">08:30</div><div class="what"><strong>Namba Yasaka Jinja</strong> — il santuario con testa di leone gigante. Vai presto = foto senza folla.</div></div>
+    <div class="schedule-item"><div class="time">10:00</div><div class="what"><strong>Sumiyoshi Taisha</strong> via <strong>tram Hankai</strong> (l'esperienza retrò del tram è metà della gita). Ponte rosso ad arco Sorihashi.</div></div>
+    <div class="schedule-item"><div class="time">13:30</div><div class="what"><strong>Shinsekai</strong> + <strong>Tsutenkaku</strong>. Pranzo kushikatsu (Daruma è lo storico, più turistico ma buono).</div></div>
+    <div class="schedule-item"><div class="time">16:00</div><div class="what">Rientro hotel — fondamentale: chiedi alla reception <strong>Yamato Takkyubin</strong> per spedire le valigie al tuo hotel di Kyoto (arrivano nel pomeriggio del giorno successivo).</div></div>
+    <div class="schedule-item"><div class="time">17:30</div><div class="what">Opzionale: <strong>Den Den Town (Nipponbashi)</strong> — la "piccola Akihabara di Osaka", 10 min a piedi da Shinsekai. Mandarake Grandchaos, Super Potato.</div></div>
+    <div class="schedule-item"><div class="time">19:30</div><div class="what"><strong>teamLab Botanical Garden Osaka</strong> (metro Nagai) — slot orario prenotato. Camminata tra piante luminose, 1h30.</div></div>
+    <div class="schedule-item"><div class="time">22:00</div><div class="what">Cena veloce rientrando (ramen rapido alla stazione).</div></div>
+  </div>
+
+  <div class="subbox photo">
+    <div class="subbox-title">Spot foto / video</div>
+    Testa di leone Namba Yasaka (frontale, luce mattutina), ponte Sorihashi curvo di Sumiyoshi, tram Hankai in movimento, Shinsekai retro-anni '80 dal basso, Tsutenkaku illuminata, installazioni teamLab (luce viva su piante).
+  </div>
+
+  <div class="subbox shop">
+    <div class="subbox-title">Shopping</div>
+    <strong>Den Den Town</strong> è la chicca extra se fai l'incursione pre-teamLab: figure vintage, Gundam, retro games. Prezzi spesso migliori che Akihabara.
+  </div>
+
+  <div class="subbox food">
+    <div class="subbox-title">Cibo</div>
+    Pranzo: kushikatsu Shinsekai (spiedini fritti, regola fondamentale: <em>non fare double-dip nella salsa comune</em>). Cena post-teamLab: leggera.
+  </div>
+
+  <div class="subbox tip">
+    <div class="subbox-title">Note pratiche</div>
+    <strong>Le valigie vanno preparate prima delle 10 del mattino per la spedizione.</strong> Tieni con te il necessario per una notte (spazzolino, cambio, laptop, cavi). Prezzo takkyubin: ~2.000 ¥ per valigia grande.
+  </div>
+</div>
+
+<!-- GIORNO 4 -->
+<div class="day">
+  <div class="day-header">
+    <div class="num">GIORNO 4</div>
+    <div class="date">Transito · NARA → KYOTO</div>
+  </div>
+  <div class="day-title">Transito con cervi · arrivo Kyoto</div>
+
+  <div class="schedule">
+    <div class="schedule-item"><div class="time">08:30</div><div class="what">Checkout dall'hotel di Osaka. Vai alla stazione con zaino leggero (valigie già spedite).</div></div>
+    <div class="schedule-item"><div class="time">09:00</div><div class="what">Treno Kintetsu Namba → Kintetsu-Nara (~40 min). Coin locker in stazione per lo zaino.</div></div>
+    <div class="schedule-item"><div class="time">10:00</div><div class="what"><strong>Nara Park</strong> — cervi ovunque. Compra 200¥ di senbei (biscotti per cervi), inchinati al cervo, lui si inchina a te (<em>vero</em>).</div></div>
+    <div class="schedule-item"><div class="time">11:00</div><div class="what"><strong>Todai-ji</strong> — il Daibutsu (Buddha gigante di bronzo), 16m. Prova a passare attraverso il foro del pilastro (porta fortuna).</div></div>
+    <div class="schedule-item"><div class="time">13:00</div><div class="what"><strong>Kasuga Taisha</strong> — santuario nel bosco, sentiero con 3.000 lanterne di pietra.</div></div>
+    <div class="schedule-item"><div class="time">14:30</div><div class="what"><strong>Mochi Nakatanidou</strong> (il negozio storico famoso per il pestaggio live) — se riesci a vedere il <strong>pestaggio live</strong> (mochitsuki) con pestelli giganti è spettacolare. Prendi il mochi caldo con anko, mangialo subito.</div></div>
+    <div class="schedule-item"><div class="time">15:30</div><div class="what">Rientro stazione, recupero zaino, treno per Kyoto (~45 min).</div></div>
+    <div class="schedule-item"><div class="time">17:30</div><div class="what">Check-in hotel a Kyoto. Valigie già lì.</div></div>
+    <div class="schedule-item"><div class="time">19:30</div><div class="what">Cena leggera. Passeggiata serale sul <strong>fiume Kamo</strong>.</div></div>
+  </div>
+
+  <div class="photo-figure">
+    <img src="img/nara_deer.jpg" alt="Nara deer">
+    <div class="photo-caption">Cervi di Nara — puoi avvicinarli, inchinati prima di dargli il senbei</div>
+  </div>
+
+  <div class="subbox photo">
+    <div class="subbox-title">Spot foto / video</div>
+    Cervi davanti a Todai-ji con il Daibutsu-den sullo sfondo (l'icona di Nara), lanterne di pietra di Kasuga in fila, mochi-pestaggio a Nakatanidou (video 15 sec, virale garantito), Daibutsu dall'interno del Kon-do.
+  </div>
+
+  <div class="subbox food">
+    <div class="subbox-title">Cibo</div>
+    Colazione veloce konbini. Pranzo Nara: kakinoha-zushi (sushi in foglia di cachi, specialità locale) o udon. Mochi Nakatanidou alle 14:30. Cena Kyoto: izakaya leggera dopo il viaggio.
+  </div>
+
+  <div class="subbox tip">
+    <div class="subbox-title">Note pratiche</div>
+    I cervi sono <strong>selvatici e rapidi</strong>. Se hai senbei visibile ti assaltano. Regola: mostri il biscotto → inchino → dai uno per volta. Non portarli nascosti in tasca (te li cercano addosso).
+  </div>
+</div>
+
+<!-- GIORNO 5 -->
+<div class="day">
+  <div class="day-header">
+    <div class="num">GIORNO 5</div>
+    <div class="date">KYOTO</div>
+  </div>
+  <div class="day-title">Higashiyama · sveglia all'alba, Fushimi Inari → Gion</div>
+
+  <div class="info-box yellow" style="margin-bottom: 4mm;">
+    <strong>GIORNATA PIÙ FOTOGENICA DEL VIAGGIO.</strong> Sveglia sacra alle 5:30. Se fai tutto bene torni con IL video del Giappone.
+  </div>
+
+  <div class="schedule">
+    <div class="schedule-item"><div class="time">05:30</div><div class="what">Sveglia, colazione konbini in camera.</div></div>
+    <div class="schedule-item"><div class="time">06:00</div><div class="what"><strong>Fushimi Inari</strong> — sali fino al belvedere Yotsutsuji (metà percorso, ~40 min). Parte bassa affollata anche alle 6:30, ma sopra sei da solo.</div></div>
+    <div class="schedule-item"><div class="time">09:00</div><div class="what">Keihan Line diretta Fushimi-Inari → Shichijo (non torni in hotel!).</div></div>
+    <div class="schedule-item"><div class="time">09:30</div><div class="what"><strong>Sanjusangen-do</strong> — i 1001 Budda. 10 min a piedi dalla stazione. Massiccio. Fotograficamente vietato dentro ma esperienza unica.</div></div>
+    <div class="schedule-item"><div class="time">11:00</div><div class="what"><strong>Kiyomizu-dera</strong> — salita da Chawan-zaka. Terrazza di legno sospesa sulla collina.</div></div>
+    <div class="schedule-item"><div class="time">13:00</div><div class="what">Pranzo zona Higashiyama: yudofu (tofu bollente, specialità Kyoto) o un <strong>katsudon</strong> in un locale di quartiere.</div></div>
+    <div class="schedule-item"><div class="time">14:30</div><div class="what"><strong>Sannenzaka → Ninenzaka → Pagoda Hokan-ji (Yasaka-dori)</strong>. <em>Lo shot più iconico di Kyoto.</em></div></div>
+    <div class="schedule-item"><div class="time">15:30</div><div class="what"><strong>Maruyama Park → Yasaka Jinja → Chion-in</strong> (il Sanmon è la porta più grande del Giappone).</div></div>
+    <div class="schedule-item"><div class="time">17:30</div><div class="what"><strong>Gion</strong> — Hanamikoji, poi <strong>Shirakawa-dori</strong> al crepuscolo (lanterne rosse accese, tratto più fotogenico).</div></div>
+    <div class="schedule-item"><div class="time">19:30</div><div class="what">Cena <strong>Pontocho</strong> — vicolo lungo il Kamo, atmosfera top.</div></div>
+    <div class="schedule-item"><div class="time">22:00</div><div class="what">Post-cena: un <strong>rooftop bar</strong> con vista sulla città o birra sulla riva del Kamo.</div></div>
+  </div>
+
+  <div class="photo-figure">
+    <img src="img/fushimi_inari.jpg" alt="Fushimi Inari">
+    <div class="photo-caption">Fushimi Inari — Senbon Torii all'alba, 06:00</div>
+  </div>
+
+  <div class="subbox photo">
+    <div class="subbox-title">Spot foto / video (l'Oscar della giornata)</div>
+    <ol style="margin-top: 1mm;">
+      <li><strong>Fushimi Inari vuoto all'alba</strong> — il video "camminata tra i torii" è qui. Metti il gimbal se ce l'hai.</li>
+      <li><strong>Kiyomizu-dera dalla terrazza</strong> — scatto classico dall'angolo est.</li>
+      <li><strong>Pagoda Hokan-ji da Yasaka-dori</strong> — tra le 14 e le 15 il sole è alto sopra la pagoda; in cielo blu è iconica.</li>
+      <li><strong>Shirakawa-dori in Gion</strong> — 18:30-19:00, lanterne accese ma luce blu nel cielo.</li>
+      <li>Candele di <strong>Chion-in</strong> dentro la sala principale.</li>
+    </ol>
+  </div>
+
+  <div class="subbox shop">
+    <div class="subbox-title">Shopping</div>
+    I vicoli Sannenzaka/Ninenzaka sono i <strong>migliori souvenir tradizionali di tutto il viaggio</strong>: incensi Shoyeido, ceramiche Kiyomizu-yaki, tessuti chirimen, yatsuhashi dolci, ventagli. Regali seri → qui.
+  </div>
+
+  <div class="subbox food">
+    <div class="subbox-title">Cibo</div>
+    Colazione: konbini pre-Fushimi. Pranzo: yudofu o katsudon. Merenda: yatsuhashi (dolci in pasta di riso). Cena: <strong>Pontocho</strong> — scegli un kaiseki medio o uno yakitori storico.
+  </div>
+
+  <div class="subbox tip">
+    <div class="subbox-title">Note pratiche</div>
+    Fushimi Inari ha <strong>zero biglietto e sempre aperto</strong> (è un santuario, non un museo). In primavera i gradini possono essere umidi all'alba, scarpe con grip. Porta almeno 1L d'acqua — c'è un solo distributore a metà salita.
+  </div>
+</div>
+
+<div class="photo-figure">
+  <img src="img/kiyomizu.jpg" alt="Kiyomizu-dera">
+  <div class="photo-caption">Kiyomizu-dera — la famosa terrazza in legno</div>
+</div>
+
+<!-- GIORNO 6 -->
+<div class="day">
+  <div class="day-header">
+    <div class="num">GIORNO 6</div>
+    <div class="date">KYOTO</div>
+  </div>
+  <div class="day-title">Kyoto nord-ovest · Nishiki, Kinkaku-ji, Nijo</div>
+
+  <div class="schedule">
+    <div class="schedule-item"><div class="time">08:30</div><div class="what"><strong>Nishiki Market</strong> — brunch camminando. 400m di galleria, 100 bancarelle. Pesce, tsukemono, tè, dolci.</div></div>
+    <div class="schedule-item"><div class="time">10:30</div><div class="what"><strong>Kinkaku-ji (Padiglione d'Oro)</strong> — bus 101/205. Se il cielo è sereno, oro sul laghetto assurdo.</div></div>
+    <div class="schedule-item"><div class="time">12:00</div><div class="what"><strong>Ryoan-ji</strong> — giardino zen con 15 pietre (non ne vedi mai tutte e 15 contemporaneamente, è voluto). Siediti sulla veranda 15 minuti in silenzio.</div></div>
+    <div class="schedule-item"><div class="time">13:30</div><div class="what">Pranzo ramen — scegli un locale di medio-alta qualità con buon punteggio Tabelog.</div></div>
+    <div class="schedule-item"><div class="time">14:30</div><div class="what"><strong>Castello Nijo — ENTRI ASSOLUTAMENTE</strong>. Pavimenti "usignolo" che cinguettano sotto i passi (sistema anti-ninja). Biglietto sul posto.</div></div>
+    <div class="schedule-item"><div class="time">16:30</div><div class="what"><strong>Palazzo Imperiale di Kyoto</strong> (10 min metro da Nijo). Solo il parco (Kyoto Gyoen), gratuito, riposante.</div></div>
+    <div class="schedule-item"><div class="time">19:00</div><div class="what"><strong>Cena: cerca il miglior ramen della città su Tabelog</strong> (punteggio >3.7). Ramen-ya top come Menbaka Fire Ramen o Honke Daiichi-Asahi sono benchmark.</div></div>
+    <div class="schedule-item"><div class="time">21:00</div><div class="what">Post-cena: <strong>Kiyamachi-dori</strong> (la via della movida) per un drink, o fiume Kamo con birra.</div></div>
+  </div>
+
+  <div class="photo-figure">
+    <img src="img/kinkakuji.jpg" alt="Kinkaku-ji">
+    <div class="photo-caption">Kinkaku-ji — la foto funziona solo con sole frontale, la mattina</div>
+  </div>
+
+  <div class="subbox photo">
+    <div class="subbox-title">Spot foto / video</div>
+    Kinkaku-ji sul laghetto (la classica, angolo sud-est). Giardino karesansui di Ryoan-ji (inquadratura laterale lunga). <strong>Dentro Nijo NON puoi filmare/fotografare</strong> le stanze decorate, ma i giardini esterni con koi sì. Nishiki Market: light leaks tra le lanterne della galleria coperta.
+  </div>
+
+  <div class="subbox shop">
+    <div class="subbox-title">Shopping</div>
+    <ul>
+      <li><strong>Nishiki Market</strong>: <em>Aritsugu</em> (coltelli giapponesi, flagship storico — se ne porti uno, qui), <em>Ippodo</em> (matcha cerimoniale), bacchette laccate, yuba secca</li>
+      <li><strong>Teramachi/Shinkyogoku</strong> (gallerie parallele): librerie, manga usati, moda, Daiso gigante</li>
+    </ul>
+  </div>
+
+  <div class="subbox food">
+    <div class="subbox-title">Cibo</div>
+    Brunch Nishiki: tamagoyaki di Miki Keiran (~150¥ a fetta), uni sashimi, yuba cruda. Pranzo: ramen. Cena: il miglior ramen-ya della città (imperdibile).
+  </div>
+</div>
+
+<!-- GIORNO 7 -->
+<div class="day">
+  <div class="day-header">
+    <div class="num">GIORNO 7</div>
+    <div class="date">KYOTO</div>
+  </div>
+  <div class="day-title">Arashiyama all'alba · Heian Jingu · Ginkaku-ji</div>
+
+  <div class="schedule">
+    <div class="schedule-item"><div class="time">06:00</div><div class="what">Sveglia, treno JR Sagano line → Saga-Arashiyama.</div></div>
+    <div class="schedule-item"><div class="time">06:30</div><div class="what"><strong>Foresta di Bambù di Arashiyama</strong> — unica finestra in cui il posto ha senso. Dopo le 9 è metro all'ora di punta.</div></div>
+    <div class="schedule-item"><div class="time">08:00</div><div class="what">Colazione caffè locale o konbini.</div></div>
+    <div class="schedule-item"><div class="time">08:30</div><div class="what"><strong>Tenryu-ji</strong> (apre 08:30, giardino confina col bambù).</div></div>
+    <div class="schedule-item"><div class="time">10:30</div><div class="what"><strong>Jojakkoji</strong> + Saga-Toriimoto Preserved Street (quasi nessuno qui).</div></div>
+    <div class="schedule-item"><div class="time">12:30</div><div class="what">Pranzo Arashiyama: un <strong>ristorante di soba artigianale</strong> (fascia media-alta, il migliore della tua ricerca) o yudofu vicino al fiume Katsura.</div></div>
+    <div class="schedule-item"><div class="time">14:00</div><div class="what"><strong>Heian Jingu</strong> (treno verso centro) — torii arancione gigante. <strong>Paga il biglietto per il giardino interno</strong>, è il vero motivo: laghetto con le pietre attraversabili.</div></div>
+    <div class="schedule-item"><div class="time">16:00</div><div class="what"><strong>Ginkaku-ji (Padiglione Argentato)</strong> — non è davvero argentato, ma il giardino di muschio è magico.</div></div>
+    <div class="schedule-item"><div class="time">16:45</div><div class="what"><strong>Philosopher's Path</strong> in discesa (2 km, canale con salici, caffè nascosti).</div></div>
+    <div class="schedule-item"><div class="time">19:30</div><div class="what">Cena: un <strong>kaiseki</strong> (menu degustazione dello chef) o un <strong>wagyu</strong> top — una delle due è la cena memorabile di Kyoto.</div></div>
+  </div>
+
+  <div class="photo-figure">
+    <img src="img/arashiyama.jpg" alt="Arashiyama">
+    <div class="photo-caption">Foresta di bambù di Arashiyama all'alba — luce soft tra gli steli</div>
+  </div>
+
+  <div class="subbox photo">
+    <div class="subbox-title">Spot foto / video</div>
+    Foresta di bambù alle 6:30 (luce dorata soft), Tenryu-ji garden dal padiglione, torii gigante di Heian Jingu (posizionati sotto e guarda su), pietre attraversabili del giardino interno Heian, canale con petali sul Philosopher's Path.
+  </div>
+
+  <div class="subbox tip">
+    <div class="subbox-title">Note pratiche</div>
+    Arashiyama di giorno è stressante. <strong>Se alle 8:30 sei ancora nel bambù, sei già in ritardo.</strong> Evita noleggio kimono lì: è trappola turistica che raddoppia i tempi.
+  </div>
+</div>
+
+<!-- GIORNO 8 -->
+<div class="day">
+  <div class="day-header">
+    <div class="num">GIORNO 8</div>
+    <div class="date">Transito · KYOTO → TOKYO</div>
+  </div>
+  <div class="day-title">Shinkansen · Senso-ji · Skytree al tramonto</div>
+
+  <div class="schedule">
+    <div class="schedule-item"><div class="time">08:30</div><div class="what">Checkout ibis. Taxi/metro a Kyoto Station.</div></div>
+    <div class="schedule-item"><div class="time">09:30</div><div class="what"><strong>Shinkansen Nozomi</strong> Kyoto → Tokyo (~2h15). Prenota posto E (lato destro direzione Tokyo): se c'è il sole vedi il <strong>Monte Fuji</strong> sulla destra dopo Nagoya (~60 min di viaggio).</div></div>
+    <div class="schedule-item"><div class="time">12:30</div><div class="what">Arrivo Tokyo Station → metro Ginza line → Asakusa. Check-in hotel a Tokyo (zona Asakusa).</div></div>
+    <div class="schedule-item"><div class="time">14:30</div><div class="what"><strong>Senso-ji</strong> — Kaminarimon (lanterna rossa gigante), Nakamise-dori (shopping souvenir), Hozomon, pagoda 5 piani.</div></div>
+    <div class="schedule-item"><div class="time">16:00</div><div class="what"><strong>Solamachi</strong> (sotto Skytree, 2 fermate metro) — 300+ negozi: <strong>Donguri Kyowakoku (Ghibli store)</strong>, <strong>Pokemon Center Skytree</strong>, Hello Kitty, One Piece store.</div></div>
+    <div class="schedule-item"><div class="time">17:30</div><div class="what"><strong>Tokyo Skytree</strong> per il tramonto. Sali per le 17:45, vedi giorno + tramonto + notte in una singola visita.</div></div>
+    <div class="schedule-item"><div class="time">20:30</div><div class="what">Cena izakaya <strong>Hoppy Street</strong> (Asakusa) — yakitori, motoyaki, atmosfera anni '60.</div></div>
+  </div>
+
+  <div class="photo-figure">
+    <img src="img/sensoji.jpg" alt="Senso-ji">
+    <div class="photo-caption">Senso-ji di notte — Kaminarimon</div>
+  </div>
+
+  <div class="subbox photo">
+    <div class="subbox-title">Spot foto / video</div>
+    Fuji dal treno (se il cielo è limpido), Kaminarimon, Nakamise + pagoda + Skytree in unico frame (vista da Nakamise-dori verso nord-est), panorama notturno dal Skytree, Senso-ji illuminato la sera.
+  </div>
+
+  <div class="subbox shop">
+    <div class="subbox-title">Shopping (primo vero carico Tokyo)</div>
+    <strong>Nakamise-dori:</strong> souvenir tradizionali (ventagli, portachiavi, kitkat regionali, sembei, mochi).<br>
+    <strong>Solamachi:</strong> Ghibli store (primo grande!), Pokemon Center, Hello Kitty. <em>Totoro plush, peluche Pokemon limitati Tokyo-only</em>.
+  </div>
+
+  <div class="subbox tip">
+    <div class="subbox-title">Note pratiche</div>
+    Shinkansen: biglietto "non reserved" (jiyu-seki) ~13.900 ¥, "reserved" +320 ¥. Con 2 persone + ampi bagagli, <strong>prenota posti con ampio spazio posteriore per valigioni</strong> (ultima fila di ogni carrozza, gratis se disponibile).
+  </div>
+</div>
+
+<!-- GIORNO 9 -->
+<div class="day">
+  <div class="day-header">
+    <div class="num">GIORNO 9</div>
+    <div class="date">TOKYO</div>
+  </div>
+  <div class="day-title">Asse ovest · Harajuku · Shibuya · Shinjuku</div>
+
+  <div class="schedule">
+    <div class="schedule-item"><div class="time">08:30</div><div class="what"><strong>Meiji Jingu</strong> — santuario nel bosco di 100.000 alberi. Silenzio prima del caos.</div></div>
+    <div class="schedule-item"><div class="time">10:30</div><div class="what"><strong>Harajuku</strong> — Takeshita Street (kawaii), Kiddyland (5 piani action figure/Sanrio), Laforet, Omotesando (chic).</div></div>
+    <div class="schedule-item"><div class="time">13:00</div><div class="what">Pranzo Shibuya.</div></div>
+    <div class="schedule-item"><div class="time">14:30</div><div class="what"><strong>Shibuya</strong> — Shibuya Crossing, Hachiko, Pokemon Center Shibuya, Mandarake Shibuya.</div></div>
+    <div class="schedule-item"><div class="time">17:30</div><div class="what"><strong>Shibuya Sky</strong> al tramonto (prenotato). Angolo aperto + piazzola fotografica.</div></div>
+    <div class="schedule-item"><div class="time">19:30</div><div class="what"><strong>Shinjuku</strong> — Omoide Yokocho (vicolo yakitori), <strong>Golden Gai</strong> (drink nei micro-bar: ogni baretto ha un coperto ~500-1000¥), Kabukicho (testa Godzilla).</div></div>
+    <div class="schedule-item"><div class="time">21:30</div><div class="what">Cena: <strong>onigiri fatti a mano</strong> a Shinjuku (cerca Onigiri Gonbei o Bongo; gli onigiri artigianali sono un'arte).</div></div>
+  </div>
+
+  <div class="photo-figure">
+    <img src="img/shibuya_crossing.jpg" alt="Shibuya Crossing">
+    <div class="photo-caption">Shibuya Crossing dall'alto</div>
+  </div>
+
+  <div class="subbox photo">
+    <div class="subbox-title">Spot foto / video</div>
+    Torii di legno Meiji Jingu, <strong>Shibuya Crossing dall'alto</strong> (Starbucks Tsutaya, Mag's Park tetto, o Shibuya Sky). <strong>Shibuya Sky</strong>: pavimento con nuvole + elicottero (piazzola pagamento). Omoide Yokocho vicoli fumosi. Godzilla head di Kabukicho. <strong>Golden Gai di notte</strong> (cinematografico).
+  </div>
+
+  <div class="subbox shop">
+    <div class="subbox-title">Shopping</div>
+    <strong>Harajuku</strong> Kiddyland (figure ufficiali), Laforet (kawaii fashion), Takeshita (crêpe + streetwear).<br>
+    <strong>Shibuya</strong> Pokemon Center, Mandarake, Magnet 109.<br>
+    <strong>Shinjuku</strong> Don Quijote flagship (caos utile), Kinokuniya (libri), Isetan (grandi magazzini).
+  </div>
+
+  <div class="subbox tip">
+    <div class="subbox-title">Note pratiche</div>
+    Golden Gai: ogni micro-bar ha un coperto (~500-1000¥). <em>Evita quelli con scritta "no foreigner"</em>: alcuni sono tradizionalmente chiusi ai non-giapponesi (non razzismo ma riservatezza per habitué). Quelli con scritta in inglese sono ok.
+  </div>
+</div>
+
+<!-- GIORNO 10 -->
+<div class="day">
+  <div class="day-header">
+    <div class="num">GIORNO 10</div>
+    <div class="date">Gita · NIKKO</div>
+  </div>
+  <div class="day-title">Nikko UNESCO · rientro con monjayaki a Ueno</div>
+
+  <div class="schedule">
+    <div class="schedule-item"><div class="time">07:30</div><div class="what"><strong>Tobu Limited Express</strong> Asakusa → Tobu-Nikko (2h, posto assegnato).</div></div>
+    <div class="schedule-item"><div class="time">09:45</div><div class="what">Arrivo Nikko. Bus al complesso templare (~10 min).</div></div>
+    <div class="schedule-item"><div class="time">10:00</div><div class="what"><strong>Shinkyo Bridge</strong> — ponte rosso sul fiume (foto).</div></div>
+    <div class="schedule-item"><div class="time">10:30</div><div class="what"><strong>Rinnoji Temple</strong>.</div></div>
+    <div class="schedule-item"><div class="time">11:30</div><div class="what"><strong>Toshogu Shrine</strong> — mausoleo Tokugawa Ieyasu, UNESCO. Cancello <strong>Yomeimon</strong> ossessivamente decorato. Le "3 scimmie sagge" sono qui.</div></div>
+    <div class="schedule-item"><div class="time">13:30</div><div class="what">Pranzo Nikko: <strong>yuba</strong> (pelle di tofu, specialità).</div></div>
+    <div class="schedule-item"><div class="time">14:30</div><div class="what">Opzionale: bus al <strong>Lago Chuzenji + Cascate Kegon</strong> (~40 min). Se stanco, torna anticipato.</div></div>
+    <div class="schedule-item"><div class="time">17:00</div><div class="what">Tobu verso Asakusa.</div></div>
+    <div class="schedule-item"><div class="time">19:00</div><div class="what">Rientro → <strong>Tsukishima</strong> (zona storica del monjayaki, una fermata di metro) o Ueno per cena <strong>monjayaki</strong> (1 fermata a sud di Asakusa).</div></div>
+  </div>
+
+  <div class="photo-figure">
+    <img src="img/nikko.jpg" alt="Nikko Toshogu">
+    <div class="photo-caption">Yomeimon Gate di Toshogu — l'architettura più ornata del Giappone</div>
+  </div>
+
+  <div class="subbox photo">
+    <div class="subbox-title">Spot foto / video</div>
+    Shinkyo Bridge sul fiume Daiya, Yomeimon Gate dettaglio scultoreo, criptomerii giganti, Cascata Kegon (97m), Lago Chuzenji con montagne.
+  </div>
+
+  <div class="subbox tip">
+    <div class="subbox-title">Note pratiche</div>
+    Prenota Limited Express il giorno prima alla stazione Asakusa Tobu. Pass combinato "Nikko All Area Pass" (~4.780¥) conviene se fai anche lago + cascate. Niente dura meno di 2h tra templi, bus e attese.
+  </div>
+</div>
+
+<!-- GIORNO 11 -->
+<div class="day">
+  <div class="day-header">
+    <div class="num">GIORNO 11</div>
+    <div class="date">TOKYO · OTAKU DAY</div>
+  </div>
+  <div class="day-title">Il giorno anime · Tsukiji + Nakano Broadway + Akihabara</div>
+
+  <div class="info-box red">
+    <strong>GIORNATA DEI SOUVENIR ANIME/MANGA/FIGURE.</strong> Porta zaino vuoto + shopping bag. Carta di credito Visa (alcuni negozi non accettano Amex). Yodobashi spedisce gratis acquisti voluminosi in hotel.
+  </div>
+
+  <div class="schedule">
+    <div class="schedule-item"><div class="time">08:00</div><div class="what"><strong>Tsukiji Outer Market</strong> — colazione sushi/tamagoyaki/uni. Le aste vere sono a Toyosu, ma lo street food è tutto qui.</div></div>
+    <div class="schedule-item"><div class="time">09:30</div><div class="what">Metro → <strong>Nakano</strong> (Chuo line, 20 min).</div></div>
+    <div class="schedule-item"><div class="time">10:00</div><div class="what"><strong>Nakano Broadway</strong> — 4 piani, <strong>8 filiali Mandarake</strong> sparse. Figure usate rare, manga fuori catalogo, cel di animazione originali, doujinshi. Prezzi più bassi di Akihabara.</div></div>
+    <div class="schedule-item"><div class="time">13:00</div><div class="what">Pranzo Nakano — ramen locale.</div></div>
+    <div class="schedule-item"><div class="time">14:00</div><div class="what">Metro → <strong>Akihabara</strong> (Chuo line).</div></div>
+    <div class="schedule-item"><div class="time">14:30</div><div class="what"><strong>Mandarake Complex</strong> (8 piani, ogni piano una categoria).</div></div>
+    <div class="schedule-item"><div class="time">15:30</div><div class="what"><strong>Radio Kaikan</strong> (10 piani, figure nuove: Kotobukiya, Good Smile, Volks).</div></div>
+    <div class="schedule-item"><div class="time">16:30</div><div class="what"><strong>Super Potato</strong> (retro games — Famicom sigillati, Saturn).</div></div>
+    <div class="schedule-item"><div class="time">17:30</div><div class="what"><strong>Yodobashi Akiba</strong> (8 piani elettronica: fotocamere Fuji/Sony a prezzi imbattibili vs EU).</div></div>
+    <div class="schedule-item"><div class="time">19:00</div><div class="what"><strong>Gachapon Kaikan</strong> — 500+ gachapon, 200-500¥ ognuno, delirio controllato.</div></div>
+    <div class="schedule-item"><div class="time">20:00</div><div class="what">Cena Akihabara: ramen tonkotsu o anime-themed café (Gundam/Capcom/FF). Opzionale: <strong>maid café</strong> — <em>@home café</em> è il più friendly per stranieri.</div></div>
+  </div>
+
+  <div class="photo-figure">
+    <img src="img/akihabara.jpg" alt="Akihabara">
+    <div class="photo-caption">Akihabara Electric Town di notte</div>
+  </div>
+
+  <div class="subbox photo">
+    <div class="subbox-title">Spot foto / video</div>
+    Cartelloni verticali di Chuo-dori (spegni il flash), fila gachapon, scaffali Mandarake (molti vietano foto, chiedi), ponte pedonale Akihabara Station al crepuscolo, sign neon di Super Potato.
+  </div>
+
+  <div class="subbox shop">
+    <div class="subbox-title">Shopping — piano di attacco</div>
+    <strong>Strategia:</strong> Nakano per "pezzi rari economici" (compri lì), Akihabara per "varietà + novità".<br>
+    <strong>Cosa cercare:</strong> figure Good Smile / Kotobukiya (prezzo giapponese vs EU: -30-50%), manga boxset, Gundam model kit, vinyl anime OST, art book esauriti, doujinshi, carte trading.<br>
+    <strong>Evita:</strong> compra il primo giorno, torni sempre e costa 2x. Tax-free sopra 5.500¥ con passaporto.
+  </div>
+
+  <div class="subbox tip">
+    <div class="subbox-title">Note pratiche</div>
+    Maid café: 2 drink + 1 foto ~2.500-3.500¥ per persona. No foto "illegali" con le maid fuori del menu ufficiale. Regole spiegate in inglese. È una performance, non un club.
+  </div>
+</div>
+
+<!-- GIORNO 12 -->
+<div class="day">
+  <div class="day-header">
+    <div class="num">GIORNO 12</div>
+    <div class="date">TOKYO</div>
+  </div>
+  <div class="day-title">Mercatino Hanazono · teamLab Planets · Odaiba</div>
+
+  <div class="schedule">
+    <div class="schedule-item"><div class="time">08:00</div><div class="what">Metro Asakusa → Shinjuku-sanchome.</div></div>
+    <div class="schedule-item"><div class="time">08:30</div><div class="what"><strong>Hanazono Shrine Flea Market</strong> (Shinjuku, ogni domenica) — mercatino antiquariato/vintage. Ceramiche, kimono usati, stampe, cartoline anni '60, yen antichi.<br><em>Verifica il giorno prima sul sito del Hanazono Shrine che non sia cancellato per eventi/meteo.</em></div></div>
+    <div class="schedule-item"><div class="time">11:00</div><div class="what">Brunch Shinjuku. Metro → Toyosu.</div></div>
+    <div class="schedule-item"><div class="time">13:00</div><div class="what"><strong>teamLab Planets</strong> — slot prenotato. Ti bagnerai i piedi: pantaloni arrotolabili, asciugamano da loro. 2h dentro.</div></div>
+    <div class="schedule-item"><div class="time">15:30</div><div class="what">Pranzo Toyosu Market (sushi ai piani superiori del mercato nuovo).</div></div>
+    <div class="schedule-item"><div class="time">17:00</div><div class="what"><strong>Odaiba</strong> via Yurikamome line (treno automatico, panoramico).<br>Statua <strong>Unicorn Gundam</strong> (Diver City) — trasformazione ogni ora.<br><strong>Piccola Statua della Libertà</strong> + Rainbow Bridge al tramonto.</div></div>
+    <div class="schedule-item"><div class="time">20:00</div><div class="what">Rientro Asakusa. Cena leggera (è stata giornata pesante).</div></div>
+  </div>
+
+  <div class="subbox photo">
+    <div class="subbox-title">Spot foto / video</div>
+    Banchi di ceramiche Hanazono (close-up macro), teamLab Planets (<em>attento all'acqua sul body</em>), Gundam alto 19m da sotto, Statua Libertà + Rainbow Bridge + skyline Tokyo (sunset gold hour).
+  </div>
+
+  <div class="subbox shop">
+    <div class="subbox-title">Shopping mercatino</div>
+    Kimono/yukata vintage (500-3.000¥ contro 8.000+ nei negozi), ceramiche artigianali, stampe ukiyo-e antiche, orologi vintage, francobolli, giocattoli Showa-era. Porta contanti — alcuni banchi no carta.
+  </div>
+
+  <div class="subbox tip">
+    <div class="subbox-title">Note pratiche</div>
+    <strong>teamLab Planets</strong>: vieni coi pantaloni che arrotoli sopra il ginocchio. Le gonne sono vietate (pavimento-specchio). Telefoni si possono tenere in busta waterproof fornita.
+  </div>
+</div>
+
+<!-- GIORNO 13 -->
+<div class="day">
+  <div class="day-header">
+    <div class="num">GIORNO 13</div>
+    <div class="date">TOKYO</div>
+  </div>
+  <div class="day-title">Ginza · Tokyo Metropolitan sunset · OMAKASE</div>
+
+  <div class="schedule">
+    <div class="schedule-item"><div class="time">09:00</div><div class="what"><strong>Palazzo Imperiale</strong> East Garden (gratuito). Resti del castello Edo, koi ponds.</div></div>
+    <div class="schedule-item"><div class="time">11:00</div><div class="what"><strong>Ginza</strong>:
+      <ul>
+        <li><strong>Itoya</strong> — cartoleria mitica 12 piani (quaderni, washi tape, Pilot Custom, sigilli con nome in kanji personalizzato)</li>
+        <li><strong>Uniqlo flagship</strong> (12 piani, linee esclusive Ginza)</li>
+        <li><strong>Ginza Six</strong> (firme + installazioni arte al piano terra libere)</li>
+      </ul>
+    </div></div>
+    <div class="schedule-item"><div class="time">13:30</div><div class="what">Pranzo Ginza (sushi bancone economico).</div></div>
+    <div class="schedule-item"><div class="time">15:00</div><div class="what">Scelta pomeriggio:
+      <ul>
+        <li><strong>Opzione A:</strong> teamLab Borderless Azabudai (slot)</li>
+        <li><strong>Opzione B:</strong> Roppongi Hills + Mori Art Museum</li>
+        <li><strong>Opzione C:</strong> riposo in hotel (hai un omakase stasera, riservare energia)</li>
+      </ul>
+    </div></div>
+    <div class="schedule-item"><div class="time">17:30</div><div class="what">Metro → Shinjuku. <strong>Tokyo Metropolitan Government Building</strong> (gratis, 45° piano). Tramonto + spettacolo luci proiettate sulla facciata (21:30, rientro dopo cena).</div></div>
+    <div class="schedule-item"><div class="time">20:00</div><div class="what"><strong>OMAKASE</strong> (Ginza o dove hai prenotato). 2-2.5h al bancone. <em>Vedi sezione 8.</em></div></div>
+    <div class="schedule-item"><div class="time">22:30</div><div class="what">Eventuale passaggio allo spettacolo luci di Tokyo Gov Building se riesci.</div></div>
+  </div>
+
+  <div class="subbox photo">
+    <div class="subbox-title">Spot foto / video</div>
+    East Garden con grattacieli sullo sfondo, Tokyo Tower dal Zojoji (tempio + tower in un frame è iconico), vista da Tokyo Metropolitan Gov Building (gratis!), il piatto omakase finale (UNA sola foto, rapida, no flash).
+  </div>
+
+  <div class="subbox shop">
+    <div class="subbox-title">Shopping — ultimo carico</div>
+    Itoya per regali seri: penne, quaderni, washi tape (5-20€ ottimi regali ufficio). Uniqlo per basic eccellenti. Ginza Six per griffe (se budget).
+  </div>
+
+  <div class="subbox tip">
+    <div class="subbox-title">Note pratiche OMAKASE</div>
+    Arriva <strong>5 minuti prima</strong>, non di più. Abbigliamento elegante-casual (niente infradito/shorts/canotta). Telefono silenzioso. Mangia ogni pezzo in <strong>un boccone, entro 30 secondi</strong> dall'arrivo (il nigiri a temperatura corporea dura poco). No soia sul riso, no wasabi mescolato. Mangia con le mani se lo chef te lo permette (è tradizione).
+  </div>
+</div>
+
+<!-- GIORNO 14 -->
+<div class="day">
+  <div class="day-header">
+    <div class="num">GIORNO 14</div>
+    <div class="date">Partenza · TOKYO</div>
+  </div>
+  <div class="day-title">Senso-ji all'alba · Kappabashi · Haneda</div>
+
+  <div class="schedule">
+    <div class="schedule-item"><div class="time">07:00</div><div class="what">Ultima passeggiata: <strong>Senso-ji all'alba</strong> — vuoto, foto spettacolari come non potrai mai rifare.</div></div>
+    <div class="schedule-item"><div class="time">09:00</div><div class="what"><strong>Kappabashi</strong> (10 min a piedi) — la via dei coltelli e utensili. Coltelli giapponesi (Tojiro, Masamoto), ceramiche, <strong>sampuru</strong> (i piatti di plastica espositivi, regali assurdi), kimono usati.</div></div>
+    <div class="schedule-item"><div class="time">11:00</div><div class="what">Checkout hotel a Tokyo. Saluta Asakusa.</div></div>
+    <div class="schedule-item"><div class="time">12:00</div><div class="what">Pranzo veloce Asakusa (soba, tempura, o onigiri).</div></div>
+    <div class="schedule-item"><div class="time">13:15</div><div class="what">Asakusa Line → Keikyu Airport Line → <strong>Haneda T3 Int'l</strong> (1 treno diretto, 50 min, ~700¥).</div></div>
+    <div class="schedule-item"><div class="time">14:15</div><div class="what">Arrivo Haneda. Check-in China Eastern. Tax-free refund desk se hai scontrini.</div></div>
+    <div class="schedule-item"><div class="time">17:10</div><div class="what"><strong>Volo di ritorno</strong>.</div></div>
+  </div>
+
+  <div class="subbox tip">
+    <div class="subbox-title">Tax-free refund</div>
+    <strong>Al check-in Haneda</strong>: presenta tutti gli scontrini tax-free + il sacchetto trasparente NON aperto (molte cose tax-free vanno tenute sigillate fino all'uscita dal Giappone). Il controllo è rapido, 5-10 min. Se hai già aperto — pazienza, potresti dover pagare la tassa.
+  </div>
+
+  <div class="subbox shop">
+    <div class="subbox-title">Ultimissimo shopping</div>
+    Kappabashi è dove prendi i <strong>souvenir di carattere</strong>: coltelli incisi col tuo nome in kanji (servizio gratuito in molti negozi!), sampuru del tuo piatto preferito, set ceramica per sushi, coltelli di pasticceria.
+  </div>
+</div>
+
+<!-- ========== OSMO POCKET 3 ========== -->
+<h1>6 · Osmo Pocket 3 — setup, settaggi, uso giorno per giorno</h1>
+
+<p>Hai in tasca la migliore videocamera compatta per un viaggio in Giappone. Il Pocket 3 ha sensore 1", gimbal meccanico 3 assi, 4K fino a 120fps e <strong>D-Log M a 10-bit</strong> — qualità quasi-cinema. Con il microfono DJI e l'attacco zaino, è una regia mobile. Questa sezione è la tua cheat-sheet: setup iniziale, settaggi per situazione, uso giorno per giorno.</p>
+
+<h2>Setup iniziale — da fare a casa PRIMA di partire</h2>
+
+<div class="checklist-grid">
+  <div class="checklist-section">
+    <h3>Impostazioni camera</h3>
+    <div class="check"><div class="check-box"></div><span><strong>Anti-flicker: 50Hz</strong> (standard EU/JP)</span></div>
+    <div class="check"><div class="check-box"></div><span><strong>Coding: H.265</strong> (metà peso di H.264)</span></div>
+    <div class="check"><div class="check-box"></div><span><strong>Auto-lock schermo: disattivato</strong> (perdi shot importanti)</span></div>
+    <div class="check"><div class="check-box"></div><span><strong>Griglia 3×3</strong>: attiva (regola dei terzi)</span></div>
+    <div class="check"><div class="check-box"></div><span><strong>Livella</strong>: attiva</span></div>
+    <div class="check"><div class="check-box"></div><span>Assegna il <strong>tasto funzione</strong>: toggle D-Log M ↔ Normal</span></div>
+    <div class="check"><div class="check-box"></div><span><strong>Aggiorna firmware</strong> all'ultima versione. Una volta in Giappone, NON toccare.</span></div>
+  </div>
+
+  <div class="checklist-section">
+    <h3>Hardware di supporto</h3>
+    <div class="check"><div class="check-box"></div><span><strong>2 microSD UHS-II V60/V90</strong> (256 o 512GB) — una primaria + una spare. Formatta IN CAMERA.</span></div>
+    <div class="check"><div class="check-box"></div><span><strong>Battery originale + 2 spare</strong> (10-12h di riprese = 3 batterie minimo)</span></div>
+    <div class="check"><div class="check-box"></div><span><strong>Powerbank USB-C PD 20-30W</strong> per ricariche in mobilità</span></div>
+    <div class="check"><div class="check-box"></div><span>Cavo <strong>USB-C ↔ USB-C</strong> buono (data transfer veloce)</span></div>
+    <div class="check"><div class="check-box"></div><span><strong>DJI Mic 2</strong>: ricevitore + 2 trasmettitori + wind cap + cavo di ricarica</span></div>
+    <div class="check"><div class="check-box"></div><span><strong>Attacco zaino</strong> (magnete + clip)</span></div>
+    <div class="check"><div class="check-box"></div><span><strong>LED/flash</strong> con cavi</span></div>
+    <div class="check"><div class="check-box"></div><span>Panno microfibra + pennello a lampadina (polvere obiettivo)</span></div>
+    <div class="check"><div class="check-box"></div><span>Sacchetto zip-lock (pioggia)</span></div>
+  </div>
+</div>
+
+<h2>Le 3 modalità colore — quando usare quale</h2>
+
+<table class="no-break-table">
+  <thead><tr><th style="width: 18%">Profilo</th><th style="width: 42%">Quando usarlo</th><th>Pros / Cons</th></tr></thead>
+  <tr><td><strong>Normal</strong><br>(8-bit)</td><td>Street walking quotidiano, food TikTok-diretto, clip social che non editi</td><td>Pronto all'uso · Meno margine di editing</td></tr>
+  <tr><td><strong>Vivid</strong><br>(8-bit)</td><td>Neon pop senza editing — Dotonbori, Akihabara, Shibuya</td><td>Colori "da cartolina" · Rischio over-saturazione</td></tr>
+  <tr><td><strong>D-Log M</strong><br>(10-bit) ⭐</td><td>Alba Fushimi Inari, Kyoto golden hour, tramonti da Skytree/Umeda/Shibuya Sky, templi con contrasto luce-ombra</td><td>Massimo range dinamico, cinema · Richiede color grading al ritorno</td></tr>
+  <tr><td><strong>HLG</strong><br>(HDR)</td><td>SOLO se pubblichi su YouTube HDR</td><td>Skip se non ti serve</td></tr>
+</table>
+
+<div class="info-box yellow">
+  <strong>Regola pratica per il viaggio</strong>: <strong>D-Log M al 60%</strong> (momenti cinematografici del viaggio — alba, tramonto, interni templi), <strong>Normal al 40%</strong> (street quotidiano, food veloce). Zero Vivid se sai editare: D-Log M ti dà lo stesso colore pop ma con più libertà.
+</div>
+
+<h2>Regole base di ripresa — da tenere a mente</h2>
+
+<div class="info-box blue">
+  <h3 style="margin-top: 0;">Regola dei 180° (shutter = 2 × fps)</h3>
+  <p>Per un motion blur naturale, l'otturatore deve essere il doppio degli fps:</p>
+  <ul>
+    <li><strong>24fps</strong> → shutter <strong>1/50</strong> (cinematografico)</li>
+    <li><strong>30fps</strong> → shutter <strong>1/60</strong> (standard)</li>
+    <li><strong>60fps</strong> → shutter <strong>1/120</strong> (slow motion morbido)</li>
+    <li><strong>120fps</strong> → shutter <strong>1/240</strong> (slow motion aggressivo)</li>
+  </ul>
+  <p><em>Violare questa regola = video che "non sembrano bene" senza sapere perché.</em></p>
+</div>
+
+<div class="info-box green">
+  <h3 style="margin-top: 0;">ISO — lock manuale quando possibile</h3>
+  <ul>
+    <li><strong>Diurno pieno sole</strong>: ISO 100 lock. Se troppo luminoso, alza shutter o serve ND.</li>
+    <li><strong>Diurno coperto / interni luminosi</strong>: ISO 200-400</li>
+    <li><strong>Interni templi (Kinkaku-ji, Nijo)</strong>: ISO 400-800</li>
+    <li><strong>Neon notte (Dotonbori, Akihabara)</strong>: ISO 800-1600 (il Pocket 3 è pulito fino a 3200)</li>
+    <li><strong>Alba/tramonto golden hour</strong>: ISO auto 100-400 (varia veloce)</li>
+  </ul>
+</div>
+
+<div class="info-box">
+  <h3 style="margin-top: 0;">Bilanciamento bianco</h3>
+  <p>Auto funziona quasi sempre. <strong>Due eccezioni critiche</strong>:</p>
+  <ul>
+    <li><strong>Scene neon notturne</strong>: blocca manualmente su <strong>5000K</strong> per evitare shift di tinta da scatto a scatto (l'auto impazzisce davanti a neon multicolore).</li>
+    <li><strong>Alba/tramonto</strong>: blocca su <strong>5600K</strong> per mantenere il caldo arancio (l'auto "corregge" cancellando il calore che cerchi).</li>
+  </ul>
+</div>
+
+<h2>Il microfono DJI — quando usarlo</h2>
+
+<p>Il DJI Mic 2 si attacca al ricevitore Pocket 3 via <strong>OsmoAudio</strong> (automatico in prossimità, senza cavo).</p>
+
+<div class="checklist-grid">
+  <div class="info-box green">
+    <h3 style="margin-top: 0;">SÌ mic DJI</h3>
+    <ul>
+      <li>Voice-over mentre cammini (narrazione del viaggio)</li>
+      <li><strong>Scene ventose</strong>: Tokyo Skytree 450m, Shibuya Sky, Umeda Sky, Fushimi Inari sommità — il mic interno del Pocket viene distrutto dal vento</li>
+      <li>Dialoghi (izakaya, interview stile al banco di un ramen)</li>
+      <li>Treni Shinkansen e Tobu (rumore isolato del finestrino)</li>
+      <li>Stanze risonanti: basiliche buddiste, grotte</li>
+    </ul>
+  </div>
+
+  <div class="info-box red">
+    <h3 style="margin-top: 0;">NO mic (basta interno)</h3>
+    <ul>
+      <li><strong>Ambient sound dei quartieri neon</strong>: il mic interno cattura il "caos" più autenticamente</li>
+      <li>Templi silenziosi (Ryoan-ji zen garden)</li>
+      <li>Metro / corridoi interni</li>
+      <li>Scene dove vuoi solo il "campo" sonoro, non voce</li>
+    </ul>
+  </div>
+</div>
+
+<div class="info-box yellow">
+  <strong>Settaggi audio critici:</strong>
+  <ul>
+    <li>Gain <strong>manuale</strong>, picchi sui <strong>-12dB</strong> (mai al rosso)</li>
+    <li><strong>Wind cap sempre montata outdoor</strong> (Giappone ha vento costante in costa e in quota)</li>
+    <li>Clip del trasmettitore sulla maglia a <strong>15-20cm dalla bocca</strong></li>
+    <li>2 persone = 2 trasmettitori, canali separati (mix in post)</li>
+    <li>Attiva la <strong>safety track</strong> a -6dB: salva la ripresa se urli o sussulti involontariamente</li>
+  </ul>
+</div>
+
+<h2>Il flash / LED — quando SÌ, quando NO</h2>
+
+<div class="checklist-grid">
+  <div class="info-box green">
+    <h3 style="margin-top: 0;">SÌ flash (fill low)</h3>
+    <ul>
+      <li>Ritratti notturni in luoghi bui (riva del Kamo di sera, esterno Golden Gai)</li>
+      <li>Close-up di cibo in izakaya con pochissima luce</li>
+      <li>Rim light creativo da dietro (cinema-style)</li>
+      <li>Situazioni dark + vuoi il soggetto staccato dal fondo</li>
+    </ul>
+    <p><em>Livello: parti sempre da 30-40% in interni. 70-100% solo outdoor night.</em></p>
+  </div>
+
+  <div class="info-box red">
+    <h3 style="margin-top: 0;">NO flash categorico</h3>
+    <ul>
+      <li><strong>Templi e santuari</strong> — mai, per nessun motivo</li>
+      <li><strong>Neon di Dotonbori/Akihabara/Kabukicho</strong>: uccide il mood, rende tutto piatto</li>
+      <li><strong>teamLab installazioni</strong>: vietato</li>
+      <li><strong>Shibuya Crossing dall'alto</strong>: distante, inutile</li>
+      <li><strong>Omakase</strong>: disturbo immenso</li>
+      <li><strong>Musei d'arte</strong>: vietato</li>
+      <li><strong>Persone in primo piano senza permesso</strong>: maleducato</li>
+      <li><strong>Bagni/onsen</strong>: mai</li>
+    </ul>
+  </div>
+</div>
+
+<h2>L'attacco zaino — tecnica hands-free</h2>
+
+<p>L'attacco zaino permette riprese <strong>mentre cammini senza tenere nulla in mano</strong>. È geniale per momenti ricchi e dinamici (mercati, templi interni con movimento, incroci).</p>
+
+<div class="info-box blue">
+  <h3 style="margin-top: 0;">Setup corretto</h3>
+  <ol>
+    <li><strong>Spalla opposta al lato dominante</strong> (destrorso → spalla sinistra)</li>
+    <li>Angolo verticale: <strong>15-20° verso l'alto</strong> (non dritto, altrimenti riprendi il cielo)</li>
+    <li>Distanza sensore-corpo: <strong>8-12 cm</strong>, non attaccato</li>
+    <li>Attiva <strong>Gimbal Follow Mode</strong> (segue l'orientamento del corpo ma leviga rotazioni)</li>
+    <li><strong>Disattiva ActiveTrack</strong> (non sa cosa seguire in scenari caotici, inseguirebbe un passante casuale)</li>
+    <li>Rec clip di <strong>3-5 min massimo</strong>, poi spegni (batteria si scalda, ti dimentichi che sta andando)</li>
+  </ol>
+</div>
+
+<h3>Le 6 scene hero in modalità zaino</h3>
+<ul>
+  <li><strong>G5 Fushimi Inari all'alba</strong>: cammini tra i torii, dolly shot garantito in 6:00 deserto</li>
+  <li><strong>G7 Arashiyama bambù 6:30</strong>: immersive bamboo POV</li>
+  <li><strong>G8 Nakamise-dori Asakusa</strong>: street shopping, lanterne sopra</li>
+  <li><strong>G9 Shibuya Crossing attraversato</strong>: POV dell'incrocio più famoso del mondo</li>
+  <li><strong>G10 Toshogu Nikko</strong>: passaggi rituali tra templi dorati</li>
+  <li><strong>G11 Akihabara</strong>: cartelloni neon che scorrono ai lati mentre cammini</li>
+</ul>
+
+<h1 class="no-break">Le 10 situazioni del viaggio — settaggi esatti</h1>
+
+<p class="muted">La tabella-bibbia. Stampala, tienila aperta. Vai a cercare la situazione, applica i settaggi, vai tranquillo.</p>
+
+<table style="font-size: 9pt;">
+  <thead>
+  <tr>
+    <th>#</th><th>Situazione</th><th>Risol./fps</th><th>Color</th><th>Shutter</th><th>ISO</th><th>Note</th>
+  </tr>
+  </thead>
+  <tr>
+    <td><strong>1</strong></td><td>Street day walk (Nishiki, Shinsaibashi, Takeshita)</td>
+    <td>4K 30fps</td><td>Normal</td><td>1/60</td><td>100-200</td>
+    <td>Handheld, FPV Mode</td>
+  </tr>
+  <tr>
+    <td><strong>2</strong></td><td>Cinematic day (Higashiyama, templi esterno)</td>
+    <td>4K 24fps</td><td>D-Log M</td><td>1/50</td><td>100</td>
+    <td>Gimbal Follow, composizioni statiche</td>
+  </tr>
+  <tr>
+    <td><strong>3</strong></td><td>Neon notturno (Dotonbori, Akihabara, Kabukicho)</td>
+    <td>4K 24fps</td><td>D-Log M</td><td>1/50</td><td>800-1600</td>
+    <td>No flash, WB 5000K lock</td>
+  </tr>
+  <tr>
+    <td><strong>4</strong></td><td>Alba/tramonto (Fushimi Inari 6:00, Umeda Sky)</td>
+    <td>4K 24fps</td><td>D-Log M</td><td>1/50</td><td>100-400 auto</td>
+    <td>WB 5600K, ND se sole pieno</td>
+  </tr>
+  <tr>
+    <td><strong>5</strong></td><td>Tempio interno (Todai-ji, sala Kinkaku-ji)</td>
+    <td>4K 30fps</td><td>D-Log M</td><td>1/60</td><td>400-1600 auto</td>
+    <td>MAI flash, silenzio</td>
+  </tr>
+  <tr>
+    <td><strong>6</strong></td><td>Food close-up</td>
+    <td>4K 60fps</td><td>Normal</td><td>1/120</td><td>200-800</td>
+    <td>FaceTrack off, focus manuale sul piatto</td>
+  </tr>
+  <tr>
+    <td><strong>7</strong></td><td>Hands-free zaino (Fushimi Inari, bambù, Nakamise)</td>
+    <td>4K 24fps <br>+ 120fps slowmo</td><td>D-Log M</td><td>1/50 o 1/240</td><td>100-400</td>
+    <td>Gimbal Follow, clip 3-5 min</td>
+  </tr>
+  <tr>
+    <td><strong>8</strong></td><td>Panorama dall'alto (Skytree, Shibuya Sky, Umeda)</td>
+    <td>4K 24fps slow pan <br>+ Timelapse</td><td>D-Log M</td><td>1/50</td><td>100-800</td>
+    <td>Mic DJI (vento forte!), mini tripod se consentito</td>
+  </tr>
+  <tr>
+    <td><strong>9</strong></td><td>Slow motion d'impatto (Shibuya Crossing da sopra, cascata Kegon, cervi che saltano)</td>
+    <td>4K 120fps</td><td>Normal</td><td>1/240</td><td>100-400</td>
+    <td>Audio inutile a 120fps, disattivalo</td>
+  </tr>
+  <tr>
+    <td><strong>10</strong></td><td>Timelapse / Hyperlapse (tramonto Skytree, Shibuya notte)</td>
+    <td>Hyperlapse 4K <br>o Motionlapse</td><td>Normal</td><td>auto</td><td>auto</td>
+    <td>Mini tripod se fisso, interval 1-3 sec</td>
+  </tr>
+</table>
+
+<h1 class="no-break">Cheat-sheet giorno per giorno</h1>
+
+<p>Per ogni giornata del viaggio, le situazioni dominanti da usare. Incrocia coi numeri della tabella sopra.</p>
+
+<div style="font-size: 10pt;">
+
+<p><strong>G1 Dotonbori sera</strong> → Situazione <strong>3 Neon</strong>. Mic DJI con wind cap per il caos sonoro autentico.</p>
+
+<p><strong>G2 Osaka centro + Umeda Sky</strong> → Mattina Kuromon/Castello: <strong>1 Street</strong>. Nakazakicho: <strong>2 Cinematic</strong>. Umeda Sky tramonto: <strong>4 Tramonto + 8 Panorama + 10 Timelapse</strong> (fai un hyperlapse di 15 min dal tramonto alle luci notturne).</p>
+
+<p><strong>G3 Sumiyoshi/Shinsekai/teamLab</strong> → Mattina: <strong>2 Cinematic</strong>. Shinsekai: <strong>1 Street</strong>. teamLab Botanical: <strong>5 Tempio</strong> ma manuale (ISO 800, 1/50, WB blocca su 4000K).</p>
+
+<p><strong>G4 Nara/Kyoto transito</strong> → <strong>2 Cinematic</strong> ai templi. <strong>6 Food</strong> per mochi Nakatanidou. <strong>9 Slow motion 120fps</strong> per cervi che saltano (clip iconici garantiti).</p>
+
+<p><strong>G5 Higashiyama — LA GIORNATA DEL POCKET 3</strong> → Sveglia 5:30. Monta attacco zaino PRIMA di uscire.
+<br>• Fushimi Inari 6:00: <strong>7 Hands-free zaino</strong> tra i torii (+ clip fissi <strong>4 Alba</strong> dal belvedere)
+<br>• Kiyomizu sole: <strong>2 Cinematic</strong>
+<br>• Pagoda Hokan-ji 14:30: <strong>8 Panorama</strong> inquadratura classica
+<br>• Gion/Shirakawa sera: <strong>3 Neon</strong> con mic per le lanterne rosse
+<br>• Pontocho cena: <strong>6 Food</strong></p>
+
+<p><strong>G6 Kinkaku-ji/Ryoan-ji/Nijo</strong> → <strong>2 Cinematic</strong> prevalente. Kinkaku-ji: <strong>8 Panorama</strong> slow pan sul laghetto. Ryoan-ji: <strong>5 Tempio interno</strong> molto statico, rispetta il silenzio.</p>
+
+<p><strong>G7 Arashiyama + est Kyoto</strong> →
+<br>• Bambù 6:30: <strong>7 Hands-free zaino</strong> (+ <strong>9 slowmo 120fps</strong> per bambù che si muove al vento)
+<br>• Heian Jingu giardino: <strong>2 Cinematic</strong>
+<br>• Philosopher's Path: <strong>1 Street</strong> rilassato</p>
+
+<p><strong>G8 Shinkansen + Asakusa + Skytree</strong> →
+<br>• Shinkansen finestrino Fuji: <strong>8 Panorama</strong> 4K 30fps stabilizzato (posto E lato destro!)
+<br>• Senso-ji: <strong>2 Cinematic</strong>
+<br>• <strong>Skytree tramonto: COMBO DEFINITIVA</strong> → arrivi 17:30, fai un <strong>10 Timelapse</strong> di 20-25 min dal tramonto alle luci della città. Poi cambi e fai <strong>4 Tramonto</strong> + <strong>8 Panorama</strong> con pan lento. Output: il video più forte del viaggio.</p>
+
+<p><strong>G9 Asse ovest</strong> →
+<br>• Meiji Jingu bosco: <strong>2 Cinematic</strong>
+<br>• Harajuku/Shibuya: <strong>1 Street + 7 Hands-free</strong> per Takeshita
+<br>• <strong>Shibuya Crossing da terra</strong>: <strong>7 Hands-free zaino attraversando</strong>
+<br>• <strong>Shibuya Sky dall'alto tramonto</strong>: <strong>9 Slowmo 4K 120fps</strong> dell'incrocio dall'alto (risultato: assurdo) + <strong>8 Panorama</strong> pan lento + <strong>10 Timelapse</strong> 30 min da giorno a notte se resti abbastanza
+<br>• Shinjuku Omoide/Golden Gai: <strong>3 Neon</strong> con mic</p>
+
+<p><strong>G10 Nikko</strong> →
+<br>• Toshogu: <strong>2 Cinematic</strong> + dettagli Yomeimon close-up
+<br>• Cascate Kegon: <strong>9 Slow motion 120fps</strong> (water splash classico)
+<br>• Treno Tobu finestrino: <strong>10 Hyperlapse</strong> del paesaggio in movimento</p>
+
+<p><strong>G11 Otaku Day</strong> →
+<br>• Tsukiji mattina: <strong>6 Food</strong>
+<br>• <strong>Nakano Broadway</strong>: <strong>7 Hands-free zaino</strong> tra corridoi otaku
+<br>• <strong>Akihabara sera</strong>: <strong>3 Neon</strong> con mic per caos sonoro + <strong>7 Hands-free</strong> in Chuo-dori
+<br>• Dentro Mandarake: <strong>1 Street</strong> (molti negozi vietano, chiedi prima)</p>
+
+<p><strong>G12 Mercatino + teamLab Planets + Odaiba</strong> →
+<br>• Hanazono Shrine: <strong>2 Cinematic</strong> dei banchi antiquariato
+<br>• <strong>teamLab Planets</strong>: <strong>5 Tempio interno</strong> ma in tutto manuale (ISO 800, 1/50, WB 4000K). <em>Attenzione: l'acqua. Tieni il Pocket 3 dentro la busta waterproof fornita quando non filmi.</em>
+<br>• Odaiba: <strong>1 Street + 8 Panorama</strong> Rainbow Bridge tramonto</p>
+
+<p><strong>G13 Ginza + omakase</strong> →
+<br>• Palazzo Imperiale + Ginza: <strong>1 Street</strong>
+<br>• <strong>Tokyo Metropolitan Gov Building</strong>: <strong>8 Panorama + 10 Timelapse</strong> (gratis, nessuna coda, nessun limite)
+<br>• <strong>OMAKASE: SPEGNI IL POCKET 3.</strong> Max 1 foto veloce del primo piatto se lo chef dà permesso. No video. No mic. Riponilo nello zaino e goditi l'esperienza — il miglior ricordo è la memoria, non un clip che non guarderai mai.</p>
+
+<p><strong>G14 Senso-ji alba + Kappabashi + Haneda</strong> →
+<br>• Senso-ji alba 7:00 deserto: <strong>2 Cinematic + 7 Hands-free</strong> (una delle clip più belle del viaggio)
+<br>• Kappabashi: <strong>6 Food close-up</strong> per coltelli e sampuru in vetrina</p>
+
+</div>
+
+<h1 class="no-break">Workflow serale in hotel</h1>
+
+<ol>
+  <li><strong>Scarica le clip</strong> della giornata: scheda → laptop → SSD esterno o Google Drive (con WiFi hotel). Non affidarti a una sola copia.</li>
+  <li><strong>Non formattare la scheda</strong> finché non hai confermato il backup (doppio controllo).</li>
+  <li><strong>Cambia batteria</strong>, metti quella scarica in carica notte.</li>
+  <li><strong>Rivedi 2-3 clip al volo</strong>. Se noti problemi (focus, suono, esposizione), correggi i settaggi per il giorno successivo.</li>
+  <li><strong>Segna mentalmente i momenti hero</strong> da tagliare al ritorno (non fai editing in viaggio — perdi tempo e spazio).</li>
+  <li><strong>Pulizia lente</strong>: panno microfibra + pennello. La polvere e il salmastro si accumulano senza che te ne accorgi.</li>
+</ol>
+
+<h1 class="no-break">Dove NON filmare — rispetto</h1>
+
+<div class="info-box red">
+  <ul>
+    <li><strong>Dentro la maggior parte dei templi</strong> (segnali dappertutto — rispettali)</li>
+    <li><strong>Musei d'arte</strong> — vietato</li>
+    <li><strong>Vicoli privati di Gion</strong> (dal 2024 multe 10.000 ¥ per foto non autorizzate delle geiko)</li>
+    <li><strong>teamLab</strong>: permesso foto/video col telefono/Pocket, ma <strong>NO treppiedi e gimbal esterni</strong> (il Pocket 3 è OK perché è integrato)</li>
+    <li><strong>Maid café, host club</strong>: mai video</li>
+    <li><strong>Omakase e sushi-ya di livello</strong>: mai video</li>
+    <li><strong>Persone in primo piano senza permesso</strong> (crowd shot larghi OK)</li>
+    <li><strong>Dentro onsen / bagni pubblici / spogliatoi</strong>: mai, anche se vuoto</li>
+    <li><strong>Metro affollata</strong>: evita inquadrature facciali di passeggeri</li>
+    <li><strong>Concerti/spettacoli</strong>: tipicamente vietato (segnali)</li>
+  </ul>
+</div>
+
+<h1 class="no-break">Checklist dedicata Pocket 3 (da portare in valigia)</h1>
+
+<div class="checklist-grid">
+  <div class="checklist-section">
+    <h3>Body &amp; power</h3>
+    <div class="check"><div class="check-box"></div><span>Pocket 3 body + custodia protettiva</span></div>
+    <div class="check"><div class="check-box"></div><span>Batterie: original + 2 spare (tutte cariche)</span></div>
+    <div class="check"><div class="check-box"></div><span>Caricatore multi-port USB-C PD 45W+</span></div>
+    <div class="check"><div class="check-box"></div><span>Cavi USB-C ↔ USB-C × 2</span></div>
+    <div class="check"><div class="check-box"></div><span>Powerbank 20-30W PD</span></div>
+  </div>
+
+  <div class="checklist-section">
+    <h3>Storage</h3>
+    <div class="check"><div class="check-box"></div><span>microSD V60/V90 × 2 (256-512GB)</span></div>
+    <div class="check"><div class="check-box"></div><span>Adattatore microSD → USB-C/USB-A per laptop</span></div>
+    <div class="check"><div class="check-box"></div><span>SSD esterno 1TB per backup serale (consigliato)</span></div>
+  </div>
+
+  <div class="checklist-section">
+    <h3>Audio</h3>
+    <div class="check"><div class="check-box"></div><span>DJI Mic 2 ricevitore (quello piccolo per OsmoAudio)</span></div>
+    <div class="check"><div class="check-box"></div><span>Trasmettitori × 2 (caricati)</span></div>
+    <div class="check"><div class="check-box"></div><span>Wind cap × 2 (peluche anti-vento)</span></div>
+    <div class="check"><div class="check-box"></div><span>Cavo di ricarica mic</span></div>
+    <div class="check"><div class="check-box"></div><span>Clip magnetiche di ricambio</span></div>
+  </div>
+
+  <div class="checklist-section">
+    <h3>Accessori</h3>
+    <div class="check"><div class="check-box"></div><span>Attacco zaino (magnete + clip)</span></div>
+    <div class="check"><div class="check-box"></div><span>Flash/LED + cavi</span></div>
+    <div class="check"><div class="check-box"></div><span>Mini tripod tascabile (per timelapse e panorama)</span></div>
+    <div class="check"><div class="check-box"></div><span>Panno microfibra per lente</span></div>
+    <div class="check"><div class="check-box"></div><span>Pennello a lampadina</span></div>
+    <div class="check"><div class="check-box"></div><span>Sacchetto zip-lock (antipioggia)</span></div>
+    <div class="check"><div class="check-box"></div><span>Filtro ND se disponibile (ND8/16 per sole pieno)</span></div>
+  </div>
+</div>
+
+<!-- ========== TIMBRI ========== -->
+<h1>7 · Timbri del Giappone — caccia al tesoro</h1>
+
+<p>Il Giappone ha la tradizione più viva al mondo di <strong>timbri gratuiti</strong> nei luoghi turistici, chiamati <strong>kinen-sutanpu</strong> (記念スタンプ, "timbri commemorativi"). Ogni stazione, tempio, torre, museo, aeroporto ha il suo, con un design unico. Collezionarli sul tuo quadernetto è uno dei ricordi più autentici che puoi portare a casa.</p>
+
+<h2>Le due famiglie di timbri</h2>
+
+<div class="checklist-grid">
+  <div class="info-box blue">
+    <h3 style="margin-top: 0;">Kinen-sutanpu / Eki-sutanpu</h3>
+    <p><strong>記念スタンプ · 駅スタンプ</strong></p>
+    <p>Timbri di gomma <strong>self-service</strong>, <strong>gratuiti</strong>. Su tavolini vicino all'ingresso, al tourist info desk o alla biglietteria. Design unico per ogni luogo: profilo del tempio, logo della stazione, mascotte.</p>
+    <p><strong>Questo è ciò per cui serve il tuo quadernetto.</strong></p>
+  </div>
+
+  <div class="info-box red">
+    <h3 style="margin-top: 0;">Goshuin</h3>
+    <p><strong>御朱印</strong></p>
+    <p>Timbro rosso a cinabro <strong>+ calligrafia fatta a mano</strong> da un monaco o sacerdote. Costa <strong>300-500 ¥</strong> per ognuno. È un oggetto religioso: richiede un quaderno dedicato chiamato <strong>goshuincho</strong> (御朱印帳), da comprare al primo tempio (~1.500-3.000 ¥, copertine bellissime).</p>
+    <p><strong>NON mischiabile col quadernetto kinen</strong> — sarebbe religiosamente irrispettoso.</p>
+  </div>
+</div>
+
+<div class="info-box yellow">
+  <p><strong>La strategia consigliata</strong>: parti col quadernetto kinen-stamp che hai. Se a metà viaggio ti innamori dei goshuin, compra un <strong>goshuincho</strong> a Senso-ji o Kinkaku-ji. Due quaderni paralleli, regole diverse.</p>
+</div>
+
+<h2>Tecnica del timbratore esperto</h2>
+
+<ol>
+  <li><strong>Osserva prima</strong>: molti stand hanno 3-4 timbri. Controlla la scritta per capire quale è del luogo.</li>
+  <li><strong>Ink pad</strong>: battilo 2-3 volte su se stesso per distribuire l'inchiostro.</li>
+  <li><strong>Supporto rigido</strong>: metti l'indice sotto la pagina per non avere curvatura. Premi 2-3 secondi, <strong>NON muovere il timbro</strong>.</li>
+  <li><strong>Se esce sbiadito</strong>: re-impregnalo e ripassa esattamente sullo stesso punto (guardi il disallineamento).</li>
+  <li><strong>Salviette umide in tasca</strong>: le dita si macchiano spesso.</li>
+  <li><strong>Quaderno aperto a 180°</strong>: se rilegato, schiaccia la spina per tenerlo piatto.</li>
+</ol>
+
+<div class="info-box green">
+  <h3>Frasi magiche per trovarli</h3>
+  <div class="phrase" style="background: transparent; border: none;"><div class="ja">スタンプはどこですか？</div><div class="ro">Sutanpu wa doko desu ka?</div><div>Dove sono i timbri?</div></div>
+  <div class="phrase" style="background: transparent; border: none;"><div class="ja">記念スタンプお願いします</div><div class="ro">Kinen-sutanpu onegaishimasu</div><div>Il timbro commemorativo per favore (se è dietro al bancone)</div></div>
+  <div class="phrase" style="background: transparent; border: none;"><div class="ja">御朱印帳ありますか？</div><div class="ro">Goshuincho arimasu ka?</div><div>Avete il quaderno per goshuin? (per comprarne uno)</div></div>
+</div>
+
+<h1 class="no-break">Percorso timbri — giorno per giorno</h1>
+
+<p class="muted">Legenda: <span class="tag tag-link">K</span> = kinen-sutanpu (self-service, gratis) · <span class="tag tag-link">G</span> = goshuin (a pagamento, dal monaco)</p>
+
+<h2>Osaka (G1-G3)</h2>
+<ul>
+  <li><strong>Kansai Airport KIX</strong> arrival gate · <span class="tag tag-link">K</span> — primo timbro del viaggio, design con aereo</li>
+  <li><strong>Namba Station</strong> (Nankai) · <span class="tag tag-link">K</span></li>
+  <li><strong>Castello di Osaka</strong> (G2) · <span class="tag tag-link">K</span> — al 7°/8° piano della torre, design con delfini dorati del tetto</li>
+  <li><strong>Umeda Sky Building</strong> (G2) · <span class="tag tag-link">K</span> — alla Floating Observatory, 40° piano</li>
+  <li><strong>Namba Yasaka Jinja</strong> (G3) · <span class="tag tag-link">G</span> — testa di leone</li>
+  <li><strong>Sumiyoshi Taisha</strong> (G3) · <span class="tag tag-link">G</span> — famoso, design col ponte rosso</li>
+  <li><strong>Tsutenkaku</strong> (G3) · <span class="tag tag-link">K</span> — alla base della torre</li>
+  <li><strong>Shin-Osaka Station</strong> (se ci passi) · <span class="tag tag-link">K</span></li>
+</ul>
+
+<h2>Nara → Kyoto (G4)</h2>
+<ul>
+  <li><strong>Kintetsu-Nara Station</strong> · <span class="tag tag-link">K</span> — design con cervi</li>
+  <li><strong>Todai-ji</strong> · <span class="tag tag-link">G</span> — con Daibutsu</li>
+  <li><strong>Kasuga Taisha</strong> · <span class="tag tag-link">G</span> — design con lanterne di pietra</li>
+  <li><strong>JR/Kintetsu Kyoto Station</strong> · <span class="tag tag-link">K</span> — multipli timbri diversi (cerca al tourist info)</li>
+</ul>
+
+<h2>Kyoto (G5-G7)</h2>
+<ul>
+  <li><strong>Fushimi Inari Taisha</strong> (G5) · <span class="tag tag-link">K</span> + <span class="tag tag-link">G</span> — 2 kinen famosi al santuario principale, design con torii rossi</li>
+  <li><strong>Sanjusangen-do</strong> (G5) · <span class="tag tag-link">G</span></li>
+  <li><strong>Kiyomizu-dera</strong> (G5) · <span class="tag tag-link">K</span> × 3-4 varianti + <span class="tag tag-link">G</span> — <em>il posto con più timbri diversi del viaggio</em>, cerca sia all'ingresso sia ai sotto-templi (Jishu-jinja, Okunoin)</li>
+  <li><strong>Yasaka Jinja</strong> (G5) · <span class="tag tag-link">G</span></li>
+  <li><strong>Chion-in</strong> (G5) · <span class="tag tag-link">G</span></li>
+  <li><strong>Kinkaku-ji</strong> (G6) · <span class="tag tag-link">K</span> — <em>iconico</em>, design col padiglione dorato sul laghetto</li>
+  <li><strong>Ryoan-ji</strong> (G6) · <span class="tag tag-link">G</span></li>
+  <li><strong>Castello Nijo</strong> (G6) · <span class="tag tag-link">K</span> — all'ingresso principale, design col palazzo Ninomaru</li>
+  <li><strong>Saga-Arashiyama Station</strong> (G7) · <span class="tag tag-link">K</span> — design con bambù</li>
+  <li><strong>Tenryu-ji</strong> (G7) · <span class="tag tag-link">G</span></li>
+  <li><strong>Heian Jingu</strong> (G7) · <span class="tag tag-link">G</span> — formato grande, bellissimo</li>
+  <li><strong>Ginkaku-ji</strong> (G7) · <span class="tag tag-link">G</span></li>
+</ul>
+
+<h2>Trasferimento Kyoto→Tokyo (G8)</h2>
+<ul>
+  <li><strong>Kyoto Station</strong> gate Shinkansen · <span class="tag tag-link">K</span></li>
+  <li><strong>Tokyo Station</strong> arrivo · <span class="tag tag-link">K</span> × 8+ varianti! <strong>La regina dei timbri</strong>: stazione storica a mattone rosso, ha timbri multipli (uno per linea, uno "heritage", uno con la facciata). Cerca al Marunouchi Central Ticket Office.</li>
+</ul>
+
+<h2>Tokyo (G8-G14)</h2>
+<ul>
+  <li><strong>Asakusa Station</strong> (Tobu + Ginza Line) · <span class="tag tag-link">K</span></li>
+  <li><strong>Senso-ji</strong> (G8) · <span class="tag tag-link">K</span> + <span class="tag tag-link">G</span> — goshuin all'ufficio dietro l'Hondo principale</li>
+  <li><strong>Tokyo Skytree</strong> (G8) · <span class="tag tag-link">K</span> — <em>timbro al 450m top deck</em>, certifica che sei stato in cima</li>
+  <li><strong>Solamachi</strong> (G8) — alcuni negozi Ghibli/Pokemon hanno timbri collezionabili con acquisto</li>
+  <li><strong>Meiji Jingu</strong> (G9) · <span class="tag tag-link">G</span></li>
+  <li><strong>Harajuku Station</strong> · <span class="tag tag-link">K</span></li>
+  <li><strong>Shibuya Station</strong> · <span class="tag tag-link">K</span> — design con <strong>Hachiko</strong></li>
+  <li><strong>Shibuya Sky</strong> (G9) · <span class="tag tag-link">K</span></li>
+  <li><strong>Shinjuku Station</strong> · <span class="tag tag-link">K</span> — la stazione più trafficata del mondo, più timbri per uscite diverse</li>
+  <li><strong>Tobu-Nikko Station</strong> (G10) · <span class="tag tag-link">K</span> — design a tema templare</li>
+  <li><strong>Toshogu Shrine</strong> Nikko (G10) · <span class="tag tag-link">G</span> — <strong>tra i goshuin più belli del Giappone</strong>, calligrafia elaborata</li>
+  <li><strong>Rinnoji</strong> Nikko (G10) · <span class="tag tag-link">G</span></li>
+  <li><strong>Nakano Station</strong> (G11) · <span class="tag tag-link">K</span></li>
+  <li><strong>Akihabara Station</strong> (G11) · <span class="tag tag-link">K</span> — design anime-themed</li>
+  <li><strong>Hanazono Shrine</strong> Shinjuku (G12) · <span class="tag tag-link">G</span></li>
+  <li><strong>Toyosu Station</strong> (G12) · <span class="tag tag-link">K</span></li>
+  <li><strong>Yurikamome Line stations</strong> Odaiba (G12) · <span class="tag tag-link">K</span> — ne hanno in varie stazioni della linea automatica</li>
+  <li><strong>Tokyo Metropolitan Gov Building</strong> (G13) · <span class="tag tag-link">K</span> — all'osservatorio, <em>gratuito + nessuna coda</em></li>
+  <li><strong>Palazzo Imperiale East Garden</strong> (G13) — il <em>biglietto/pass</em> di ingresso è timbrato con la data come ricordo</li>
+  <li><strong>Ginza Station</strong> · <span class="tag tag-link">K</span></li>
+  <li><strong>Tokyo Tower</strong> (G13, se ci vai) · <span class="tag tag-link">K</span></li>
+  <li><strong>Haneda Airport T3</strong> partenza (G14) · <span class="tag tag-link">K</span> — <strong>ultimo timbro</strong>, design con aereo che decolla. Chiusura del cerchio.</li>
+</ul>
+
+<h2>Le 10 "stars" da non mancarsi</h2>
+
+<ol>
+  <li><strong>Tokyo Station</strong> — 8+ timbri diversi, la stazione storica a mattone rosso</li>
+  <li><strong>Fushimi Inari</strong> — torii gate design, iconico</li>
+  <li><strong>Kinkaku-ji</strong> — padiglione dorato in rilievo</li>
+  <li><strong>Tokyo Skytree 450m</strong> — certifica di essere stato al top deck</li>
+  <li><strong>Toshogu Nikko goshuin</strong> — calligrafia particolarmente elaborata</li>
+  <li><strong>KIX airport arrival</strong> — primo timbro del viaggio, aereo stilizzato</li>
+  <li><strong>Haneda Airport partenza</strong> — ultimo timbro, chiude il cerchio</li>
+  <li><strong>Shibuya Station</strong> — Hachiko design</li>
+  <li><strong>Kasuga Taisha goshuin</strong> — le lanterne di pietra stilizzate</li>
+  <li><strong>Kiyomizu-dera</strong> — 3-4 varianti diverse nello stesso tempio</li>
+</ol>
+
+<h2>Regole di rispetto (goshuin specifiche)</h2>
+
+<div class="info-box red">
+  <ul>
+    <li><strong>Non chiedere un goshuin "solo per souvenir"</strong> — c'è un rituale. Inchinati al tempio, prega prima, poi vai all'ufficio goshuin.</li>
+    <li><strong>Niente goshuin su quaderno normale</strong>: è religiosamente offensivo. Serve goshuincho dedicato.</li>
+    <li><strong>Foto ai monaci che scrivono</strong>: chiedi prima, spesso rifiutano. È arte sacra, non performance turistica.</li>
+    <li><strong>Tempo di attesa goshuin</strong>: 5-15 min a tempio. Se hai fretta, torna dopo aver visitato.</li>
+    <li><strong>Silenzio</strong> negli uffici goshuin — telefono silenzioso.</li>
+    <li><strong>Alcuni giorni/orari</strong> i goshuin non sono disponibili (monaci in preghiera, eventi). Non insistere.</li>
+  </ul>
+</div>
+
+<h2>Dove comprare il quadernetto se non ce l'hai ancora</h2>
+
+<p>Se ti accorgi in loco di voler iniziare:</p>
+<ul>
+  <li><strong>Goshuincho</strong>: lo trovi a <strong>Senso-ji, Kinkaku-ji, Meiji Jingu</strong>. Scegli quello con la copertina che ti piace (~1.500-3.000 ¥). Viene dal tempio stesso, quindi "benedetto".</li>
+  <li><strong>Quadernetto kinen</strong>: Tokyu Hands, Loft (grandi magazzini utili), stazione Tokyo Character Street, Daiso. Versioni a tema Pokemon/Ghibli/Sanrio disponibili.</li>
+</ul>
+
+<!-- ========== OMAKASE GUIDE ========== -->
+<h1>8 · Guida all'omakase</h1>
+
+<p><strong>Omakase</strong> (お任せ, "mi affido a te"): lo chef itamae decide portata per portata. Tipicamente 15-20 pezzi di sushi, 1-2 ore, interazione diretta al bancone.</p>
+
+<h2>Le tre fasce di prezzo</h2>
+
+<table class="no-break-table">
+  <thead><tr><th>Fascia</th><th>Prezzo/persona</th><th>Prenotazione</th><th>Esperienza</th></tr></thead>
+  <tr><td><strong>TOP</strong><br>(1-2 stelle Michelin)</td><td>25.000-50.000 ¥<br>(~150-300 €)</td><td>2-4 mesi prima<br>via Pocket Concierge</td><td>Esperienza "una volta nella vita". Se prenoti con largo anticipo (2-3 mesi) è fattibile.</td></tr>
+  <tr><td><strong>ALTO</strong> ⭐ consigliato</td><td>10.000-18.000 ¥<br>(~60-110 €)</td><td>2-4 settimane prima</td><td>Sushi-ya di quartiere eccellente. Rapporto qualità/esperienza ottimale. <em>Fascia consigliata per la maggior parte dei viaggiatori.</em></td></tr>
+  <tr><td><strong>MEDIO</strong></td><td>5.000-8.000 ¥<br>(~30-50 €)</td><td>1 settimana prima</td><td>Catene di qualità (Manten Sushi, Kizuna). Ancora bancone, ancora genuino.</td></tr>
+</table>
+
+<h2>Come prenotare</h2>
+<ol>
+  <li><a href="https://pocket-concierge.jp/en">Pocket Concierge</a> — app ufficiale partner di molti omakase. Pagamento anticipato con carta. Inglese.</li>
+  <li><a href="https://omakase.in/en">OMAKASE.in</a> — alternativa, filtri per quartiere/prezzo.</li>
+  <li><a href="https://www.tablecheck.com">TableCheck</a> — generalista, include omakase.</li>
+  <li><a href="https://tabelog.com">Tabelog</a> — il Yelp giapponese. Punteggi >3.7/5 = affidabili. Serve Google Translate per navigarlo.</li>
+</ol>
+
+<h2>Galateo omakase (memorizza)</h2>
+<div class="info-box yellow">
+  <ul>
+    <li><strong>Arriva preciso</strong>, non in anticipo di più di 5 minuti.</li>
+    <li><strong>Non versare salsa sul riso</strong> — lo chef ha già stagionato ogni boccone.</li>
+    <li><strong>Non mescolare wasabi nella soia</strong>. Se vuoi più wasabi, chiedi.</li>
+    <li>Mangia ogni nigiri <strong>in un solo boccone</strong>, entro 30 secondi (temperatura riso importante).</li>
+    <li>Il <strong>gari</strong> (zenzero) va <strong>tra</strong> i bocconi, non sopra.</li>
+    <li><strong>Usa le mani</strong>: è tradizione per il nigiri. Le bacchette vanno per sashimi.</li>
+    <li>Intingi il <strong>pesce</strong> nella soia, non il riso (il riso si disgrega).</li>
+    <li><strong>Foto: una veloce, no flash.</strong> Non filmare il bancone.</li>
+    <li>Non profumo forte. Coprirebbe il pesce.</li>
+    <li>Dì <strong>gochisousama deshita</strong> ("grazie, è stato un banchetto") alla fine. Fa la differenza.</li>
+  </ul>
+</div>
+
+<!-- ========== OTAKU MAP ========== -->
+<h1>9 · Shopping otaku — mappa mentale</h1>
+
+<h2>Akihabara (G11 pomeriggio/sera)</h2>
+
+<div class="two-col">
+  <p><strong>Mandarake Complex</strong> — 8 piani, ogni piano una categoria (shonen, shoujo, figure, cel, game, doujinshi). Figure usate rare.</p>
+  <p><strong>Radio Kaikan</strong> — 10 piani di figure NUOVE: Kotobukiya, Good Smile Co., Volks, Figure-rise. Il paradiso.</p>
+  <p><strong>Super Potato</strong> — retro games. Famicom sigillati, Saturn, cartucce rare.</p>
+  <p><strong>Yodobashi Akiba</strong> — 8 piani elettronica. Fotocamere (30-50% meno di EU), hobby, anime al 7° piano.</p>
+  <p><strong>Animate Akihabara</strong> — character goods ufficiali, CD anime, DVD.</p>
+  <p><strong>Gachapon Kaikan</strong> — 500+ gachapon in fila. 200-500¥ per tentativo.</p>
+  <p><strong>Surugaya</strong> — CD/DVD/manga USATO a prezzi stracciati.</p>
+  <p><strong>K-Books</strong> — doujinshi, materiale raro di nicchia.</p>
+  <p><strong>@home café</strong> — maid café friendly per stranieri, lingua inglese ok.</p>
+</div>
+
+<h2>Nakano Broadway (G11 mattina)</h2>
+<p>Centro commerciale otaku vintage. 4 piani, <strong>8 filiali Mandarake sparse</strong> con specializzazioni diverse (idols, robot, manga rari, cel originali, figure "unique"). Prezzi usati migliori di Akihabara. Meno turisti, più pro-collezionisti.</p>
+
+<h2>Altre tappe otaku opportunistiche</h2>
+<ul>
+  <li><strong>G3 Osaka — Den Den Town (Nipponbashi)</strong>: se hai 1h extra dopo Shinsekai. "Piccola Akihabara di Osaka".</li>
+  <li><strong>G8 Tokyo — Solamachi (sotto Skytree)</strong>: Ghibli store ufficiale (Donguri Kyowakoku) + Pokemon Center Skytree Town + One Piece + Hello Kitty.</li>
+  <li><strong>G9 Harajuku — Kiddyland</strong>: 5 piani, action figure ufficiali (mainstream: Marvel, Pokemon, Sanrio, Disney).</li>
+  <li><strong>G9 Shibuya — Pokemon Center Shibuya</strong> (Parco Città) + Mandarake Shibuya.</li>
+</ul>
+
+<div class="info-box green">
+  <h3>Regole d'oro shopping otaku</h3>
+  <ol>
+    <li><strong>Non comprare il primo giorno.</strong> Gira, torna solo per le cose che ti sono rimaste in testa.</li>
+    <li><strong>Contanti a portata</strong>: molti negozi piccoli non accettano carte straniere (o solo Visa/JCB).</li>
+    <li><strong>Tax-free sopra 5.500¥</strong> con passaporto. Chiedi sempre.</li>
+    <li><strong>Yodobashi spedisce in hotel</strong> gratis oltre certi importi (e in Italia con accordo: chiedi).</li>
+    <li><strong>Confronta prezzi</strong> tra Nakano (usato economico) e Akihabara (nuovo + scelta).</li>
+  </ol>
+</div>
+
+<!-- ========== FRASI ========== -->
+<h1>10 · Frasi di sopravvivenza</h1>
+
+<p class="muted">Bastano poche frasi dette bene per essere trattato con calore. Pronuncia: leggi come in italiano, le "u" finali quasi mute, la "h" si aspira.</p>
+
+<h2>Essenziali</h2>
+<div>
+  <div class="phrase"><div class="ja">こんにちは</div><div class="ro">Konnichiwa</div><div>Buongiorno/salve</div></div>
+  <div class="phrase"><div class="ja">ありがとうございます</div><div class="ro">Arigatō gozaimasu</div><div>Grazie (formale)</div></div>
+  <div class="phrase"><div class="ja">すみません</div><div class="ro">Sumimasen</div><div>Scusi / Mi scusi / Per favore (multiuso, LA parola)</div></div>
+  <div class="phrase"><div class="ja">お願いします</div><div class="ro">Onegaishimasu</div><div>Per favore / La prego</div></div>
+  <div class="phrase"><div class="ja">はい / いいえ</div><div class="ro">Hai / Iie</div><div>Sì / No</div></div>
+  <div class="phrase"><div class="ja">分かりません</div><div class="ro">Wakarimasen</div><div>Non capisco</div></div>
+  <div class="phrase"><div class="ja">英語を話せますか？</div><div class="ro">Eigo o hanasemasu ka?</div><div>Parla inglese?</div></div>
+</div>
+
+<h2>Al ristorante</h2>
+<div>
+  <div class="phrase"><div class="ja">いただきます</div><div class="ro">Itadakimasu</div><div>Dire PRIMA di mangiare ("ricevo")</div></div>
+  <div class="phrase"><div class="ja">ごちそうさまでした</div><div class="ro">Gochisōsama deshita</div><div>Dire DOPO ("è stato un banchetto")</div></div>
+  <div class="phrase"><div class="ja">美味しい！</div><div class="ro">Oishii!</div><div>È buono! (lo chef apprezzerà)</div></div>
+  <div class="phrase"><div class="ja">お会計お願いします</div><div class="ro">O-kaikei onegaishimasu</div><div>Il conto per favore</div></div>
+  <div class="phrase"><div class="ja">お任せで</div><div class="ro">Omakase de</div><div>Mi affido a voi (chef's choice)</div></div>
+  <div class="phrase"><div class="ja">水をください</div><div class="ro">Mizu o kudasai</div><div>Acqua per favore</div></div>
+</div>
+
+<h2>Negli acquisti</h2>
+<div>
+  <div class="phrase"><div class="ja">いくらですか？</div><div class="ro">Ikura desu ka?</div><div>Quanto costa?</div></div>
+  <div class="phrase"><div class="ja">免税できますか？</div><div class="ro">Menzei dekimasu ka?</div><div>Si può fare tax-free?</div></div>
+  <div class="phrase"><div class="ja">カード使えますか？</div><div class="ro">Kādo tsukaemasu ka?</div><div>Posso pagare con carta?</div></div>
+  <div class="phrase"><div class="ja">袋はいりません</div><div class="ro">Fukuro wa irimasen</div><div>Non mi serve il sacchetto (eco)</div></div>
+</div>
+
+<h2>Nei trasporti</h2>
+<div>
+  <div class="phrase"><div class="ja">〜までお願いします</div><div class="ro">...made onegaishimasu</div><div>Fino a ... per favore (taxi)</div></div>
+  <div class="phrase"><div class="ja">駅はどこですか？</div><div class="ro">Eki wa doko desu ka?</div><div>Dov'è la stazione?</div></div>
+  <div class="phrase"><div class="ja">トイレはどこですか？</div><div class="ro">Toire wa doko desu ka?</div><div>Dov'è il bagno?</div></div>
+</div>
+
+<!-- ========== GALATEO ========== -->
+<h1>11 · Galateo e regole non scritte</h1>
+
+<div class="two-col">
+  <h3>In generale</h3>
+  <ul>
+    <li><strong>Non mance</strong>, mai, a nessuno. Quasi offensive. La buona accoglienza è di default.</li>
+    <li><strong>Silenzio in treno/metro.</strong> Telefono silenziato, non chiamate. Se devi, vai in piattaforma fumatori.</li>
+    <li><strong>Cestini rari.</strong> Porta a casa la spazzatura nel sacchetto richiudibile.</li>
+    <li><strong>Attraversa con il verde</strong> anche se la strada è deserta alle 3 di notte. Si fa.</li>
+    <li><strong>File ordinate</strong> ovunque. Anche per la metro: ai lati delle porte, non al centro.</li>
+  </ul>
+
+  <h3>Nei templi/santuari</h3>
+  <ul>
+    <li><strong>Togliere scarpe</strong> su ogni pavimento sopraelevato. Calze pulite!</li>
+    <li>Al <strong>tempio buddhista</strong>: inchino, offerta 5¥ (moneta "go-en" = buon auspicio), silenzio.</li>
+    <li>Al <strong>santuario shintoista</strong>: attraversa il torii inchinandoti, lavati mani/bocca al chozuya, al tempio: 2 inchini + 2 battiti di mani + 1 inchino.</li>
+    <li><strong>Non indicare con il dito</strong>. Usa mano aperta.</li>
+  </ul>
+
+  <h3>A tavola</h3>
+  <ul>
+    <li><strong>Non conficcare bacchette</strong> verticali nel riso (è rituale funebre).</li>
+    <li><strong>Non passare cibo</strong> da bacchetta a bacchetta (altro rituale funebre).</li>
+    <li><strong>Slurpare il ramen</strong> è corretto — mostra che ti piace.</li>
+    <li><strong>Versa da bere agli altri</strong>, non a te stesso. Loro versano a te.</li>
+    <li><strong>Kanpai!</strong> (cin-cin). Bicchiere leggermente sotto quello del superiore.</li>
+  </ul>
+
+  <h3>Negli hotel / ryokan</h3>
+  <ul>
+    <li><strong>Scarpe fuori</strong> all'ingresso se c'è gradino genkan. Ciabatte fornite.</li>
+    <li><strong>Bagno:</strong> doccia prima, vasca dopo. Mai sapone in vasca.</li>
+    <li><strong>Tatuaggi:</strong> alcuni onsen pubblici li vietano. Controlla prima.</li>
+  </ul>
+
+  <h3>Foto</h3>
+  <ul>
+    <li><strong>Chiedi sempre</strong> prima di fotografare persone (soprattutto geisha a Gion — dal 2024 multe di 10.000¥ per foto non autorizzate nei vicoli privati).</li>
+    <li><strong>No foto</strong> dentro la maggior parte dei templi, nei musei d'arte, dentro Nijo-jo. Segnali ovunque.</li>
+    <li><strong>No flash</strong>: sempre.</li>
+  </ul>
+</div>
+
+<!-- ========== EMERGENZE ========== -->
+<h1>12 · Emergenze e numeri utili</h1>
+
+<div class="info-box red">
+  <table class="no-break-table">
+    <tr><td><strong>Polizia</strong></td><td>110</td></tr>
+    <tr><td><strong>Ambulanza / Vigili del fuoco</strong></td><td>119</td></tr>
+    <tr><td><strong>Guardia costiera</strong></td><td>118</td></tr>
+    <tr><td><strong>Info turistica Japan Helpline</strong></td><td>0570-000-911 (24h, multilingua)</td></tr>
+    <tr><td><strong>Ambasciata Italiana Tokyo</strong></td><td>+81 3-3453-5291</td></tr>
+    <tr><td><strong>Consolato Generale Osaka</strong></td><td>+81 6-4706-5820</td></tr>
+  </table>
+</div>
+
+<h2>Se perdi il passaporto</h2>
+<ol>
+  <li>Denuncia al <strong>koban</strong> (polizia di quartiere, piccoli posti di polizia agli incroci).</li>
+  <li>Contatta <strong>Ambasciata/Consolato italiano</strong> per emergency travel document.</li>
+  <li>Tieni SEMPRE una fotocopia o scansione in cloud (iCloud/Drive).</li>
+</ol>
+
+<h2>Salute</h2>
+<ul>
+  <li><strong>Acqua del rubinetto:</strong> potabile in tutto il Giappone.</li>
+  <li><strong>Farmacie:</strong> si chiamano <em>kusuriya</em> (薬局) o cercati catena <strong>Matsumoto Kiyoshi</strong>, enormi, aperte fino a tardi.</li>
+  <li><strong>Ospedali con inglese:</strong> St. Luke's International a Tokyo (Tsukiji), Tokyo Medical University Hospital.</li>
+  <li><strong>Il paracetamolo</strong> si chiama "acetaminophen" / タイレノール (Tylenol) in Giappone.</li>
+</ul>
+
+<h2>Terremoto / tifone</h2>
+<div class="info-box yellow">
+  <ul>
+    <li>App <strong>Safety Tips</strong> (JNTO ufficiale, free) — allerta in inglese.</li>
+    <li>Terremoto leggero: normale, non allarmarti. Gli edifici sono anti-sismici.</li>
+    <li>Terremoto forte: allontanati da vetri/mobili alti, proteggi la testa, NON uscire (i detriti cadono fuori). Segui il personale dell'hotel.</li>
+    <li>Maggio è tra la stagione delle piogge tsuyu e non-ancora-tifoni. Tempo generalmente stabile, ma porta il K-way.</li>
+  </ul>
+</div>
+
+<!-- ========== BUDGET ========== -->
+<h1>13 · Budget realistico — stima</h1>
+
+<p>Stima <strong>per persona, 14 giorni</strong>, stile "confortevole ma non lussuoso". Voli e hotel NON inclusi. Adatta × 2 per coppia, × 1.8 per 3+ viaggiatori.</p>
+
+<table>
+  <thead><tr><th>Voce</th><th>Budget totale</th><th>Nota</th></tr></thead>
+  <tr><td>Cibo (colazione + pranzo + cena × 14)</td><td>600-900 €</td><td>40-65 € al giorno. Include 1 cena omakase (~120 €).</td></tr>
+  <tr><td>Trasporti urbani (IC card + ricariche)</td><td>90-130 €</td><td>Ricaricare ICOCA/Suica gradualmente. Metro ~200¥/corsa.</td></tr>
+  <tr><td>Shinkansen Kyoto→Tokyo</td><td>90 €</td><td>~13.900¥ (reserved seat).</td></tr>
+  <tr><td>Gita Nikko (Limited Express + pass)</td><td>45 €</td><td>4.780¥/persona Nikko All Area.</td></tr>
+  <tr><td>Yamato Takkyubin valigie Osaka→Kyoto</td><td>12-15 €</td><td>~2.000¥/valigia.</td></tr>
+  <tr><td>Ingressi monumenti/musei</td><td>80-120 €</td><td>Kinkaku-ji 500¥, Nijo 1.300¥, Fushimi Inari 0¥, teamLab Planets 3.800¥, Shibuya Sky 2.500¥, etc.</td></tr>
+  <tr><td>Souvenir tradizionali</td><td>150-300 €</td><td>Incenso, ceramiche, washi, tè, ventagli, kitkat regionali.</td></tr>
+  <tr><td><strong>Otaku/anime/manga/figure</strong></td><td>300-1.000 €</td><td>Variabile. Se cerchi figure rare o limited può esplodere.</td></tr>
+  <tr><td>Shopping vario (Don Quijote, abbigliamento, Itoya)</td><td>100-250 €</td><td></td></tr>
+  <tr><td>Kappabashi (coltello+ceramica)</td><td>80-200 €</td><td>Se prendi 1-2 coltelli seri firmati.</td></tr>
+  <tr><td>eSIM dati per 15 giorni</td><td>15-25 €</td><td>Ubigi/Airalo piani 10-20GB.</td></tr>
+  <tr><td>Imprevisti / margine</td><td>100-200 €</td><td>Sempre.</td></tr>
+  <tr><th>TOTALE STIMATO</th><th>~1.700 - 3.500 €</th><th>A persona</th></tr>
+</table>
+
+<div class="info-box green">
+  <p><strong>Come risparmiare senza rinunciare:</strong></p>
+  <ul>
+    <li>Colazione konbini (7-Eleven, Lawson, FamilyMart): onigiri 150¥, caffè 120¥, sandwich 300¥. Qualità sorprendente.</li>
+    <li>Ramen/gyudon/curry: pranzi 800-1.200¥ già ottimi.</li>
+    <li>Salta il JR Pass nazionale (dal rincaro 2023 non conviene più se fai solo 1-2 Shinkansen).</li>
+    <li>Bevi acqua di rubinetto + bottiglia riutilizzabile.</li>
+    <li>Tax-free sopra 5.500¥: risparmia 8-10%.</li>
+  </ul>
+</div>
+
+<!-- ========== APP ========== -->
+<h1>14 · App da installare PRIMA di partire</h1>
+
+<div class="checklist-grid">
+  <div class="checklist-section">
+    <h3>Imprescindibili</h3>
+    <div class="check"><div class="check-box"></div><span><strong>Google Maps</strong> (o Apple Maps) — scarica mappe offline Kansai + Tokyo</span></div>
+    <div class="check"><div class="check-box"></div><span><strong>Google Translate</strong> — scarica giapponese offline, usa camera per tradurre menu al volo</span></div>
+    <div class="check"><div class="check-box"></div><span><strong>Japan Travel by Navitime</strong> — migliore app trasporti Giappone (itinerari treno + metro, prezzi reali, orari Shinkansen)</span></div>
+    <div class="check"><div class="check-box"></div><span><strong>Currency converter</strong> (XE o simili)</span></div>
+  </div>
+
+  <div class="checklist-section">
+    <h3>Utili</h3>
+    <div class="check"><div class="check-box"></div><span><strong>Pocket Concierge / OMAKASE</strong> — per l'omakase</span></div>
+    <div class="check"><div class="check-box"></div><span><strong>Klook</strong> — biglietti attrazioni (Shibuya Sky, teamLab)</span></div>
+    <div class="check"><div class="check-box"></div><span><strong>Safety Tips</strong> (JNTO) — allerta terremoti</span></div>
+    <div class="check"><div class="check-box"></div><span><strong>Visit Japan Web</strong> — compilata prima della partenza, velocizza immigrazione</span></div>
+    <div class="check"><div class="check-box"></div><span><strong>Tabelog</strong> — review ristoranti</span></div>
+    <div class="check"><div class="check-box"></div><span><strong>Ubigi / Airalo</strong> — eSIM</span></div>
+  </div>
+
+  <div class="checklist-section">
+    <h3>Pagamenti e IC card</h3>
+    <div class="check"><div class="check-box"></div><span><strong>Aggiungi Suica a Apple Wallet</strong> (iPhone): ricarichi con la carta di credito e paghi direttamente metro/konbini col telefono. <em>Solo iPhone, non Android EU.</em></span></div>
+    <div class="check"><div class="check-box"></div><span><strong>Revolut / Wise</strong> — per pagare all'estero senza commissioni orribili</span></div>
+  </div>
+
+  <div class="checklist-section">
+    <h3>Per foto/video</h3>
+    <div class="check"><div class="check-box"></div><span><strong>Lightroom Mobile</strong> — preset per editing rapido in viaggio</span></div>
+    <div class="check"><div class="check-box"></div><span><strong>Google Photos</strong> — backup automatico (importante: foto Giappone vale il backup cloud!)</span></div>
+    <div class="check"><div class="check-box"></div><span><strong>CapCut / VN</strong> — editing reel/video</span></div>
+  </div>
+</div>
+
+<!-- ========== FOOTER ========== -->
+<div style="page-break-before: always;"></div>
+<h1 class="no-break">Ultime cose</h1>
+
+<div class="info-box green">
+  <h3>Un promemoria finale</h3>
+  <p>Il Giappone è un paese dove <strong>le piccole cose contano</strong>. Un inchino, un "arigatō gozaimasu" detto con sincerità, le scarpe lasciate dritte all'ingresso, la pazienza nelle file, il telefono silenzioso in metro. Sono dettagli gratuiti che rendono il viaggio diverso.</p>
+  <p>Non riuscirai a vedere tutto. Nessuno ci riesce. <strong>La regola è: quando sei in un posto, sta in quel posto</strong>. Un ramen di un'ora in silenzio al bancone vale più di 4 templi fatti di fretta.</p>
+  <p>E: <strong>stacca</strong> dal telefono per almeno un paio d'ore al giorno. Il Giappone va assaporato dal vivo.</p>
+</div>
+
+<div class="info-box blue mt-4">
+  <h3>Cose che questa guida NON ti dirà (per scelta)</h3>
+  <ul>
+    <li><strong>Il miglior ristorante in assoluto</strong>: cambia ogni 6 mesi. Segui Tabelog live.</li>
+    <li><strong>Quando esattamente cadono i sakura</strong>: dipende dall'anno e latitudine (ultimi di marzo/primi di aprile a Tokyo/Kyoto, prima al sud, dopo al nord). Dopo metà aprile si vedono solo foglie verdi.</li>
+    <li><strong>Previsioni meteo</strong>: controlla <em>tenki.jp</em> 3-4 giorni prima di ogni outdoor.</li>
+  </ul>
+</div>
+
+<div class="center mt-4" style="font-size: 14pt; color: #bc002d; padding: 10mm 0;">
+  <strong>良い旅を！</strong><br>
+  <em>Yoi tabi o!</em><br>
+  Buon viaggio.
+</div>
+
+<div class="center mt-4" style="border-top: 2px solid #bc002d; padding-top: 8mm; margin: 15mm 20mm 5mm 20mm;">
+  <p style="font-size: 12pt; margin: 0 0 2mm 0;"><em>Scritta e curata da</em></p>
+  <p style="font-size: 20pt; font-weight: bold; color: #bc002d; margin: 2mm 0; letter-spacing: 1pt;">Gabriele Bottai</p>
+  <p style="font-size: 10pt; color: #555; margin: 3mm 0 0 0;">Basata su un viaggio reale in Giappone · 14 giorni · Osaka · Kyoto · Tokyo</p>
+</div>
+
+<div class="center muted mt-4" style="font-size: 8pt; padding: 5mm 0; color: #888;">
+  Immagini: Wikimedia Commons (CC-BY-SA)<br>
+  Questa guida può essere liberamente condivisa con attribuzione all'autore.
+</div>
+
+</body>
+</html>

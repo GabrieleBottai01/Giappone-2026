@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAQ · Giappone 2026</title>
+<meta name="description" content="Domande frequenti su un viaggio in Giappone: quando andare, costi, visto, trasporti, etiquette, pagamenti, sicurezza.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%23bc002d'/><text x='16' y='22' font-family='Noto Serif JP,serif' font-size='18' font-weight='900' text-anchor='middle' fill='white'>日</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Noto+Serif+JP:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tailwind.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="bg-jp-washi dark:bg-jp-ink text-jp-ink dark:text-jp-washi antialiased transition-colors duration-300">
+<div id="scroll-progress"></div>
+<div id="sakura-container" aria-hidden="true"><div class="sakura s1"></div><div class="sakura s3"></div><div class="sakura s5"></div><div class="sakura s7"></div></div>
+
+<nav class="fixed w-full z-50 glass border-b border-black/5 dark:border-white/10">
+  <div class="max-w-7xl mx-auto px-6 h-16 md:h-20 flex items-center justify-between">
+    <a href="index.html" class="flex items-center gap-3 group">
+      <div class="w-10 h-10 bg-jp-red flex items-center justify-center rounded-full shadow-lg shadow-jp-red/40 group-hover:scale-110 transition-transform"><span class="text-white font-jp font-black text-lg">日</span></div>
+      <div class="leading-tight">
+        <div class="font-display font-bold text-sm md:text-base" data-i18n="site.name">Giappone 2026</div>
+        <div class="text-[10px] md:text-xs text-jp-red dark:text-jp-gold tracking-widest uppercase">Osaka · Kyoto · Tokyo</div>
+      </div>
+    </a>
+    <div class="flex items-center gap-2 md:gap-4">
+      <div class="hidden xl:flex items-center gap-4 text-sm font-medium">
+        <a href="itinerario.html" class="link-jp" data-i18n="nav.itinerario">Itinerario</a>
+        <a href="preparazione.html" class="link-jp" data-i18n="nav.preparazione">Preparazione</a>
+        <a href="esperienze.html" class="link-jp" data-i18n="nav.esperienze">Esperienze</a>
+        <a href="pratica.html" class="link-jp" data-i18n="nav.pratica">Pratica</a>
+        <a href="budget.html" class="link-jp" data-i18n="nav.budget">Budget</a>
+        <a href="frasario.html" class="link-jp" data-i18n="nav.frasario">Frasario</a>
+        <a href="faq.html" class="link-jp active" data-i18n="nav.faq">FAQ</a>
+        <a href="forum.html" class="link-jp" data-i18n="nav.forum">Forum</a>
+      </div>
+      <div data-lang-switcher class="inline-block"></div>
+      <button id="theme-toggle" class="w-10 h-10 rounded-full hover:bg-black/5 dark:hover:bg-white/5 flex items-center justify-center transition-colors focus-ring" aria-label="Cambia tema" data-i18n-aria="nav.theme">
+        <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        <svg class="w-5 h-5 hidden dark:block text-jp-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 9h-1m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+      </button>
+      <a href="guida-giappone.pdf" download class="hidden md:inline-flex items-center gap-2 bg-jp-red hover:bg-jp-redDark text-white px-4 py-2 rounded-full text-sm font-bold shadow-lg shadow-jp-red/30 transition-colors cta-pulse">PDF</a>
+      <button id="hamburger" class="xl:hidden w-10 h-10 flex flex-col justify-center items-center gap-1.5 focus-ring" aria-label="Menu" data-i18n-aria="nav.menu">
+        <span class="block w-6 h-0.5 bg-jp-ink dark:bg-jp-washi"></span><span class="block w-6 h-0.5 bg-jp-ink dark:bg-jp-washi"></span><span class="block w-6 h-0.5 bg-jp-ink dark:bg-jp-washi"></span>
+      </button>
+    </div>
+  </div>
+  <div id="mobile-menu" class="xl:hidden glass border-t border-black/5 dark:border-white/10">
+    <div class="px-6 py-4 flex flex-col gap-3 text-sm font-medium">
+      <a href="itinerario.html" class="py-1" data-i18n="nav.itinerario">Itinerario</a>
+      <a href="preparazione.html" class="py-1" data-i18n="nav.preparazione">Preparazione</a>
+      <a href="esperienze.html" class="py-1" data-i18n="nav.esperienze">Esperienze</a>
+      <a href="pratica.html" class="py-1" data-i18n="nav.pratica">Guida Pratica</a>
+      <a href="setup-video.html" class="py-1" data-i18n="nav.video">Setup Video</a>
+      <a href="budget.html" class="py-1" data-i18n="nav.budget">Budget</a>
+      <a href="frasario.html" class="py-1" data-i18n="nav.frasario">Frasario</a>
+      <a href="faq.html" class="py-1 current-page" data-i18n="nav.faq">FAQ</a>
+      <a href="forum.html" class="py-1" data-i18n="nav.forum">Forum</a>
+      <a href="guida-giappone.pdf" download class="bg-jp-red text-white px-4 py-2.5 rounded-full text-center font-bold mt-2">Scarica PDF</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+<section class="page-header text-center">
+  <div class="kanji-watermark right-[-40px] top-[10px]" style="color: rgba(255,255,255,0.05)" aria-hidden="true">問</div>
+  <div class="max-w-4xl mx-auto relative z-10">
+    <div class="text-jp-gold text-sm tracking-[0.3em] uppercase mb-3 font-jp">質問 · <span data-i18n="faq.eyebrow">FAQ</span></div>
+    <h1 class="font-display font-black text-4xl md:text-6xl mb-4 gradient-text" data-i18n="faq.title">Domande frequenti</h1>
+    <p class="text-lg text-white/80" data-i18n="faq.subtitle">Le risposte alle domande che tutti si fanno prima di partire per il Giappone.</p>
+  </div>
+</section>
+
+<section class="py-16 md:py-20 px-6">
+  <div class="max-w-3xl mx-auto">
+    <div class="space-y-3">
+
+      <details class="faq-item reveal glass rounded-xl border border-black/10 dark:border-white/10">
+        <summary class="faq-summary">
+          <span class="faq-q" data-i18n="faq.q1">Qual è il periodo migliore per andare in Giappone?</span>
+          <span class="faq-icon"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </summary>
+        <div class="faq-answer" data-i18n-html="faq.a1">
+          <p><strong>Primavera (fine marzo–metà maggio)</strong> e <strong>autunno (ottobre–novembre)</strong> sono i due momenti d'oro. La primavera regala la fioritura dei ciliegi (<em>hanami</em>) tra fine marzo e primi di aprile, ma è anche alta stagione a tutti gli effetti.</p>
+          <p><strong>Maggio</strong> è una gemma: fiori ancora presenti, clima mite, meno turisti rispetto ad aprile, prezzi più bassi. <strong>Evita</strong> la "Golden Week" (29 aprile–5 maggio, treni/hotel saturi), luglio-agosto (caldo e umidità opprimenti) e giugno (stagione delle piogge <em>tsuyu</em>).</p>
+        </div>
+      </details>
+
+      <details class="faq-item reveal glass rounded-xl border border-black/10 dark:border-white/10">
+        <summary class="faq-summary">
+          <span class="faq-q" data-i18n="faq.q2">Serve il visto per i cittadini italiani / UE?</span>
+          <span class="faq-icon"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </summary>
+        <div class="faq-answer" data-i18n-html="faq.a2">
+          <p>No. Per <strong>soggiorni turistici fino a 90 giorni</strong> l'Italia (e quasi tutti i paesi UE, più USA/UK/Canada/Australia) hanno un accordo di esenzione visto.</p>
+          <p>Ti serve però il <strong>passaporto valido almeno 6 mesi</strong> dalla data di rientro e devi compilare <strong>Visit Japan Web</strong> (immigrazione + dogana) online prima dell'arrivo, per ottenere i QR code da scansionare in aeroporto.</p>
+        </div>
+      </details>
+
+      <details class="faq-item reveal glass rounded-xl border border-black/10 dark:border-white/10">
+        <summary class="faq-summary">
+          <span class="faq-q" data-i18n="faq.q3">Quanto costa in media un viaggio di 14 giorni?</span>
+          <span class="faq-icon"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </summary>
+        <div class="faq-answer" data-i18n-html="faq.a3">
+          <p>Per una persona con <strong>stile confortevole</strong> (senza lusso ma senza rinunciare):</p>
+          <ul>
+            <li><strong>Voli</strong> A/R Europa→Giappone: 800–1.200 €</li>
+            <li><strong>Hotel</strong> media 3★ in quartieri centrali: 80–140 €/notte</li>
+            <li><strong>Spese in loco</strong> (cibo + trasporti + ingressi + shopping): 1.700–3.500 €</li>
+          </ul>
+          <p><strong>Totale</strong>: <strong>2.500 – 5.000 € a persona</strong>. La forchetta è ampia soprattutto per lo shopping (otaku/figure possono esplodere).</p>
+        </div>
+      </details>
+
+      <details class="faq-item reveal glass rounded-xl border border-black/10 dark:border-white/10">
+        <summary class="faq-summary">
+          <span class="faq-q" data-i18n="faq.q4">Conviene ancora il Japan Rail Pass?</span>
+          <span class="faq-icon"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </summary>
+        <div class="faq-answer" data-i18n-html="faq.a4">
+          <p>Dal <strong>rincaro di ottobre 2023</strong>, il JR Pass è quasi raddoppiato di prezzo e non conviene più per un itinerario classico Osaka-Kyoto-Tokyo.</p>
+          <p><strong>Quando conviene ancora:</strong> se fai <strong>3+ Shinkansen su lunghe tratte</strong> (es. Tokyo–Hiroshima–Fukuoka). Per un viaggio standard, pagare i singoli biglietti Shinkansen (~14.000 ¥ Kyoto→Tokyo) è molto più economico.</p>
+        </div>
+      </details>
+
+      <details class="faq-item reveal glass rounded-xl border border-black/10 dark:border-white/10">
+        <summary class="faq-summary">
+          <span class="faq-q" data-i18n="faq.q5">Posso pagare ovunque con la carta?</span>
+          <span class="faq-icon"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </summary>
+        <div class="faq-answer" data-i18n-html="faq.a5">
+          <p>Il Giappone è più "contante-centrico" di quanto pensi. <strong>Carte Visa/Mastercard</strong> funzionano ovunque nelle città grandi (hotel, ristoranti medio-alti, catene, grandi magazzini, konbini), ma <strong>piccoli ristoranti, templi, mercati tradizionali e taxi locali</strong> spesso accettano solo contanti.</p>
+          <p><strong>Consiglio</strong>: tieni <strong>10.000–15.000 ¥</strong> sempre in tasca. I 7-Eleven hanno ATM internazionali che funzionano perfettamente con carte europee.</p>
+        </div>
+      </details>
+
+      <details class="faq-item reveal glass rounded-xl border border-black/10 dark:border-white/10">
+        <summary class="faq-summary">
+          <span class="faq-q" data-i18n="faq.q6">Riesco a cavarmela con l'inglese?</span>
+          <span class="faq-icon"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </summary>
+        <div class="faq-answer" data-i18n-html="faq.a6">
+          <p><strong>Sì, ma non dappertutto</strong>. Aeroporti, hotel medio-alti, stazioni principali, ristoranti turistici e catene hanno personale che parla inglese base o cartelli bilingue.</p>
+          <p><strong>Nei ristoranti locali, nei taxi e nei piccoli negozi</strong> spesso zero inglese. Soluzioni: <strong>Google Translate</strong> (modalità camera per menu e cartelli) + il nostro <strong><a href="frasario.html" class="link-jp">Frasario</a></strong> con le 18 frasi base. Pronunciare anche solo <em>sumimasen</em>, <em>arigatō</em>, <em>oishii</em> fa la differenza.</p>
+        </div>
+      </details>
+
+      <details class="faq-item reveal glass rounded-xl border border-black/10 dark:border-white/10">
+        <summary class="faq-summary">
+          <span class="faq-q" data-i18n="faq.q7">Ho tatuaggi — è un problema?</span>
+          <span class="faq-icon"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </summary>
+        <div class="faq-answer" data-i18n-html="faq.a7">
+          <p>Camminare in strada, entrare in ristoranti e musei: <strong>nessun problema</strong>. Storicamente i tatuaggi in Giappone sono associati alla yakuza, ma le nuove generazioni stanno cambiando la percezione.</p>
+          <p><strong>Attenzione con</strong>: <strong>onsen</strong> tradizionali (le terme), <strong>piscine</strong>, alcuni <strong>ryokan</strong>, <strong>palestre</strong>. Cerca la dicitura <em>"tattoo-friendly onsen"</em> o opta per un <em>onsen privato (kashikiri)</em>. Cerotti coprenti funzionano per tattoo piccoli.</p>
+        </div>
+      </details>
+
+      <details class="faq-item reveal glass rounded-xl border border-black/10 dark:border-white/10">
+        <summary class="faq-summary">
+          <span class="faq-q" data-i18n="faq.q8">Il Giappone è sicuro? E i terremoti?</span>
+          <span class="faq-icon"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </summary>
+        <div class="faq-answer" data-i18n-html="faq.a8">
+          <p><strong>Tra i paesi più sicuri al mondo</strong>. Si può camminare a Tokyo alle 3 di notte senza pensieri. Criminalità violenta praticamente assente. Oggetti smarriti tornano spesso al proprietario.</p>
+          <p><strong>Terremoti</strong>: sono frequenti ma quasi sempre impercettibili. Gli edifici sono progettati antisismici. Scarica l'app gratuita <strong>Safety Tips</strong> (JNTO, ufficiale) che avvisa in tempo reale. In caso di terremoto forte: allontanati da vetri, proteggiti la testa, segui il personale dell'hotel.</p>
+        </div>
+      </details>
+
+      <details class="faq-item reveal glass rounded-xl border border-black/10 dark:border-white/10">
+        <summary class="faq-summary">
+          <span class="faq-q" data-i18n="faq.q9">Posso bere l'acqua del rubinetto?</span>
+          <span class="faq-icon"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </summary>
+        <div class="faq-answer" data-i18n-html="faq.a9">
+          <p><strong>Sì, senza problemi in tutto il Paese</strong>. L'acqua del rubinetto giapponese è potabile, buona e controllata. Porta una borraccia riutilizzabile — ci sono anche <strong>fontanelle in molte stazioni e parchi</strong>.</p>
+          <p>Risparmi soldi ed eviti plastica.</p>
+        </div>
+      </details>
+
+      <details class="faq-item reveal glass rounded-xl border border-black/10 dark:border-white/10">
+        <summary class="faq-summary">
+          <span class="faq-q" data-i18n="faq.q10">Come gestisco i bagagli tra città?</span>
+          <span class="faq-icon"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </summary>
+        <div class="faq-answer" data-i18n-html="faq.a10">
+          <p>Usa <strong>Yamato Takkyubin</strong> (o simili come Sagawa, JP Post): spedizione valigie <strong>hotel → hotel in 24h</strong>, costa ~2.000 ¥ per collo.</p>
+          <p>Così viaggi leggero in treno/metro con solo uno zaino da cabina. La reception del tuo hotel compila il modulo per te — paghi e basta. La valigia ti aspetta al prossimo hotel il giorno dopo.</p>
+        </div>
+      </details>
+
+      <details class="faq-item reveal glass rounded-xl border border-black/10 dark:border-white/10">
+        <summary class="faq-summary">
+          <span class="faq-q" data-i18n="faq.q11">Serve una eSIM o un pocket WiFi?</span>
+          <span class="faq-icon"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </summary>
+        <div class="faq-answer" data-i18n-html="faq.a11">
+          <p>Internet è <strong>obbligatorio</strong> per sopravvivere (mappe, traduttore, prenotazioni). Scelta consigliata:</p>
+          <ul>
+            <li><strong>eSIM</strong> (Ubigi, Airalo, Holafly) — attivabile da casa, 15–25 € per 10–20 GB su 15 giorni. Più pratica se il tuo telefono la supporta.</li>
+            <li><strong>Pocket WiFi</strong> — noleggiabile in aeroporto, utile per famiglie/gruppi (un device per tutti). ~5–10 €/giorno.</li>
+          </ul>
+          <p>Gli hotel hanno WiFi ma spesso non copre bene le stanze. Konbini e Starbucks hanno WiFi free.</p>
+        </div>
+      </details>
+
+      <details class="faq-item reveal glass rounded-xl border border-black/10 dark:border-white/10">
+        <summary class="faq-summary">
+          <span class="faq-q" data-i18n="faq.q12">Quali souvenir non devo dimenticare?</span>
+          <span class="faq-icon"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </summary>
+        <div class="faq-answer" data-i18n-html="faq.a12">
+          <p>I <strong>must-have</strong> che non trovi (buoni) in Europa:</p>
+          <ul>
+            <li><strong>KitKat edizioni regionali</strong> (matcha, sakura, wasabi, yuzu…) al konbini e aeroporto</li>
+            <li><strong>Cancelleria</strong> a Itoya (Ginza) o Tokyu Hands — qualità maniacale</li>
+            <li><strong>Coltelli</strong> a Kappabashi (Tokyo) o Aritsugu (Kyoto) — ti incidono il nome in kanji gratis</li>
+            <li><strong>Ceramiche</strong> (yakimono) — Kyoto, Arita, Bizen</li>
+            <li><strong>Washi</strong> (carta giapponese) e <strong>furoshiki</strong> (foulard per avvolgere)</li>
+            <li><strong>Tè matcha</strong> di qualità da Uji (vicino Kyoto)</li>
+            <li><strong>Goshuin</strong> raccolti nel quadernetto (<em>goshuincho</em>) — l'unico vero "souvenir" spirituale</li>
+          </ul>
+        </div>
+      </details>
+
+    </div>
+
+    <!-- Link to forum -->
+    <div class="reveal mt-12 bg-jp-red/5 dark:bg-jp-gold/5 border border-jp-red/20 dark:border-jp-gold/20 rounded-2xl p-8 text-center">
+      <svg class="w-12 h-12 mx-auto mb-3 text-jp-red dark:text-jp-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10c0-3 2-5 5-5h8c3 0 5 2 5 5v4c0 3-2 5-5 5h-4l-4 3v-3H8c-3 0-5-2-5-5v-4z"/><circle cx="8" cy="12" r=".8" fill="currentColor"/><circle cx="12" cy="12" r=".8" fill="currentColor"/><circle cx="16" cy="12" r=".8" fill="currentColor"/></svg>
+      <h3 class="font-display font-bold text-2xl mb-2" data-i18n="faq.cta.title">La tua domanda non c'è?</h3>
+      <p class="text-sm mb-5 text-jp-ink/70 dark:text-jp-washi/70" data-i18n="faq.cta.sub">Chiedi alla community nel forum: viaggiatori, curiosi e veterani del Giappone rispondono.</p>
+      <a href="forum.html" class="inline-flex items-center gap-2 bg-jp-red hover:bg-jp-redDark text-white px-6 py-3 rounded-full font-bold shadow-lg shadow-jp-red/30 transition-colors cta-pulse">
+        <span data-i18n="faq.cta.btn">Vai al Forum</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="bg-black text-white/70 py-10 px-6 mt-10">
+  <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-sm">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 bg-jp-red rounded-full flex items-center justify-center"><span class="text-white font-jp font-black">日</span></div>
+      <div><div class="font-display font-bold text-white" data-i18n="site.name">Giappone 2026</div><div class="text-xs" data-i18n="footer.line">© 2026 Gabriele Bottai · Guida di viaggio personale</div></div>
+    </div>
+    <div class="flex items-center gap-6 text-xs uppercase tracking-widest">
+      <a href="index.html" class="link-jp hover:text-jp-gold" data-i18n="footer.home">Home</a>
+      <a href="guida-giappone.pdf" download class="link-jp hover:text-jp-gold" data-i18n="footer.pdf">PDF</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/i18n.js" defer></script>
+<script src="assets/script.js" defer></script>
+</body>
+</html>

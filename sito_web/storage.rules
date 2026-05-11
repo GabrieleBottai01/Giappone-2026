@@ -1,0 +1,32 @@
+rules_version = '2';
+
+/* ════════════════════════════════════════════════════════════════
+   Storage Security Rules — Giappone 2026 Forum
+   ────────────────────────────────────────────────────────────────
+   How to apply:
+   1. Firebase Console → Storage → Rules tab
+   2. Paste the entire content of this file
+   3. Click "Publish"
+   ════════════════════════════════════════════════════════════════ */
+
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // ───────── Post images ─────────
+    match /posts/{userId}/{filename} {
+      // Anyone can view images (forum is public reading)
+      allow read: if true;
+
+      // Only the authenticated user can upload to their own folder.
+      // Enforce: max 5 MB per file, must be an image.
+      allow create: if request.auth != null
+        && request.auth.uid == userId
+        && request.resource.size < 5 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+
+      // The owner can delete their own uploads
+      allow delete: if request.auth != null
+        && request.auth.uid == userId;
+    }
+  }
+}

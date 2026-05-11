@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Esperienze · Giappone 2026</title>
+<meta name="description" content="Le 12 esperienze iconiche del viaggio in Giappone: templi, neon, food e panorami da portare con sé.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%23bc002d'/><text x='16' y='22' font-family='Noto Serif JP,serif' font-size='18' font-weight='900' text-anchor='middle' fill='white'>日</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Noto+Serif+JP:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tailwind.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="bg-jp-washi dark:bg-jp-ink text-jp-ink dark:text-jp-washi antialiased transition-colors duration-300">
+<div id="scroll-progress"></div>
+<div id="sakura-container" aria-hidden="true"><div class="sakura s1"></div><div class="sakura s3"></div><div class="sakura s5"></div><div class="sakura s7"></div></div>
+
+<nav class="fixed w-full z-50 glass border-b border-black/5 dark:border-white/10">
+  <div class="max-w-7xl mx-auto px-6 h-16 md:h-20 flex items-center justify-between">
+    <a href="index.html" class="flex items-center gap-3 group">
+      <div class="w-10 h-10 bg-jp-red flex items-center justify-center rounded-full shadow-lg shadow-jp-red/40 group-hover:scale-110 transition-transform"><span class="text-white font-jp font-black text-lg">日</span></div>
+      <div class="leading-tight">
+        <div class="font-display font-bold text-sm md:text-base" data-i18n="site.name">Giappone 2026</div>
+        <div class="text-[10px] md:text-xs text-jp-red dark:text-jp-gold tracking-widest uppercase">Osaka · Kyoto · Tokyo</div>
+      </div>
+    </a>
+    <div class="flex items-center gap-2 md:gap-5">
+      <div class="hidden xl:flex items-center gap-4 text-sm font-medium">
+        <a href="itinerario.html" class="link-jp" data-i18n="nav.itinerario">Itinerario</a>
+        <a href="preparazione.html" class="link-jp" data-i18n="nav.preparazione">Preparazione</a>
+        <a href="esperienze.html" class="link-jp active" data-i18n="nav.esperienze">Esperienze</a>
+        <a href="pratica.html" class="link-jp" data-i18n="nav.pratica">Pratica</a>
+        <a href="setup-video.html" class="link-jp" data-i18n="nav.video">Video</a>
+        <a href="budget.html" class="link-jp" data-i18n="nav.budget">Budget</a>
+        <a href="frasario.html" class="link-jp" data-i18n="nav.frasario">Frasario</a>
+        <a href="faq.html" class="link-jp" data-i18n="nav.faq">FAQ</a>
+        <a href="forum.html" class="link-jp" data-i18n="nav.forum">Forum</a>
+      </div>
+      <div data-lang-switcher class="inline-block"></div>
+      <button id="theme-toggle" class="w-10 h-10 rounded-full hover:bg-black/5 dark:hover:bg-white/5 flex items-center justify-center transition-colors focus-ring" aria-label="Cambia tema" data-i18n-aria="nav.theme">
+        <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        <svg class="w-5 h-5 hidden dark:block text-jp-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 9h-1m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+      </button>
+      <a href="guida-giappone.pdf" download class="hidden md:inline-flex items-center gap-2 bg-jp-red hover:bg-jp-redDark text-white px-4 py-2 rounded-full text-sm font-bold shadow-lg shadow-jp-red/30 transition-colors cta-pulse">PDF</a>
+      <button id="hamburger" class="xl:hidden w-10 h-10 flex flex-col justify-center items-center gap-1.5 focus-ring" aria-label="Menu" data-i18n-aria="nav.menu">
+        <span class="block w-6 h-0.5 bg-jp-ink dark:bg-jp-washi"></span><span class="block w-6 h-0.5 bg-jp-ink dark:bg-jp-washi"></span><span class="block w-6 h-0.5 bg-jp-ink dark:bg-jp-washi"></span>
+      </button>
+    </div>
+  </div>
+  <div id="mobile-menu" class="xl:hidden glass border-t border-black/5 dark:border-white/10">
+    <div class="px-6 py-4 flex flex-col gap-3 text-sm font-medium">
+      <a href="itinerario.html" class="py-1" data-i18n="nav.itinerario">Itinerario</a>
+      <a href="preparazione.html" class="py-1" data-i18n="nav.preparazione">Preparazione</a>
+      <a href="esperienze.html" class="py-1 current-page" data-i18n="nav.esperienze">Esperienze</a>
+      <a href="pratica.html" class="py-1" data-i18n="nav.pratica">Guida Pratica</a>
+      <a href="setup-video.html" class="py-1" data-i18n="nav.video">Setup Video</a>
+      <a href="budget.html" class="py-1" data-i18n="nav.budget">Budget</a>
+      <a href="frasario.html" class="py-1" data-i18n="nav.frasario">Frasario</a>
+      <a href="faq.html" class="py-1" data-i18n="nav.faq">FAQ</a>
+      <a href="forum.html" class="py-1" data-i18n="nav.forum">Forum</a>
+      <a href="guida-giappone.pdf" download class="bg-jp-red text-white px-4 py-2.5 rounded-full text-center font-bold mt-2">Scarica PDF</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+<section class="page-header text-center">
+  <div class="kanji-watermark right-[-40px] top-[10px]" style="color: rgba(255,255,255,0.05)" aria-hidden="true">景</div>
+  <div class="max-w-4xl mx-auto relative z-10">
+    <div class="text-jp-gold text-sm tracking-[0.3em] uppercase mb-3 font-jp">体験 · <span data-i18n="exp.eyebrow">Esperienze</span></div>
+    <h1 class="font-display font-black text-4xl md:text-6xl mb-4 gradient-text" data-i18n="exp.title">I momenti iconici</h1>
+    <p class="text-lg text-white/80" data-i18n="exp.subtitle">Le 12 esperienze che ti porterai nel cuore (e nella memory card).</p>
+  </div>
+</section>
+
+<section class="py-16 md:py-20 px-6">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+      <div class="reveal-scale exp-card rounded-xl aspect-[3/4] bg-black">
+        <div class="exp-badge">01</div>
+        <img src="img/fushimi_inari.jpg" alt="Fushimi Inari torii" loading="lazy" decoding="async"/>
+        <div class="exp-overlay"><div><div class="text-jp-gold text-xs tracking-widest uppercase mb-1" data-i18n="exp.1.city">Kyoto · Alba</div><div class="font-display font-bold text-xl leading-tight text-white" data-i18n="exp.1.title">10.000 torii rossi</div></div></div>
+      </div>
+      <div class="reveal-scale reveal-delay-1 exp-card rounded-xl aspect-[3/4] bg-black">
+        <div class="exp-badge">02</div>
+        <img src="img/dotonbori.jpg" alt="Dotonbori" loading="lazy" decoding="async"/>
+        <div class="exp-overlay"><div><div class="text-jp-gold text-xs tracking-widest uppercase mb-1" data-i18n="exp.2.city">Osaka · Sera</div><div class="font-display font-bold text-xl leading-tight text-white" data-i18n="exp.2.title">Neon di Dotonbori</div></div></div>
+      </div>
+      <div class="reveal-scale reveal-delay-2 exp-card rounded-xl aspect-[3/4] bg-black">
+        <div class="exp-badge">03</div>
+        <img src="img/arashiyama.jpg" alt="Foresta bambù Arashiyama" loading="lazy" decoding="async"/>
+        <div class="exp-overlay"><div><div class="text-jp-gold text-xs tracking-widest uppercase mb-1" data-i18n="exp.3.city">Kyoto · Mattina</div><div class="font-display font-bold text-xl leading-tight text-white" data-i18n="exp.3.title">Foresta di bambù</div></div></div>
+      </div>
+      <div class="reveal-scale reveal-delay-3 exp-card rounded-xl aspect-[3/4] bg-black">
+        <div class="exp-badge">04</div>
+        <img src="img/shibuya_crossing.jpg" alt="Shibuya Crossing" loading="lazy" decoding="async"/>
+        <div class="exp-overlay"><div><div class="text-jp-gold text-xs tracking-widest uppercase mb-1" data-i18n="exp.4.city">Tokyo · Notte</div><div class="font-display font-bold text-xl leading-tight text-white" data-i18n="exp.4.title">Shibuya Crossing</div></div></div>
+      </div>
+      <div class="reveal-scale exp-card rounded-xl aspect-[3/4] bg-black">
+        <div class="exp-badge">05</div>
+        <img src="img/kinkakuji.jpg" alt="Kinkaku-ji" loading="lazy" decoding="async"/>
+        <div class="exp-overlay"><div><div class="text-jp-gold text-xs tracking-widest uppercase mb-1" data-i18n="exp.5.city">Kyoto · Zen</div><div class="font-display font-bold text-xl leading-tight text-white" data-i18n="exp.5.title">Padiglione d'oro</div></div></div>
+      </div>
+      <div class="reveal-scale reveal-delay-1 exp-card rounded-xl aspect-[3/4] bg-black">
+        <div class="exp-badge">06</div>
+        <img src="img/nara_deer.jpg" alt="Cervi di Nara" loading="lazy" decoding="async"/>
+        <div class="exp-overlay"><div><div class="text-jp-gold text-xs tracking-widest uppercase mb-1" data-i18n="exp.6.city">Nara · Gentilezza</div><div class="font-display font-bold text-xl leading-tight text-white" data-i18n="exp.6.title">Cervi che si inchinano</div></div></div>
+      </div>
+      <div class="reveal-scale reveal-delay-2 exp-card rounded-xl aspect-[3/4] bg-black">
+        <div class="exp-badge">07</div>
+        <img src="img/skytree.jpg" alt="Tokyo Skytree" loading="lazy" decoding="async"/>
+        <div class="exp-overlay"><div><div class="text-jp-gold text-xs tracking-widest uppercase mb-1" data-i18n="exp.7.city">Tokyo · Verticale</div><div class="font-display font-bold text-xl leading-tight text-white" data-i18n="exp.7.title">Skytree al tramonto</div></div></div>
+      </div>
+      <div class="reveal-scale reveal-delay-3 exp-card rounded-xl aspect-[3/4] bg-black">
+        <div class="exp-badge">08</div>
+        <img src="img/akihabara.jpg" alt="Akihabara" loading="lazy" decoding="async"/>
+        <div class="exp-overlay"><div><div class="text-jp-gold text-xs tracking-widest uppercase mb-1" data-i18n="exp.8.city">Tokyo · Otaku</div><div class="font-display font-bold text-xl leading-tight text-white" data-i18n="exp.8.title">Akihabara Electric</div></div></div>
+      </div>
+      <div class="reveal-scale exp-card rounded-xl aspect-[3/4] bg-black">
+        <div class="exp-badge">09</div>
+        <img src="img/kiyomizu.jpg" alt="Kiyomizu-dera" loading="lazy" decoding="async"/>
+        <div class="exp-overlay"><div><div class="text-jp-gold text-xs tracking-widest uppercase mb-1" data-i18n="exp.9.city">Kyoto · Veduta</div><div class="font-display font-bold text-xl leading-tight text-white" data-i18n="exp.9.title">Kiyomizu-dera</div></div></div>
+      </div>
+      <div class="reveal-scale reveal-delay-1 exp-card rounded-xl aspect-[3/4] bg-black">
+        <div class="exp-badge">10</div>
+        <img src="img/sensoji.jpg" alt="Senso-ji tempio" loading="lazy" decoding="async"/>
+        <div class="exp-overlay"><div><div class="text-jp-gold text-xs tracking-widest uppercase mb-1" data-i18n="exp.10.city">Tokyo · Sacro</div><div class="font-display font-bold text-xl leading-tight text-white" data-i18n="exp.10.title">Senso-ji ad Asakusa</div></div></div>
+      </div>
+      <div class="reveal-scale reveal-delay-2 exp-card rounded-xl aspect-[3/4] bg-black">
+        <div class="exp-badge">11</div>
+        <img src="img/todaiji.jpg" alt="Todai-ji Nara" loading="lazy" decoding="async"/>
+        <div class="exp-overlay"><div><div class="text-jp-gold text-xs tracking-widest uppercase mb-1" data-i18n="exp.11.city">Nara · Monumentale</div><div class="font-display font-bold text-xl leading-tight text-white" data-i18n="exp.11.title">Todai-ji · Gran Buddha</div></div></div>
+      </div>
+      <div class="reveal-scale reveal-delay-3 exp-card rounded-xl aspect-[3/4] bg-black">
+        <div class="exp-badge">12</div>
+        <img src="img/nikko.jpg" alt="Nikko" loading="lazy" decoding="async"/>
+        <div class="exp-overlay"><div><div class="text-jp-gold text-xs tracking-widest uppercase mb-1" data-i18n="exp.12.city">Nikko · Natura</div><div class="font-display font-bold text-xl leading-tight text-white" data-i18n="exp.12.title">Toshogu e cascata Kegon</div></div></div>
+      </div>
+    </div>
+
+    <div class="mt-16 flex flex-col sm:flex-row justify-between items-center gap-4">
+      <a href="preparazione.html" class="inline-flex items-center gap-2 text-sm font-bold text-jp-red dark:text-jp-gold hover:gap-3 transition-all">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+        Preparazione
+      </a>
+      <a href="pratica.html" class="inline-flex items-center gap-2 text-sm font-bold text-jp-red dark:text-jp-gold hover:gap-3 transition-all">
+        Prossima: Guida Pratica
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="bg-black text-white/70 py-10 px-6">
+  <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-sm">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 bg-jp-red rounded-full flex items-center justify-center"><span class="text-white font-jp font-black">日</span></div>
+      <div><div class="font-display font-bold text-white" data-i18n="site.name">Giappone 2026</div><div class="text-xs" data-i18n="footer.line">© 2026 Gabriele Bottai</div></div>
+    </div>
+    <div class="flex items-center gap-6 text-xs uppercase tracking-widest">
+      <a href="index.html" class="link-jp hover:text-jp-gold" data-i18n="footer.home" data-i18n="footer.home">Home</a>
+      <a href="guida-giappone.pdf" download class="link-jp hover:text-jp-gold" data-i18n="footer.pdf">PDF</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/i18n.js" defer></script>
+<script src="assets/script.js" defer></script>
+</body>
+</html>

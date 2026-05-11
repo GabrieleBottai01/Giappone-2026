@@ -1,0 +1,13 @@
+# ── Sistema / build ────────────────────────────────
+.DS_Store
+node_modules/
+.env
+.env.local
+*.log
+
+# ── Materiale PERSONALE — non pubblicare ───────────
+# Contengono prenotazioni confermate, numeri di volo, prezzi e date di viaggio.
+# Restano sul disco locale, ma non devono finire nel repository pubblico.
+Screenshot*.png
+Itinerario parziale.rtf
+guida/

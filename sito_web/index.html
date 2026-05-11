@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Giappone 2026 — Guida di viaggio · Osaka · Kyoto · Tokyo</title>
+<meta name="description" content="Guida completa di 14 giorni tra Osaka, Kyoto e Tokyo. Itinerario, preparazione, shopping, food, setup video, budget e frasario. A cura di Gabriele Bottai.">
+<meta name="author" content="Gabriele Bottai">
+<meta property="og:title" content="Giappone 2026 — Guida di viaggio">
+<meta property="og:description" content="14 giorni tra templi, neon e omakase. Itinerario + consigli pratici + PDF scaricabile.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="og-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%23bc002d'/><text x='16' y='22' font-family='Noto Serif JP,serif' font-size='18' font-weight='900' text-anchor='middle' fill='white'>日</text></svg>">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Noto+Serif+JP:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tailwind.css">
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+
+<body class="bg-jp-washi dark:bg-jp-ink text-jp-ink dark:text-jp-washi antialiased selection:bg-jp-red selection:text-white transition-colors duration-300">
+
+<div id="scroll-progress"></div>
+<div id="sakura-container" aria-hidden="true">
+  <div class="sakura s1"></div><div class="sakura s2"></div><div class="sakura s3"></div><div class="sakura s4"></div>
+  <div class="sakura s5"></div><div class="sakura s6"></div><div class="sakura s7"></div><div class="sakura s8"></div>
+</div>
+
+<!-- NAV -->
+<nav class="fixed w-full z-50 glass border-b border-black/5 dark:border-white/10">
+  <div class="max-w-7xl mx-auto px-6 h-16 md:h-20 flex items-center justify-between">
+    <a href="index.html" class="flex items-center gap-3 group">
+      <div class="w-10 h-10 bg-jp-red flex items-center justify-center rounded-full shadow-lg shadow-jp-red/40 group-hover:scale-110 transition-transform">
+        <span class="text-white font-jp font-black text-lg">日</span>
+      </div>
+      <div class="leading-tight">
+        <div class="font-display font-bold tracking-tight text-sm md:text-base" data-i18n="site.name">Giappone 2026</div>
+        <div class="text-[10px] md:text-xs text-jp-red dark:text-jp-gold tracking-widest uppercase">Osaka · Kyoto · Tokyo</div>
+      </div>
+    </a>
+    <div class="flex items-center gap-2 md:gap-5">
+      <div class="hidden xl:flex items-center gap-4 text-sm font-medium">
+        <a href="itinerario.html" class="link-jp" data-i18n="nav.itinerario">Itinerario</a>
+        <a href="preparazione.html" class="link-jp" data-i18n="nav.preparazione">Preparazione</a>
+        <a href="esperienze.html" class="link-jp" data-i18n="nav.esperienze">Esperienze</a>
+        <a href="pratica.html" class="link-jp" data-i18n="nav.pratica">Pratica</a>
+        <a href="setup-video.html" class="link-jp" data-i18n="nav.video">Video</a>
+        <a href="budget.html" class="link-jp" data-i18n="nav.budget">Budget</a>
+        <a href="frasario.html" class="link-jp" data-i18n="nav.frasario">Frasario</a>
+        <a href="faq.html" class="link-jp" data-i18n="nav.faq">FAQ</a>
+        <a href="forum.html" class="link-jp" data-i18n="nav.forum">Forum</a>
+      </div>
+      <div data-lang-switcher class="inline-block"></div>
+      <button id="theme-toggle" class="w-10 h-10 rounded-full hover:bg-black/5 dark:hover:bg-white/5 flex items-center justify-center transition-colors focus-ring" aria-label="Cambia tema" data-i18n-aria="nav.theme">
+        <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        <svg class="w-5 h-5 hidden dark:block text-jp-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 9h-1m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+      </button>
+      <a href="guida-giappone.pdf" download class="hidden md:inline-flex items-center gap-2 bg-jp-red hover:bg-jp-redDark text-white px-4 py-2 rounded-full text-sm font-bold shadow-lg shadow-jp-red/30 transition-colors cta-pulse">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3M3 17V7a2 2 0 012-2h6l2 2h6a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+        PDF
+      </a>
+      <button id="hamburger" class="xl:hidden w-10 h-10 flex flex-col justify-center items-center gap-1.5 focus-ring" aria-label="Menu" data-i18n-aria="nav.menu">
+        <span class="block w-6 h-0.5 bg-jp-ink dark:bg-jp-washi"></span>
+        <span class="block w-6 h-0.5 bg-jp-ink dark:bg-jp-washi"></span>
+        <span class="block w-6 h-0.5 bg-jp-ink dark:bg-jp-washi"></span>
+      </button>
+    </div>
+  </div>
+  <div id="mobile-menu" class="xl:hidden glass border-t border-black/5 dark:border-white/10">
+    <div class="px-6 py-4 flex flex-col gap-3 text-sm font-medium">
+      <a href="itinerario.html" class="py-1" data-i18n="nav.itinerario">Itinerario</a>
+      <a href="preparazione.html" class="py-1" data-i18n="nav.preparazione">Preparazione</a>
+      <a href="esperienze.html" class="py-1" data-i18n="nav.esperienze">Esperienze</a>
+      <a href="pratica.html" class="py-1" data-i18n="nav.pratica">Guida Pratica</a>
+      <a href="setup-video.html" class="py-1" data-i18n="nav.video">Setup Video</a>
+      <a href="budget.html" class="py-1" data-i18n="nav.budget">Budget</a>
+      <a href="frasario.html" class="py-1" data-i18n="nav.frasario">Frasario</a>
+      <a href="faq.html" class="py-1" data-i18n="nav.faq">FAQ</a>
+      <a href="forum.html" class="py-1" data-i18n="nav.forum">Forum</a>
+      <a href="guida-giappone.pdf" download class="bg-jp-red text-white px-4 py-2.5 rounded-full text-center font-bold mt-2">Scarica il PDF</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+<!-- HERO -->
+<section class="hero-bg relative overflow-hidden min-h-screen flex items-center justify-center text-white">
+  <div class="sun-rays absolute" aria-hidden="true"></div>
+  <div class="rising-sun absolute" aria-hidden="true"></div>
+  <div class="kanji-watermark right-[-100px] top-[-60px]" aria-hidden="true">旅</div>
+  <div class="kanji-watermark left-[-40px] bottom-[80px]" aria-hidden="true">桜</div>
+
+  <div class="relative z-10 max-w-6xl mx-auto px-6 py-28 md:py-40 text-center">
+    <div class="inline-flex items-center gap-3 bg-white/10 px-5 py-2 rounded-full border border-white/20 mb-8 float-anim">
+      <span class="w-2 h-2 rounded-full bg-jp-gold animate-pulse"></span>
+      <span class="text-xs md:text-sm font-medium tracking-widest uppercase text-jp-gold" data-i18n="hero.badge">Maggio 2026 · 14 giorni · 3 città</span>
+    </div>
+    <div class="font-jp font-black text-7xl md:text-9xl lg:text-[10rem] leading-none mb-4 tracking-widest text-white/95">日本</div>
+    <h1 class="font-display font-black text-5xl md:text-7xl lg:text-8xl mb-6 gradient-text">GIAPPONE 2026</h1>
+    <p class="text-lg md:text-2xl font-light italic max-w-3xl mx-auto mb-3 text-white/90" data-i18n="hero.subtitle">
+      Una guida di viaggio tra templi millenari, luci al neon e la ricerca del ramen perfetto.
+    </p>
+    <p class="text-sm md:text-base text-jp-gold/90 tracking-widest uppercase mb-12">大阪 · 京都 · 東京</p>
+
+    <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+      <a href="itinerario.html" class="group inline-flex items-center gap-3 bg-jp-red hover:bg-jp-redDark px-8 py-4 rounded-full font-bold shadow-2xl shadow-jp-red/50 transition-transform hover:scale-105 cta-pulse">
+        <span data-i18n="hero.cta_explore">Esplora l'itinerario</span>
+        <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+      </a>
+      <a href="guida-giappone.pdf" download class="inline-flex items-center gap-3 bg-white/10 hover:bg-white/20 border border-white/30 px-8 py-4 rounded-full font-bold transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3M3 17V7a2 2 0 012-2h6l2 2h6a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+        <span data-i18n="hero.cta_download">Scarica PDF · 58 pagine</span>
+      </a>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-10 mt-20 max-w-4xl mx-auto">
+      <div class="float-anim"><div class="counter text-4xl md:text-5xl font-black gradient-text" data-target="14">0</div><div class="text-xs md:text-sm uppercase tracking-wider text-white/70 mt-1" data-i18n="hero.stat_days">Giorni</div></div>
+      <div class="float-anim-2"><div class="counter text-4xl md:text-5xl font-black gradient-text" data-target="3">0</div><div class="text-xs md:text-sm uppercase tracking-wider text-white/70 mt-1" data-i18n="hero.stat_cities">Città</div></div>
+      <div class="float-anim-3"><div class="counter text-4xl md:text-5xl font-black gradient-text" data-target="23">0</div><div class="text-xs md:text-sm uppercase tracking-wider text-white/70 mt-1" data-i18n="hero.stat_experiences">Esperienze</div></div>
+      <div class="float-anim"><div class="counter text-4xl md:text-5xl font-black gradient-text" data-target="58">0</div><div class="text-xs md:text-sm uppercase tracking-wider text-white/70 mt-1" data-i18n="hero.stat_pages">Pagine PDF</div></div>
+    </div>
+  </div>
+
+  <svg class="torii-silhouette" viewBox="0 0 180 140" fill="none" aria-hidden="true">
+    <path d="M10 30 Q90 15 170 30 L175 35 L155 35 L155 50 L25 50 L25 35 L5 35 Z" fill="#bc002d"/>
+    <rect x="25" y="50" width="10" height="85" fill="#bc002d"/>
+    <rect x="145" y="50" width="10" height="85" fill="#bc002d"/>
+    <rect x="20" y="70" width="140" height="7" fill="#bc002d"/>
+  </svg>
+  <div class="scroll-hint"><span data-i18n="hero.scroll">Scorri</span> ↓</div>
+</section>
+
+<!-- 3 CITTÀ -->
+<section id="citta" class="relative py-20 md:py-28 px-6 bg-jp-washiDark dark:bg-jp-sumi overflow-hidden">
+  <div class="kanji-watermark left-[-60px] top-[-40px]" aria-hidden="true">三</div>
+  <div class="max-w-7xl mx-auto relative">
+    <div class="text-center mb-14">
+      <div class="reveal text-jp-red dark:text-jp-gold text-sm tracking-[0.3em] uppercase mb-3 font-jp">三つの都市 · <span data-i18n="cities.eyebrow">Le tre città</span></div>
+      <h2 class="reveal reveal-delay-1 font-display text-4xl md:text-6xl font-black mb-5" data-i18n="cities.title">Un viaggio, tre anime</h2>
+      <p class="reveal reveal-delay-2 text-lg max-w-2xl mx-auto text-jp-ink/70 dark:text-jp-washi/70" data-i18n="cities.intro">
+        Ogni città racconta una stagione del Giappone: il commercio esuberante del Kansai, la tradizione di Kyoto, il futuro di Tokyo.
+      </p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+      <div class="reveal city-card rounded-2xl overflow-hidden aspect-[3/4] bg-black shadow-xl">
+        <img src="img/osaka_castle.jpg" alt="Castello di Osaka" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover"/>
+        <div class="content absolute inset-0 flex flex-col justify-end p-8 text-white">
+          <div class="font-jp text-jp-gold text-2xl mb-1">大阪</div>
+          <div class="text-xs tracking-widest uppercase text-white/70 mb-2" data-i18n="city.osaka.stage">Tappa 1 · 3 notti</div>
+          <h3 class="font-display font-black text-4xl mb-3">Osaka</h3>
+          <p class="text-sm text-white/80 mb-4" data-i18n-html="city.osaka.desc">Il regno della <strong class="text-jp-gold">kuidaore</strong> — "mangiare finché cadi". Mercati, luci neon, castello, takoyaki a ogni angolo.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="tag-pill bg-jp-red text-white" data-i18n="city.osaka.tag1">Street food</span>
+            <span class="tag-pill bg-white/15 text-white" data-i18n="city.osaka.tag2">Dotonbori</span>
+            <span class="tag-pill bg-white/15 text-white" data-i18n="city.osaka.tag3">Kuromon</span>
+          </div>
+        </div>
+      </div>
+      <div class="reveal reveal-delay-1 city-card rounded-2xl overflow-hidden aspect-[3/4] bg-black shadow-xl">
+        <img src="img/kinkakuji.jpg" alt="Kinkaku-ji" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover"/>
+        <div class="content absolute inset-0 flex flex-col justify-end p-8 text-white">
+          <div class="font-jp text-jp-gold text-2xl mb-1">京都</div>
+          <div class="text-xs tracking-widest uppercase text-white/70 mb-2" data-i18n="city.kyoto.stage">Tappa 2 · 4 notti</div>
+          <h3 class="font-display font-black text-4xl mb-3">Kyoto</h3>
+          <p class="text-sm text-white/80 mb-4" data-i18n-html="city.kyoto.desc">Antica capitale imperiale. <strong class="text-jp-gold">2000 templi</strong>, geisha a Gion, torii rossi all'alba e bambù che canta.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="tag-pill bg-jp-red text-white" data-i18n="city.kyoto.tag1">Templi</span>
+            <span class="tag-pill bg-white/15 text-white" data-i18n="city.kyoto.tag2">Fushimi Inari</span>
+            <span class="tag-pill bg-white/15 text-white" data-i18n="city.kyoto.tag3">Arashiyama</span>
+          </div>
+        </div>
+      </div>
+      <div class="reveal reveal-delay-2 city-card rounded-2xl overflow-hidden aspect-[3/4] bg-black shadow-xl">
+        <img src="img/shibuya_crossing.jpg" alt="Shibuya Crossing" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover"/>
+        <div class="content absolute inset-0 flex flex-col justify-end p-8 text-white">
+          <div class="font-jp text-jp-gold text-2xl mb-1">東京</div>
+          <div class="text-xs tracking-widest uppercase text-white/70 mb-2" data-i18n="city.tokyo.stage">Tappa 3 · 6 notti</div>
+          <h3 class="font-display font-black text-4xl mb-3 neon-text">Tokyo</h3>
+          <p class="text-sm text-white/80 mb-4" data-i18n-html="city.tokyo.desc">La metropoli iperconnessa. <strong class="text-jp-gold">Shibuya</strong>, <strong class="text-jp-gold">Akihabara</strong>, sushi d'autore e Nikko come fuga.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="tag-pill bg-jp-red text-white" data-i18n="city.tokyo.tag1">Neon</span>
+            <span class="tag-pill bg-white/15 text-white" data-i18n="city.tokyo.tag2">Akihabara</span>
+            <span class="tag-pill bg-white/15 text-white" data-i18n="city.tokyo.tag3">Nikko</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INDICE SOTTOPAGINE -->
+<section class="relative py-20 md:py-28 px-6 overflow-hidden">
+  <div class="kanji-watermark right-[-60px] top-[-20px]" aria-hidden="true">案</div>
+  <div class="max-w-6xl mx-auto relative">
+    <div class="text-center mb-14">
+      <div class="reveal text-jp-red dark:text-jp-gold text-sm tracking-[0.3em] uppercase mb-3 font-jp">案内 · <span data-i18n="index.eyebrow">Indice</span></div>
+      <h2 class="reveal reveal-delay-1 font-display text-4xl md:text-5xl font-black mb-5" data-i18n="index.title">Esplora la guida</h2>
+      <p class="reveal reveal-delay-2 text-lg max-w-2xl mx-auto text-jp-ink/70 dark:text-jp-washi/70">
+        <span data-i18n="index.intro">Ogni sezione è una pagina a sé. Scegli da dove iniziare.</span>
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <a href="itinerario.html" class="reveal group glass rounded-xl p-6 border border-black/5 dark:border-white/10 hover:border-jp-red hover:shadow-xl hover:shadow-jp-red/20 transition-all">
+        <div class="font-jp text-jp-red dark:text-jp-gold text-3xl mb-2">日</div>
+        <div class="font-display font-bold text-xl mb-1 group-hover:text-jp-red dark:group-hover:text-jp-gold transition-colors" data-i18n="index.itin.title">Itinerario</div>
+        <div class="text-sm text-jp-ink/65 dark:text-jp-washi/65" data-i18n="index.itin.desc">14 giorni giorno per giorno, tra Osaka, Nara, Kyoto e Tokyo + Nikko.</div>
+      </a>
+      <a href="preparazione.html" class="reveal reveal-delay-1 group glass rounded-xl p-6 border border-black/5 dark:border-white/10 hover:border-jp-red hover:shadow-xl hover:shadow-jp-red/20 transition-all">
+        <div class="font-jp text-jp-red dark:text-jp-gold text-3xl mb-2">備</div>
+        <div class="font-display font-bold text-xl mb-1 group-hover:text-jp-red dark:group-hover:text-jp-gold transition-colors" data-i18n="index.prep.title">Preparazione</div>
+        <div class="text-sm text-jp-ink/65 dark:text-jp-washi/65" data-i18n="index.prep.desc">Documenti, prenotazioni urgenti, app, zaino quotidiano.</div>
+      </a>
+      <a href="esperienze.html" class="reveal reveal-delay-2 group glass rounded-xl p-6 border border-black/5 dark:border-white/10 hover:border-jp-red hover:shadow-xl hover:shadow-jp-red/20 transition-all">
+        <div class="font-jp text-jp-red dark:text-jp-gold text-3xl mb-2">景</div>
+        <div class="font-display font-bold text-xl mb-1 group-hover:text-jp-red dark:group-hover:text-jp-gold transition-colors" data-i18n="index.exp.title">Esperienze</div>
+        <div class="text-sm text-jp-ink/65 dark:text-jp-washi/65" data-i18n="index.exp.desc">Le 12 esperienze iconiche del viaggio, con foto.</div>
+      </a>
+      <a href="pratica.html" class="reveal group glass rounded-xl p-6 border border-black/5 dark:border-white/10 hover:border-jp-red hover:shadow-xl hover:shadow-jp-red/20 transition-all">
+        <div class="font-jp text-jp-red dark:text-jp-gold text-3xl mb-2">道</div>
+        <div class="font-display font-bold text-xl mb-1 group-hover:text-jp-red dark:group-hover:text-jp-gold transition-colors" data-i18n="index.prac.title">Guida pratica</div>
+        <div class="text-sm text-jp-ink/65 dark:text-jp-washi/65" data-i18n="index.prac.desc">Trasporti, galateo, timbri goshuin, emergenze.</div>
+      </a>
+      <a href="setup-video.html" class="reveal reveal-delay-1 group glass rounded-xl p-6 border border-black/5 dark:border-white/10 hover:border-jp-red hover:shadow-xl hover:shadow-jp-red/20 transition-all">
+        <div class="font-jp text-jp-red dark:text-jp-gold text-3xl mb-2">撮</div>
+        <div class="font-display font-bold text-xl mb-1 group-hover:text-jp-red dark:group-hover:text-jp-gold transition-colors" data-i18n="index.video.title">Setup video</div>
+        <div class="text-sm text-jp-ink/65 dark:text-jp-washi/65" data-i18n="index.video.desc">DJI Osmo Pocket 3 — le 10 situazioni e settaggi esatti.</div>
+      </a>
+      <a href="budget.html" class="reveal reveal-delay-2 group glass rounded-xl p-6 border border-black/5 dark:border-white/10 hover:border-jp-red hover:shadow-xl hover:shadow-jp-red/20 transition-all">
+        <div class="font-jp text-jp-red dark:text-jp-gold text-3xl mb-2">円</div>
+        <div class="font-display font-bold text-xl mb-1 group-hover:text-jp-red dark:group-hover:text-jp-gold transition-colors" data-i18n="index.budget.title">Budget</div>
+        <div class="text-sm text-jp-ink/65 dark:text-jp-washi/65" data-i18n="index.budget.desc">Stime realistiche, spese per categoria e come risparmiare.</div>
+      </a>
+      <a href="frasario.html" class="reveal group glass rounded-xl p-6 border border-black/5 dark:border-white/10 hover:border-jp-red hover:shadow-xl hover:shadow-jp-red/20 transition-all">
+        <div class="font-jp text-jp-red dark:text-jp-gold text-3xl mb-2">語</div>
+        <div class="font-display font-bold text-xl mb-1 group-hover:text-jp-red dark:group-hover:text-jp-gold transition-colors" data-i18n="index.frasario.title">Frasario</div>
+        <div class="text-sm text-jp-ink/65 dark:text-jp-washi/65">Le 20 frasi essenziali — giapponese, romaji, italiano.</div>
+      </a>
+      <a href="guida-giappone.pdf" download class="reveal reveal-delay-1 group glass rounded-xl p-6 border border-jp-red/30 bg-jp-red/5 hover:bg-jp-red hover:text-white transition-all">
+        <div class="font-jp text-jp-red group-hover:text-white text-3xl mb-2 transition-colors">冊</div>
+        <div class="font-display font-bold text-xl mb-1" data-i18n="index.pdf.title">Guida PDF</div>
+        <div class="text-sm text-jp-ink/65 dark:text-jp-washi/65 group-hover:text-white/80" data-i18n="index.pdf.desc">58 pagine stampabili — la guida completa in un unico PDF.</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- AUTORE -->
+<section id="autore" class="relative py-20 md:py-28 px-6 bg-jp-washiDark dark:bg-jp-sumi overflow-hidden">
+  <div class="kanji-watermark right-[-60px] top-[-20px]" aria-hidden="true">著</div>
+  <div class="max-w-4xl mx-auto relative">
+    <div class="text-center mb-10">
+      <div class="reveal text-jp-red dark:text-jp-gold text-sm tracking-[0.3em] uppercase mb-3 font-jp">著者 · <span data-i18n="autore.eyebrow">Autore</span></div>
+      <h2 class="reveal reveal-delay-1 font-display text-4xl md:text-5xl font-black mb-5" data-i18n="autore.title">Chi scrive</h2>
+    </div>
+    <div class="reveal glass rounded-2xl p-8 md:p-10 border border-jp-red/20 relative">
+      <div class="flex items-center gap-4 mb-5">
+        <div class="w-16 h-16 rounded-full bg-jp-red flex items-center justify-center shadow-xl shadow-jp-red/30">
+          <span class="text-white font-display font-black text-xl">GB</span>
+        </div>
+        <div>
+          <div class="font-display font-black text-2xl">Gabriele Bottai</div>
+          <div class="text-sm text-jp-red dark:text-jp-gold" data-i18n="autore.role">UX/UI Designer · Viaggiatore</div>
+        </div>
+      </div>
+      <p class="text-base md:text-lg leading-relaxed mb-4 text-jp-ink/80 dark:text-jp-washi/80">
+        <span data-i18n="autore.bio1">Questa guida nasce dalla preparazione maniacale per il mio primo vero viaggio in Giappone, pensata in modo che sia replicabile da chiunque voglia vivere un itinerario simile tra Osaka, Kyoto e Tokyo.</span>
+      </p>
+      <p class="text-base md:text-lg leading-relaxed mb-6 text-jp-ink/80 dark:text-jp-washi/80">
+        <span data-i18n="autore.bio2">Ci ho messo dentro i consigli degli amici che ci sono stati prima, ore su blog, video YouTube, ristoranti locali scelti uno per uno e l'esperienza di chi ha già girato il Paese con una Osmo Pocket in mano. Pratica dove può, dettagliata dove serve.</span>
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <a href="guida-giappone.pdf" download class="inline-flex items-center gap-2 bg-jp-red hover:bg-jp-redDark text-white px-5 py-2.5 rounded-full font-bold shadow-lg shadow-jp-red/30 transition-colors cta-pulse">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3M3 17V7a2 2 0 012-2h6l2 2h6a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+          <span data-i18n="autore.btn_pdf">Scarica PDF</span>
+        </a>
+        <a href="https://gabrielebottai.netlify.app/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 border-2 border-jp-red text-jp-red hover:bg-jp-red hover:text-white dark:text-jp-gold dark:border-jp-gold dark:hover:bg-jp-gold dark:hover:text-jp-ink px-5 py-2.5 rounded-full font-bold transition-colors">
+          <span data-i18n="autore.btn_portfolio">Portfolio</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="bg-black text-white/70 py-10 px-6">
+  <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-sm">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 bg-jp-red rounded-full flex items-center justify-center">
+        <span class="text-white font-jp font-black">日</span>
+      </div>
+      <div>
+        <div class="font-display font-bold text-white" data-i18n="site.name">Giappone 2026</div>
+        <div class="text-xs" data-i18n="footer.line">© 2026 Gabriele Bottai · Guida di viaggio personale</div>
+      </div>
+    </div>
+    <div class="flex items-center gap-6 text-xs uppercase tracking-widest">
+      <a href="guida-giappone.pdf" download class="link-jp hover:text-jp-gold" data-i18n="footer.pdf">PDF</a>
+      <a href="https://gabrielebottai.netlify.app/" target="_blank" rel="noopener" class="link-jp hover:text-jp-gold" data-i18n="footer.portfolio">Portfolio</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/i18n.js" defer></script>
+<script src="assets/script.js" defer></script>
+</body>
+</html>

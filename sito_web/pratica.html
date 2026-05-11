@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guida Pratica · Giappone 2026</title>
+<meta name="description" content="Trasporti, galateo, timbri goshuin, emergenze — tutto ciò che serve sapere per muoversi e comportarsi in Giappone.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%23bc002d'/><text x='16' y='22' font-family='Noto Serif JP,serif' font-size='18' font-weight='900' text-anchor='middle' fill='white'>日</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Noto+Serif+JP:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tailwind.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="bg-jp-washi dark:bg-jp-ink text-jp-ink dark:text-jp-washi antialiased transition-colors duration-300">
+<div id="scroll-progress"></div>
+<div id="sakura-container" aria-hidden="true"><div class="sakura s1"></div><div class="sakura s3"></div><div class="sakura s5"></div><div class="sakura s7"></div></div>
+
+<nav class="fixed w-full z-50 glass border-b border-black/5 dark:border-white/10">
+  <div class="max-w-7xl mx-auto px-6 h-16 md:h-20 flex items-center justify-between">
+    <a href="index.html" class="flex items-center gap-3 group">
+      <div class="w-10 h-10 bg-jp-red flex items-center justify-center rounded-full shadow-lg shadow-jp-red/40 group-hover:scale-110 transition-transform"><span class="text-white font-jp font-black text-lg">日</span></div>
+      <div class="leading-tight">
+        <div class="font-display font-bold text-sm md:text-base" data-i18n="site.name">Giappone 2026</div>
+        <div class="text-[10px] md:text-xs text-jp-red dark:text-jp-gold tracking-widest uppercase">Osaka · Kyoto · Tokyo</div>
+      </div>
+    </a>
+    <div class="flex items-center gap-2 md:gap-5">
+      <div class="hidden xl:flex items-center gap-4 text-sm font-medium">
+        <a href="itinerario.html" class="link-jp" data-i18n="nav.itinerario">Itinerario</a>
+        <a href="preparazione.html" class="link-jp" data-i18n="nav.preparazione">Preparazione</a>
+        <a href="esperienze.html" class="link-jp" data-i18n="nav.esperienze">Esperienze</a>
+        <a href="pratica.html" class="link-jp active" data-i18n="nav.pratica">Pratica</a>
+        <a href="setup-video.html" class="link-jp" data-i18n="nav.video">Video</a>
+        <a href="budget.html" class="link-jp" data-i18n="nav.budget">Budget</a>
+        <a href="frasario.html" class="link-jp" data-i18n="nav.frasario">Frasario</a>
+        <a href="faq.html" class="link-jp" data-i18n="nav.faq">FAQ</a>
+        <a href="forum.html" class="link-jp" data-i18n="nav.forum">Forum</a>
+      </div>
+      <div data-lang-switcher class="inline-block"></div>
+      <button id="theme-toggle" class="w-10 h-10 rounded-full hover:bg-black/5 dark:hover:bg-white/5 flex items-center justify-center transition-colors focus-ring" aria-label="Cambia tema" data-i18n-aria="nav.theme">
+        <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        <svg class="w-5 h-5 hidden dark:block text-jp-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 9h-1m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+      </button>
+      <a href="guida-giappone.pdf" download class="hidden md:inline-flex items-center gap-2 bg-jp-red hover:bg-jp-redDark text-white px-4 py-2 rounded-full text-sm font-bold shadow-lg shadow-jp-red/30 transition-colors cta-pulse">PDF</a>
+      <button id="hamburger" class="xl:hidden w-10 h-10 flex flex-col justify-center items-center gap-1.5 focus-ring" aria-label="Menu" data-i18n-aria="nav.menu">
+        <span class="block w-6 h-0.5 bg-jp-ink dark:bg-jp-washi"></span><span class="block w-6 h-0.5 bg-jp-ink dark:bg-jp-washi"></span><span class="block w-6 h-0.5 bg-jp-ink dark:bg-jp-washi"></span>
+      </button>
+    </div>
+  </div>
+  <div id="mobile-menu" class="xl:hidden glass border-t border-black/5 dark:border-white/10">
+    <div class="px-6 py-4 flex flex-col gap-3 text-sm font-medium">
+      <a href="itinerario.html" class="py-1" data-i18n="nav.itinerario">Itinerario</a>
+      <a href="preparazione.html" class="py-1" data-i18n="nav.preparazione">Preparazione</a>
+      <a href="esperienze.html" class="py-1" data-i18n="nav.esperienze">Esperienze</a>
+      <a href="pratica.html" class="py-1 current-page" data-i18n="nav.pratica">Guida Pratica</a>
+      <a href="setup-video.html" class="py-1" data-i18n="nav.video">Setup Video</a>
+      <a href="budget.html" class="py-1" data-i18n="nav.budget">Budget</a>
+      <a href="frasario.html" class="py-1" data-i18n="nav.frasario">Frasario</a>
+      <a href="faq.html" class="py-1" data-i18n="nav.faq">FAQ</a>
+      <a href="forum.html" class="py-1" data-i18n="nav.forum">Forum</a>
+      <a href="guida-giappone.pdf" download class="bg-jp-red text-white px-4 py-2.5 rounded-full text-center font-bold mt-2">Scarica PDF</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+<section class="page-header text-center">
+  <div class="kanji-watermark right-[-40px] top-[10px]" style="color: rgba(255,255,255,0.05)" aria-hidden="true">道</div>
+  <div class="max-w-4xl mx-auto relative z-10">
+    <div class="text-jp-gold text-sm tracking-[0.3em] uppercase mb-3 font-jp">実用 · <span data-i18n="prac.eyebrow">Guida pratica</span></div>
+    <h1 class="font-display font-black text-4xl md:text-6xl mb-4 gradient-text" data-i18n="prac.title">Come muoversi, come comportarsi</h1>
+    <p class="text-lg text-white/80" data-i18n="prac.subtitle">Le cose che nessun turista ti dice, ma che cambiano l'esperienza.</p>
+  </div>
+</section>
+
+<section class="py-16 md:py-20 px-6">
+  <div class="max-w-6xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+      <div class="reveal glass rounded-2xl p-8 border border-black/5 dark:border-white/10">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M5 11V7a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v4"/><rect x="5" y="11" width="14" height="7" rx="2"/><path d="M3 14h18"/><circle cx="8.5" cy="15.5" r=".6" fill="currentColor"/><circle cx="15.5" cy="15.5" r=".6" fill="currentColor"/><path d="M7 19l-1 2M17 19l1 2"/></svg></span>
+          <h3 class="font-display font-bold text-2xl" data-i18n="prac.transport">Trasporti</h3>
+        </div>
+        <div class="space-y-3 text-sm">
+          <p><strong>Carta IC (ICOCA / Suica / Pasmo):</strong> ricaricabile, funziona su TUTTE le linee metro, bus e konbini. 2.000¥ iniziali bastano per 2-3 giorni.</p>
+          <p><strong>Shinkansen Kyoto→Tokyo:</strong> 13.900¥ reserved seat, 2h15. Prenota con SmartEX o in stazione.</p>
+          <p><strong>Niente JR Pass</strong> nel tuo caso: con un solo Shinkansen lungo il conto non torna più (dal rincaro 2023).</p>
+          <p><strong>Yamato Takkyubin:</strong> spedizione valigie hotel→hotel (~2.000¥/collo). Usa per Osaka→Kyoto e Kyoto→Tokyo.</p>
+          <p><strong>Taxi:</strong> costosi ma per gruppi e tarde notti ottimi. JapanTaxi / GO / Uber app.</p>
+        </div>
+      </div>
+
+      <div class="reveal reveal-delay-1 glass rounded-2xl p-8 border border-black/5 dark:border-white/10">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><circle cx="12" cy="7" r="3"/><path d="M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg></span>
+          <h3 class="font-display font-bold text-2xl" data-i18n="prac.galateo">Galateo</h3>
+        </div>
+        <div class="space-y-3 text-sm">
+          <p><strong>Silenzio in treno/metro:</strong> niente telefonate, voce bassa.</p>
+          <p><strong>Niente mancia</strong> da nessuna parte. È percepita come offensiva.</p>
+          <p><strong>Scarpe fuori</strong> in templi, ryokan, ristoranti tradizionali, case. Calzini puliti obbligatori.</p>
+          <p><strong>Tatuaggi:</strong> onsen tradizionali potrebbero rifiutarti. Cerca "tattoo-friendly onsen".</p>
+          <p><strong>Bacchette:</strong> mai piantate dritte nel riso, mai passare cibo da bacchette a bacchette.</p>
+          <p><strong>Inchino:</strong> accenna un inchino quando ringrazi.</p>
+        </div>
+      </div>
+
+      <div class="reveal reveal-delay-2 glass rounded-2xl p-8 border border-black/5 dark:border-white/10">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="5" stroke-dasharray="2.2 1.8"/><path d="M9 11h6M12 8.5v7"/></svg></span>
+          <h3 class="font-display font-bold text-2xl" data-i18n="prac.goshuin">Timbri & Goshuin</h3>
+        </div>
+        <div class="space-y-3 text-sm">
+          <p><strong>Kinen-sutanpu (記念スタンプ):</strong> timbri "memoriale" gratis, self-service. Presenti in ogni stazione JR grande, castello, museo, tempio.</p>
+          <p><strong>Goshuin (御朱印):</strong> calligrafia + timbro su libretto (goshuincho) — 300-500¥, fatto a mano. Richiedi al banco di ogni tempio.</p>
+          <p><strong>Libretto:</strong> comprane uno dedicato (Senso-ji, Kinkaku-ji, Meiji Jingu ~1.500-3.000¥).</p>
+          <p><strong>Regola d'oro:</strong> goshuin SOLO dopo aver pregato / visitato. Non è un souvenir turistico.</p>
+        </div>
+      </div>
+
+      <div class="reveal reveal-delay-3 glass rounded-2xl p-8 border border-jp-red/30">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="icon-circle icon-circle-red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v5"/><circle cx="12" cy="18" r=".7" fill="currentColor"/></svg></span>
+          <h3 class="font-display font-bold text-2xl" data-i18n="prac.emergency">Emergenze · Numeri utili</h3>
+        </div>
+        <div class="space-y-2 text-sm">
+          <div class="flex justify-between border-b border-black/10 dark:border-white/10 py-2"><span data-i18n="prac.police">Polizia</span><strong class="font-mono">110</strong></div>
+          <div class="flex justify-between border-b border-black/10 dark:border-white/10 py-2"><span data-i18n="prac.ambulance">Ambulanza / Vigili del fuoco</span><strong class="font-mono">119</strong></div>
+          <div class="flex justify-between border-b border-black/10 dark:border-white/10 py-2"><span data-i18n="prac.coast">Guardia costiera</span><strong class="font-mono">118</strong></div>
+          <div class="flex justify-between border-b border-black/10 dark:border-white/10 py-2"><span data-i18n="prac.helpline">Japan Helpline (multilingua 24h)</span><strong class="font-mono">0570-000-911</strong></div>
+          <div class="flex justify-between border-b border-black/10 dark:border-white/10 py-2"><span data-i18n="prac.embassy">Ambasciata Italiana Tokyo</span><strong class="font-mono">+81 3-3453-5291</strong></div>
+          <div class="flex justify-between py-2"><span data-i18n="prac.consulate">Consolato Generale Osaka</span><strong class="font-mono">+81 6-4706-5820</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-16 flex flex-col sm:flex-row justify-between items-center gap-4">
+      <a href="esperienze.html" class="inline-flex items-center gap-2 text-sm font-bold text-jp-red dark:text-jp-gold hover:gap-3 transition-all">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+        Esperienze
+      </a>
+      <a href="setup-video.html" class="inline-flex items-center gap-2 text-sm font-bold text-jp-red dark:text-jp-gold hover:gap-3 transition-all">
+        Prossima: Setup Video
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="bg-black text-white/70 py-10 px-6 mt-10">
+  <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-sm">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 bg-jp-red rounded-full flex items-center justify-center"><span class="text-white font-jp font-black">日</span></div>
+      <div><div class="font-display font-bold text-white" data-i18n="site.name">Giappone 2026</div><div class="text-xs" data-i18n="footer.line">© 2026 Gabriele Bottai</div></div>
+    </div>
+    <div class="flex items-center gap-6 text-xs uppercase tracking-widest">
+      <a href="index.html" class="link-jp hover:text-jp-gold" data-i18n="footer.home" data-i18n="footer.home">Home</a>
+      <a href="guida-giappone.pdf" download class="link-jp hover:text-jp-gold" data-i18n="footer.pdf">PDF</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/i18n.js" defer></script>
+<script src="assets/script.js" defer></script>
+</body>
+</html>

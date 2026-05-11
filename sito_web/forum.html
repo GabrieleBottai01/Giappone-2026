@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forum · Giappone 2026</title>
+<meta name="description" content="Community di viaggiatori per il Giappone: chiedi, condividi avventure, posta le tue foto e confronta consigli.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%23bc002d'/><text x='16' y='22' font-family='Noto Serif JP,serif' font-size='18' font-weight='900' text-anchor='middle' fill='white'>日</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Noto+Serif+JP:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tailwind.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="bg-jp-washi dark:bg-jp-ink text-jp-ink dark:text-jp-washi antialiased transition-colors duration-300">
+<div id="scroll-progress"></div>
+<div id="sakura-container" aria-hidden="true"><div class="sakura s1"></div><div class="sakura s3"></div><div class="sakura s5"></div><div class="sakura s7"></div></div>
+
+<nav class="fixed w-full z-50 glass border-b border-black/5 dark:border-white/10">
+  <div class="max-w-7xl mx-auto px-6 h-16 md:h-20 flex items-center justify-between">
+    <a href="index.html" class="flex items-center gap-3 group">
+      <div class="w-10 h-10 bg-jp-red flex items-center justify-center rounded-full shadow-lg shadow-jp-red/40 group-hover:scale-110 transition-transform"><span class="text-white font-jp font-black text-lg">日</span></div>
+      <div class="leading-tight">
+        <div class="font-display font-bold text-sm md:text-base" data-i18n="site.name">Giappone 2026</div>
+        <div class="text-[10px] md:text-xs text-jp-red dark:text-jp-gold tracking-widest uppercase">Osaka · Kyoto · Tokyo</div>
+      </div>
+    </a>
+    <div class="flex items-center gap-2 md:gap-4">
+      <div class="hidden xl:flex items-center gap-4 text-sm font-medium">
+        <a href="itinerario.html" class="link-jp" data-i18n="nav.itinerario">Itinerario</a>
+        <a href="preparazione.html" class="link-jp" data-i18n="nav.preparazione">Preparazione</a>
+        <a href="esperienze.html" class="link-jp" data-i18n="nav.esperienze">Esperienze</a>
+        <a href="pratica.html" class="link-jp" data-i18n="nav.pratica">Pratica</a>
+        <a href="budget.html" class="link-jp" data-i18n="nav.budget">Budget</a>
+        <a href="frasario.html" class="link-jp" data-i18n="nav.frasario">Frasario</a>
+        <a href="faq.html" class="link-jp" data-i18n="nav.faq">FAQ</a>
+        <a href="forum.html" class="link-jp active" data-i18n="nav.forum">Forum</a>
+      </div>
+      <div data-lang-switcher class="inline-block"></div>
+      <button id="theme-toggle" class="w-10 h-10 rounded-full hover:bg-black/5 dark:hover:bg-white/5 flex items-center justify-center transition-colors focus-ring" aria-label="Cambia tema" data-i18n-aria="nav.theme">
+        <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        <svg class="w-5 h-5 hidden dark:block text-jp-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 9h-1m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+      </button>
+      <a href="guida-giappone.pdf" download class="hidden md:inline-flex items-center gap-2 bg-jp-red hover:bg-jp-redDark text-white px-4 py-2 rounded-full text-sm font-bold shadow-lg shadow-jp-red/30 transition-colors cta-pulse">PDF</a>
+      <button id="hamburger" class="xl:hidden w-10 h-10 flex flex-col justify-center items-center gap-1.5 focus-ring" aria-label="Menu" data-i18n-aria="nav.menu">
+        <span class="block w-6 h-0.5 bg-jp-ink dark:bg-jp-washi"></span><span class="block w-6 h-0.5 bg-jp-ink dark:bg-jp-washi"></span><span class="block w-6 h-0.5 bg-jp-ink dark:bg-jp-washi"></span>
+      </button>
+    </div>
+  </div>
+  <div id="mobile-menu" class="xl:hidden glass border-t border-black/5 dark:border-white/10">
+    <div class="px-6 py-4 flex flex-col gap-3 text-sm font-medium">
+      <a href="itinerario.html" class="py-1" data-i18n="nav.itinerario">Itinerario</a>
+      <a href="preparazione.html" class="py-1" data-i18n="nav.preparazione">Preparazione</a>
+      <a href="esperienze.html" class="py-1" data-i18n="nav.esperienze">Esperienze</a>
+      <a href="pratica.html" class="py-1" data-i18n="nav.pratica">Guida Pratica</a>
+      <a href="setup-video.html" class="py-1" data-i18n="nav.video">Setup Video</a>
+      <a href="budget.html" class="py-1" data-i18n="nav.budget">Budget</a>
+      <a href="frasario.html" class="py-1" data-i18n="nav.frasario">Frasario</a>
+      <a href="faq.html" class="py-1" data-i18n="nav.faq">FAQ</a>
+      <a href="forum.html" class="py-1 current-page" data-i18n="nav.forum">Forum</a>
+      <a href="guida-giappone.pdf" download class="bg-jp-red text-white px-4 py-2.5 rounded-full text-center font-bold mt-2">Scarica PDF</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+<section class="page-header text-center">
+  <div class="kanji-watermark right-[-40px] top-[10px]" style="color: rgba(255,255,255,0.05)" aria-hidden="true">話</div>
+  <div class="max-w-4xl mx-auto relative z-10">
+    <div class="text-jp-gold text-sm tracking-[0.3em] uppercase mb-3 font-jp">会話 · <span data-i18n="forum.eyebrow">Community</span></div>
+    <h1 class="font-display font-black text-4xl md:text-6xl mb-4 gradient-text" data-i18n="forum.title">Forum dei viaggiatori</h1>
+    <p class="text-lg text-white/80" data-i18n="forum.subtitle">Chiedi, condividi storie, mostra le tue foto. La community del Giappone è qui.</p>
+  </div>
+</section>
+
+<section class="py-16 md:py-20 px-6">
+  <div class="max-w-5xl mx-auto">
+
+    <!-- Connection status -->
+    <div class="mb-6 flex items-center justify-center gap-2 text-xs tracking-widest uppercase font-bold">
+      <span id="connection-dot" class="connection-dot connecting"></span>
+      <span id="connection-label" data-i18n="forum.status.connecting">Connessione…</span>
+    </div>
+
+    <!-- Compose -->
+    <div class="glass rounded-2xl p-6 md:p-8 border border-black/5 dark:border-white/10 shadow-lg">
+      <h2 class="font-display font-bold text-2xl mb-5 flex items-center gap-3">
+        <span class="icon-circle icon-circle-red w-10 h-10"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M12 5v14M5 12h14"/></svg></span>
+        <span data-i18n="forum.compose.title">Pubblica un post</span>
+      </h2>
+
+      <form id="post-form" class="space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs tracking-widest uppercase font-bold mb-1.5 text-jp-ink/60 dark:text-jp-washi/60" for="post-name" data-i18n="forum.compose.name">Il tuo nome</label>
+            <input id="post-name" type="text" required maxlength="30" class="forum-input" placeholder="es. Marco" data-i18n-placeholder="forum.ph.name">
+          </div>
+          <div>
+            <label class="block text-xs tracking-widest uppercase font-bold mb-1.5 text-jp-ink/60 dark:text-jp-washi/60" for="post-category" data-i18n="forum.compose.category">Categoria</label>
+            <select id="post-category" class="forum-input" required>
+              <option value="question" data-i18n="forum.cat.question">Domanda</option>
+              <option value="tip" data-i18n="forum.cat.tip">Consiglio</option>
+              <option value="story" data-i18n="forum.cat.story">Avventura</option>
+              <option value="photo" data-i18n="forum.cat.photo">Foto</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs tracking-widest uppercase font-bold mb-1.5 text-jp-ink/60 dark:text-jp-washi/60" for="post-title" data-i18n="forum.compose.post_title">Titolo</label>
+          <input id="post-title" type="text" required maxlength="120" class="forum-input" placeholder="es. Fushimi Inari alle 5 di mattina, consigliatissimo" data-i18n-placeholder="forum.ph.title">
+        </div>
+        <div>
+          <label class="block text-xs tracking-widest uppercase font-bold mb-1.5 text-jp-ink/60 dark:text-jp-washi/60" for="post-body" data-i18n="forum.compose.message">Messaggio</label>
+          <textarea id="post-body" required rows="5" maxlength="2000" class="forum-input" placeholder="Condividi la tua esperienza, domanda, o consiglio…" data-i18n-placeholder="forum.ph.body"></textarea>
+          <div class="text-xs text-right text-jp-ink/50 dark:text-jp-washi/50 mt-1"><span id="body-count">0</span>/2000</div>
+        </div>
+        <div>
+          <label class="block text-xs tracking-widest uppercase font-bold mb-1.5 text-jp-ink/60 dark:text-jp-washi/60" data-i18n="forum.compose.photo">Foto (opzionale)</label>
+          <div class="flex items-center gap-3">
+            <label class="forum-upload-btn" for="post-image">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="8.5" cy="8.5" r="1.5"/><rect x="3" y="4" width="18" height="16" rx="2"/></svg>
+              <span data-i18n="forum.compose.choose_image">Scegli immagine</span>
+            </label>
+            <input id="post-image" type="file" accept="image/*" class="hidden">
+            <span id="image-name" class="text-xs text-jp-ink/60 dark:text-jp-washi/60 truncate flex-1"></span>
+            <button type="button" id="image-clear" class="hidden text-xs text-jp-red hover:underline" data-i18n="forum.compose.remove">Rimuovi</button>
+          </div>
+          <img id="image-preview" class="hidden mt-3 max-h-60 rounded-lg border border-black/10 dark:border-white/10">
+          <p class="text-xs text-jp-ink/50 dark:text-jp-washi/50 mt-1.5" data-i18n="forum.compose.photo_hint">Max 2 MB. Vengono salvate nel tuo browser.</p>
+        </div>
+        <div class="flex items-center justify-end gap-3 pt-2">
+          <button type="reset" class="text-sm font-bold text-jp-ink/60 dark:text-jp-washi/60 hover:text-jp-red transition-colors" data-i18n="forum.compose.cancel">Annulla</button>
+          <button type="submit" class="bg-jp-red hover:bg-jp-redDark text-white px-6 py-2.5 rounded-full font-bold shadow-lg shadow-jp-red/30 transition-colors cta-pulse">
+            <span data-i18n="forum.compose.publish">Pubblica</span>
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Stats + Filter -->
+    <div class="mt-10 mb-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div class="flex items-center gap-6 text-sm">
+        <div><span class="font-display font-black text-2xl text-jp-red dark:text-jp-gold" id="stat-posts">0</span> <span data-i18n="forum.stats.posts">post</span></div>
+        <div><span class="font-display font-black text-2xl text-jp-red dark:text-jp-gold" id="stat-authors">0</span> <span data-i18n="forum.stats.authors">autori</span></div>
+      </div>
+      <div class="flex flex-wrap gap-2" id="filter-tabs">
+        <button type="button" class="filter-tab active" data-filter="all" data-i18n="forum.filter.all">Tutti</button>
+        <button type="button" class="filter-tab" data-filter="question" data-i18n="forum.cat.question">Domande</button>
+        <button type="button" class="filter-tab" data-filter="tip" data-i18n="forum.cat.tip">Consigli</button>
+        <button type="button" class="filter-tab" data-filter="story" data-i18n="forum.cat.story">Avventure</button>
+        <button type="button" class="filter-tab" data-filter="photo" data-i18n="forum.cat.photo">Foto</button>
+      </div>
+    </div>
+
+    <!-- Posts list -->
+    <div id="posts-list" class="space-y-4">
+      <!-- Populated by JS -->
+    </div>
+
+    <!-- Empty state -->
+    <div id="posts-empty" class="hidden text-center py-16 text-jp-ink/50 dark:text-jp-washi/50">
+      <svg class="w-16 h-16 mx-auto mb-4 opacity-40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10c0-3 2-5 5-5h8c3 0 5 2 5 5v4c0 3-2 5-5 5h-4l-4 3v-3H8c-3 0-5-2-5-5v-4z"/></svg>
+      <p class="font-display text-lg" data-i18n="forum.empty.title">Nessun post ancora.</p>
+      <p class="text-sm mt-1" data-i18n="forum.empty.sub">Sii il primo a scrivere qualcosa!</p>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<footer class="bg-black text-white/70 py-10 px-6 mt-10">
+  <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-sm">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 bg-jp-red rounded-full flex items-center justify-center"><span class="text-white font-jp font-black">日</span></div>
+      <div><div class="font-display font-bold text-white" data-i18n="site.name">Giappone 2026</div><div class="text-xs" data-i18n="footer.line">© 2026 Gabriele Bottai · Guida di viaggio personale</div></div>
+    </div>
+    <div class="flex items-center gap-6 text-xs uppercase tracking-widest">
+      <a href="index.html" class="link-jp hover:text-jp-gold" data-i18n="footer.home">Home</a>
+      <a href="guida-giappone.pdf" download class="link-jp hover:text-jp-gold" data-i18n="footer.pdf">PDF</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/i18n.js" defer></script>
+<script src="assets/script.js" defer></script>
+<script type="module" src="assets/forum.js"></script>
+</body>
+</html>
