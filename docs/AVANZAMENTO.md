@@ -14,9 +14,10 @@
 |---|---|
 | **Ultimo aggiornamento** | 28 agosto 2026 |
 | **Repository pubblico** | `GabrieleBottai01/Giappone-2026` — **pubblico**, remote `origin` |
-| **Archivio privato** | Repository privato separato (remote `archivio`), conservato solo come backup della history originale. **Non va mai reso pubblico.** |
+| **Repo privati residui** | Due repository privati di scarto, da eliminare a mano dalla UI GitHub (o dopo `gh auth refresh -s delete_repo`): uno conserva la history originale con il materiale personale, l'altro una bozza intermedia. **Nessuno dei due va reso pubblico.** |
+| **Pubblicato il** | 28 agosto 2026 — verificato in anonimo: nessun file personale, nessun commit sporco raggiungibile |
 | **Branch** | `main` |
-| **Stato** | Sito completo, pubblicato su git con history pulita. Nessun dato personale nel repo pubblico. |
+| **Stato** | Pubblicato. README in inglese + italiano, screenshot, history pulita, nessun dato personale. |
 
 ---
 
