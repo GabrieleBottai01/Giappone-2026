@@ -264,6 +264,9 @@ function render() {
     // Already ordered by timestamp desc (Firestore); but re-sort for safety
     filtered.sort((a, b) => b.timestamp - a.timestamp);
     list.innerHTML = filtered.map(renderPost).join('');
+    // Posts carry the .reveal class: register them with the scroll observer,
+    // otherwise they stay at opacity 0 and are never shown.
+    window.observeReveals?.(list);
   }
 
   // Stats

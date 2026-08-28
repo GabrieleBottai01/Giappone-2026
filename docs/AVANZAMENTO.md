@@ -1,5 +1,8 @@
 # Registro di avanzamento — Giappone 2026
 
+> *Internal project log, written in Italian. For the project overview see
+> [README.md](../README.md).*
+
 > Da leggere **all'inizio di ogni sessione, prima di agire**.
 > Da aggiornare **ad ogni step**: decisioni prese, file creati/modificati, problemi noti e come sono stati risolti.
 
@@ -122,23 +125,53 @@ Verifiche eseguite prima di pubblicare:
 - sul repo pubblico nuovo, in anonimo: il vecchio commit → **HTTP 422** (inesistente),
   contenuto radice = solo `.gitignore`, `README.md`, `docs`, `guida-pubblica`, `sito_web`
 
+### Sessione 28 agosto 2026 (fase 2) — presentazione internazionale
+**Obiettivo:** rendere il repository comprensibile a chiunque, anche non italiano → documentazione in inglese.
+
+Fatto:
+- **`README.md` riscritto in inglese** (`Japan 2026`), con screenshot reali, stack, struttura,
+  istruzioni di avvio, note Firebase, sezione i18n onesta, roadmap e nota sul materiale escluso.
+- **`README.it.md`**: versione italiana equivalente, con selettore di lingua in testa a entrambi.
+- **`docs/screenshots/`**: 6 catture reali a 1280×820 (home chiaro/scuro, itinerario, frasario,
+  budget, forum), prese con il sito servito in locale e interfaccia impostata su inglese.
+
+Difetti trovati durante la cattura e **corretti**:
+
+| Difetto | Dettaglio | Correzione |
+|---|---|---|
+| **I post del forum erano invisibili a tutti** | `script.js` creava l'`IntersectionObserver` una sola volta al load, sugli elementi già presenti. I post iniettati dopo da `forum.js` hanno la classe `.reveal` ma non venivano mai osservati → restavano a `opacity: 0` e `translateY(40px)`. Verificato in browser: 3 post nel DOM, tutti invisibili. Solo gli utenti con `prefers-reduced-motion` li vedevano. | `script.js` espone ora `window.observeReveals(root)`, richiamato da `forum.js` dopo ogni render. Aggiunto anche il fallback per browser senza `IntersectionObserver` (prima i contenuti sarebbero rimasti invisibili). Verificato: `opacity: 1`. |
+| Etichetta upload errata | `forum.compose.photo_hint` diceva "Max 2 MB. Vengono salvate nel tuo browser." — falso: `forum.js` accetta 4 MB, ridimensiona a 1400px e carica su Firebase Storage. | Testo corretto in tutte e 10 le lingue + fallback in `forum.html`. |
+| Stringhe i18n morte | `forum.demo_title` / `forum.demo_body` descrivevano una modalità localStorage non più esistente, fuorvianti per chi legge il codice. | Rimosse (20 righe). |
+
+Audit i18n eseguito su tutte e 10 le pagine (conteggio elementi con testo proprio e senza
+`data-i18n`): **~464 stringhe tradotte, ~383 non tradotte**. Interfaccia e navigazione sono
+tradotte; i contenuti editoriali lunghi (itinerario, FAQ, pratica) sono solo in italiano.
+Il README lo dichiara esplicitamente invece di vendere "sito in 10 lingue".
+
+Verifiche: `node --check` su `script.js`, `i18n.js` e `forum.js` (quest'ultimo come modulo ES)
+tutti validi; post del forum verificati visibili nel browser dopo la correzione.
+
 ---
 
 ## Problemi noti / da valutare
 
-1. **PDF pubblico non rigenerato.** Il PDF in `guida-pubblica/` (e la copia servita dal sito) contiene
+1. **Contenuti editoriali non tradotti.** ~383 frammenti (itinerario, FAQ, pratica, budget) sono
+   solo in italiano mentre l'interfaccia è in 10 lingue. È il limite principale per un pubblico
+   internazionale. Prossimo passo naturale: tradurre in inglese, poi valutare le altre lingue.
+2. **PDF pubblico non rigenerato.** Il PDF in `guida-pubblica/` (e la copia servita dal sito) contiene
    ancora la frase "Check-in China Eastern", corretta solo nell'HTML. Non è un dato sensibile
    (nessun numero di volo o prenotazione), ma alla prossima rigenerazione del PDF la frase si allinea.
-2. **Archivio privato da eliminare quando non serve più.** Il repository di archivio conserva la
+   Il PDF resta inoltre solo in italiano.
+3. **Archivio privato da eliminare quando non serve più.** Il repository di archivio conserva la
    history originale ed è privato: va lasciato tale. Quando non serve più, eliminarlo dalle impostazioni
    GitHub (serve lo scope `delete_repo` oppure la UI web). Esiste anche un backup locale `git bundle`.
-3. **Finestra di esposizione già avvenuta.** Il repo è stato pubblico per circa 3 minuti con il commit
+4. **Finestra di esposizione già avvenuta.** Il repo è stato pubblico per circa 3 minuti con il commit
    orfano ancora raggiungibile; nessun fork o stella risultava presente. Rischio residuo considerato
    trascurabile ma non nullo. Le prenotazioni sono cancellabili/modificabili su Booking in caso di dubbi.
-4. **`node_modules/` non versionato** (corretto): dopo un clone serve `npm install` in `sito_web/`.
-5. **Nessuna licenza esplicita** nel repository: contenuti "tutti i diritti riservati".
+5. **`node_modules/` non versionato** (corretto): dopo un clone serve `npm install` in `sito_web/`.
+6. **Nessuna licenza esplicita** nel repository: contenuti "tutti i diritti riservati".
    Da decidere se aggiungere una licenza sui contenuti.
-6. **GitHub Pages non attivo.** Il sito è statico e potrebbe essere pubblicato direttamente da
+7. **GitHub Pages non attivo.** Il sito è statico e potrebbe essere pubblicato direttamente da
    `sito_web/`; richiede però di spostare i file in `/docs` o in un branch `gh-pages`, oppure una
    GitHub Action. Non ancora fatto.
 

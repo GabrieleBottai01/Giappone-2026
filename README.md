@@ -1,91 +1,201 @@
-# Giappone 2026 — Guida di viaggio
+<h1 align="center">Japan 2026</h1>
 
-Sito statico e guida completa per un viaggio di 14 giorni tra **Osaka, Kyoto e Tokyo**.
-Itinerario giorno per giorno, preparazione, esperienze, budget, frasario, FAQ e setup video —
-in 10 lingue, con un forum di viaggio basato su Firebase.
+<p align="center">
+  <strong>A 14-day travel guide through Osaka, Kyoto and Tokyo</strong><br>
+  Hand-written itinerary, practical guide and community forum — as a static website.
+</p>
 
-A cura di **Gabriele Bottai**.
+<p align="center">
+  🇬🇧 English · <a href="README.it.md">🇮🇹 Italiano</a>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/home.png" alt="Home page of the Japan 2026 travel guide" width="100%">
+</p>
 
 ---
 
-## Cosa c'è dentro
+## What this is
 
-| Cartella | Contenuto |
+A travel guide I wrote for my own trip to Japan in May 2026, then turned into a website
+so it would be useful to anyone else planning the same route.
+
+It is not a generated itinerary. Every day is planned around opening times, crowd
+patterns and walking distances — Fushimi Inari before dawn, Kinkaku-ji at opening, the
+bamboo forest at 6:30am, Umeda Sky Building at sunset instead of after lunch. The
+reasoning is written down, not just the destinations.
+
+The whole thing is **static HTML** — no framework, no build step for the pages, no
+server. Clone it, open a file, it works.
+
+|  |  |
 |---|---|
-| `sito_web/` | Il sito vero e proprio: 10 pagine HTML statiche + assets |
-| `guida-pubblica/` | La guida lunga in versione HTML a pagina singola + PDF scaricabile |
-| `docs/` | Registro di avanzamento del progetto |
+| **Route** | Osaka → Nara → Kyoto → Tokyo (+ Nikko day trip) |
+| **Length** | 14 days |
+| **Pages** | 10 HTML pages + a 58-page downloadable PDF |
+| **Interface languages** | 10 (see [Internationalisation](#internationalisation)) |
+| **Dependencies** | Tailwind CSS (build-time only) + Firebase (forum only) |
 
-### Pagine del sito
+---
 
-| Pagina | Descrizione |
+## Screenshots
+
+| Day-by-day itinerary | Japanese phrasebook |
 |---|---|
-| `index.html` | Home: hero, panoramica delle tappe, accesso alle sezioni |
-| `itinerario.html` | Itinerario dettagliato dei 14 giorni |
-| `preparazione.html` | Checklist pre-partenza: documenti, prenotazioni urgenti, app, zaino |
-| `esperienze.html` | Esperienze da prenotare e cose da non perdere |
-| `pratica.html` | Guida pratica: trasporti, contanti, connettività, etichetta |
-| `budget.html` | Stima dei costi con barre animate per categoria |
-| `frasario.html` | Frasario giapponese con pronuncia audio (Web Speech API) |
-| `faq.html` | Domande frequenti |
-| `setup-video.html` | Setup di ripresa con DJI Osmo Pocket 3 |
-| `forum.html` | Forum: post, like, immagini — Firebase Firestore + Storage |
+| <img src="docs/screenshots/itinerary.png" alt="Itinerary timeline" width="100%"> | <img src="docs/screenshots/phrasebook.png" alt="Phrasebook with pronunciation" width="100%"> |
+| A vertical timeline, one card per day, expandable into an hour-by-hour schedule. | Japanese, rōmaji and translation — each row is spoken aloud through the Web Speech API. |
+
+| Budget breakdown | Community forum |
+|---|---|
+| <img src="docs/screenshots/budget.png" alt="Budget page with animated bars" width="100%"> | <img src="docs/screenshots/forum.png" alt="Forum posts" width="100%"> |
+| Realistic per-category ranges with bars that fill as you scroll. | Posts, categories, likes and image upload, backed by Firebase. |
+
+<details>
+<summary><strong>Dark mode</strong> — the whole site follows a persisted light/dark preference</summary>
+<br>
+<img src="docs/screenshots/home-dark.png" alt="Home page in dark mode" width="100%">
+</details>
 
 ---
 
-## Stack
+## The pages
 
-- **HTML statico** — nessun framework, nessun build step per le pagine
-- **Tailwind CSS v4** (`@tailwindcss/cli`) — sorgente in `assets/tailwind.src.css`, output compilato in `assets/tailwind.css`
-- **JavaScript vanilla** (`assets/script.js`) — scroll progress, tema chiaro/scuro persistito, menu mobile, reveal-on-scroll con `IntersectionObserver`, contatori animati, TTS giapponese via Web Speech API
-- **i18n custom** (`assets/i18n.js`) — 10 lingue: 🇮🇹 🇬🇧 🇪🇸 🇫🇷 🇩🇪 🇵🇹 🇷🇺 🇨🇳 🇸🇦 🇮🇳, switch runtime via attributi `data-i18n`
-- **Firebase** (`assets/forum.js`) — Firestore per i post, Storage per le immagini, autenticazione anonima
+| Page | What's on it |
+|---|---|
+| `index.html` | Home: the route, the numbers, entry points into every section |
+| `itinerario.html` | The 14 days, expandable into hour-by-hour schedules |
+| `preparazione.html` | Pre-departure checklist: documents, what to book early, apps, daypack |
+| `esperienze.html` | Experiences worth booking and things not to miss |
+| `pratica.html` | Practical guide: transport, cash, connectivity, etiquette |
+| `budget.html` | Cost estimate per category, with a realistic total |
+| `frasario.html` | Japanese phrasebook with spoken pronunciation |
+| `faq.html` | Frequently asked questions |
+| `setup-video.html` | Filming setup for a DJI Osmo Pocket 3 |
+| `forum.html` | Community forum (Firebase) |
 
 ---
 
-## Sviluppo locale
+## Tech stack
+
+- **Plain HTML** — ten hand-written pages, no framework, no bundler, no hydration
+- **Tailwind CSS v4** via `@tailwindcss/cli` — the only build step, source in
+  `assets/tailwind.src.css`, compiled to `assets/tailwind.css`
+- **Vanilla JavaScript** (`assets/script.js`, 127 lines) — scroll progress bar throttled
+  with `requestAnimationFrame`, persisted theme toggle, mobile menu, reveal-on-scroll via
+  `IntersectionObserver`, animated counters, Japanese text-to-speech through the
+  Web Speech API, budget bars that animate on entering the viewport
+- **A small i18n runtime** (`assets/i18n.js`) — a flat `key → string` table per language,
+  applied to `data-i18n` attributes at runtime, choice persisted in `localStorage`
+- **Firebase** (`assets/forum.js`) — Firestore for posts, Storage for images,
+  anonymous authentication, with security rules versioned in this repository
+
+Everything degrades gracefully: no `IntersectionObserver` means content is simply shown,
+no Web Speech API means the pronunciation buttons hide themselves, and
+`prefers-reduced-motion` disables the animations entirely.
+
+---
+
+## Repository layout
+
+```
+.
+├── sito_web/               the website
+│   ├── assets/             style.css · tailwind.css · script.js · i18n.js · forum.js
+│   ├── img/                13 location photographs
+│   ├── firestore.rules     Firestore security rules
+│   ├── storage.rules       Storage security rules
+│   └── SETUP_FIREBASE.md   how to wire up your own Firebase project
+├── guida-pubblica/         the long-form guide: single-page HTML + 58-page PDF
+└── docs/                   screenshots and the project log
+```
+
+---
+
+## Running it locally
 
 ```bash
-cd sito_web
-npm install
+git clone https://github.com/GabrieleBottai01/Giappone-2026.git
+cd Giappone-2026/sito_web
 
-# ricompila il CSS ad ogni modifica
-npx @tailwindcss/cli -i assets/tailwind.src.css -o assets/tailwind.css --watch
-
-# servi il sito (serve un server HTTP: i moduli ES e Firebase non funzionano da file://)
+# a plain HTTP server is required: ES modules and Firebase do not work over file://
 python3 -m http.server 8000
 # → http://localhost:8000
+```
+
+The site is fully usable without Firebase — only the forum needs it.
+
+To work on the styles:
+
+```bash
+npm install
+npx @tailwindcss/cli -i assets/tailwind.src.css -o assets/tailwind.css --watch
 ```
 
 ---
 
 ## Firebase
 
-Il forum richiede un progetto Firebase. Istruzioni complete in **[`sito_web/SETUP_FIREBASE.md`](sito_web/SETUP_FIREBASE.md)**.
+The forum needs a Firebase project. Full instructions are in
+[`sito_web/SETUP_FIREBASE.md`](sito_web/SETUP_FIREBASE.md).
 
-La configurazione in `assets/firebase-config.js` contiene una `apiKey` **pubblica per design**:
-in Firebase la sicurezza non si basa sulla segretezza di quella chiave ma sulle Security Rules
-([documentazione ufficiale](https://firebase.google.com/docs/projects/api-keys)).
+The `apiKey` in `assets/firebase-config.js` is committed on purpose: for Firebase web
+apps it is **public by design**, and security comes from the security rules rather than
+from keeping the key secret — see the
+[official documentation](https://firebase.google.com/docs/projects/api-keys).
 
-Le regole sono versionate e vanno incollate nella console Firebase:
+The rules are in this repository and are deliberately tight:
 
-- `sito_web/firestore.rules` — lettura solo autenticati; creazione con validazione di tutti i campi e limiti di lunghezza; update limitato al solo campo `likedBy` (un utente può aggiungere/togliere solo il proprio uid); delete solo dall'autore
-- `sito_web/storage.rules` — upload solo nella cartella del proprio uid, max 5 MB, solo `image/*`
+- **`firestore.rules`** — reading requires authentication; creating validates every field
+  and its length; updates may only touch `likedBy`, and only to add or remove the caller's
+  own uid; deleting is restricted to the post's author
+- **`storage.rules`** — uploads only into the caller's own folder, 5 MB maximum,
+  `image/*` only
 
----
-
-## Materiale personale escluso
-
-Questo repository è pubblico e **non contiene** il materiale di viaggio personale:
-screenshot delle prenotazioni, numeri di volo, itinerario privato e la versione
-personale della guida (cartella `guida/`). Questi file restano solo in locale e
-sono elencati in `.gitignore`.
-
-La guida pubblicata (`guida-pubblica/`) è la versione sanificata, senza prenotazioni né prezzi reali.
+Images are additionally resized client-side to 1400px before upload, so a photo taken on
+a phone does not cost megabytes of storage.
 
 ---
 
-## Licenza
+## Internationalisation
 
-Nessuna licenza esplicita: tutti i diritti riservati.
-I contenuti testuali e fotografici della guida sono opera dell'autore.
+The **interface** — navigation, headings, labels, buttons, form fields, the forum — is
+translated into 10 languages:
+
+🇮🇹 Italian · 🇬🇧 English · 🇪🇸 Spanish · 🇫🇷 French · 🇩🇪 German · 🇵🇹 Portuguese ·
+🇷🇺 Russian · 🇨🇳 Chinese · 🇸🇦 Arabic · 🇮🇳 Hindi
+
+The **long-form editorial content** — the day-by-day itinerary descriptions, the FAQ
+answers, the practical tips — is currently **Italian only**. Roughly 380 text fragments
+across the site still need translating. Switching to English gets you a fully English
+interface with Italian content in the body of some pages. Translating the content is the
+main open item on the roadmap below.
+
+The downloadable PDF guide is in Italian.
+
+---
+
+## Roadmap
+
+- [ ] Translate the editorial content, starting with English
+- [ ] Publish the site (GitHub Pages or any static host — it needs nothing else)
+- [ ] Regenerate the PDF from the current guide
+- [ ] Offer the guide as an English PDF
+
+---
+
+## A note on what's *not* here
+
+This repository is public, and deliberately contains no personal travel material: no
+booking confirmations, no flight numbers, no prices actually paid, no private itinerary.
+The guide published here is a sanitised version — the route and the reasoning, without
+the reservations.
+
+---
+
+## Credits
+
+Written, photographed and built by **Gabriele Bottai**.
+
+No explicit licence is granted: all rights reserved. The text and photographs of the
+guide are the author's own work. Feel free to read the code and borrow ideas from it —
+if you want to reuse the content, please ask.

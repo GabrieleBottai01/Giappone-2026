@@ -39,7 +39,18 @@ if ('IntersectionObserver' in window) {
       if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); }
     });
   }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-  document.querySelectorAll('.reveal, .reveal-scale').forEach(el => revealObs.observe(el));
+  // Exposed globally: content injected after load (forum posts) must be registered
+  // too, otherwise it stays stuck at the pre-reveal state (opacity 0).
+  window.observeReveals = (root = document) => {
+    root.querySelectorAll('.reveal, .reveal-scale').forEach(el => revealObs.observe(el));
+  };
+  window.observeReveals();
+} else {
+  // No IntersectionObserver: show everything rather than leaving it invisible.
+  window.observeReveals = (root = document) => {
+    root.querySelectorAll('.reveal, .reveal-scale').forEach(el => el.classList.add('visible'));
+  };
+  window.observeReveals();
 }
 
 // Animated counters (hero)
