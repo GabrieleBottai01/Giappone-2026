@@ -11,3 +11,6 @@ node_modules/
 Screenshot*.png
 Itinerario parziale.rtf
 guida/
+
+# Backup locali della history git (mai da versionare)
+_backup_git/
